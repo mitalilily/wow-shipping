@@ -69,5 +69,5 @@
 .wow-footer-external>span:last-child{color:#0875c8;transition:transform .2s ease}
 .wow-footer a:focus-visible{outline:2px solid #0875c8;outline-offset:5px;border-radius:2px}
 @media(hover:hover){.wow-footer-external:hover>span:last-child{transform:translate(2px,-2px)}}
-@media(max-width:767px){.wow-footer .wow-footer-grid>.wow-footer-company>p{max-width:48ch;font-size:14px}.wow-footer-grid>.wow-footer-contact{grid-column:2}.wow-footer-grid>.wow-footer-location{grid-column:1/-1}}
+@media(max-width:767px){.wow-footer-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.wow-footer .wow-footer-grid>.wow-footer-company>p{max-width:48ch;font-size:14px}.wow-footer-grid>.wow-footer-contact{grid-column:2}.wow-footer-grid>.wow-footer-location{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){.wow-footer-external>span:last-child{transition:none}}
