@@ -61,7 +61,7 @@
 @media(prefers-reduced-motion:reduce){.wow-support-photo>img,.wow-support-service,.wow-support-service-end>span{transition:none}.wow-support-photo:hover>img{transform:none}.wow-flight-aircraft{will-change:auto}}
 
 /* Company details and direct contact links, shared by every page. */
-.wow-footer-grid>.wow-footer-company>p{display:block;max-width:36ch;margin:8px 0 0;font-size:14px;line-height:1.8;color:#4b5e68}
+.wow-footer .wow-footer-grid>.wow-footer-company>p{display:block;max-width:36ch;margin:8px 0 0;font-size:14px;line-height:1.8;color:#4b5e68}
 .wow-footer-location address{font-style:normal;font-size:15px;line-height:1.7}
 .wow-footer-location .wow-footer-note{margin:4px 0 0;font-size:14px;line-height:1.8;color:#4b5e68}
 .wow-footer-grid .wow-footer-follow-label{margin:15px 0 0}
@@ -69,5 +69,5 @@
 .wow-footer-external>span:last-child{color:#0875c8;transition:transform .2s ease}
 .wow-footer a:focus-visible{outline:2px solid #0875c8;outline-offset:5px;border-radius:2px}
 @media(hover:hover){.wow-footer-external:hover>span:last-child{transform:translate(2px,-2px)}}
-@media(max-width:767px){.wow-footer-grid>.wow-footer-company>p{max-width:48ch;font-size:14px}.wow-footer-grid>.wow-footer-contact{grid-column:2}.wow-footer-grid>.wow-footer-location{grid-column:1/-1}}
+@media(max-width:767px){.wow-footer .wow-footer-grid>.wow-footer-company>p{max-width:48ch;font-size:14px}.wow-footer-grid>.wow-footer-contact{grid-column:2}.wow-footer-grid>.wow-footer-location{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){.wow-footer-external>span:last-child{transition:none}}
