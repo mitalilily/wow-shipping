@@ -13,6 +13,8 @@ import { CourierDirectory } from '../components/shared/CourierDirectory';
 import { ShippingFAQ } from '../components/shared/ShippingFAQ';
 import { CallToAction } from '../components/shared/CallToAction';
 import { Reviews } from '../components/shared/Reviews';
+import { WhyChooseWOW } from '../components/shared/WhyChooseWOW';
+import { ShipmentPreparation } from '../components/shared/ShipmentPreparation';
 import { useHomepageRuntime } from '../hooks/useHomepageRuntime';
 
 export default function App() {
@@ -32,6 +34,8 @@ export default function App() {
           <FlightChapter />
           <Reviews />
           <CourierDirectory />
+          <WhyChooseWOW />
+          <ShipmentPreparation />
           <ShippingFAQ />
           <CallToAction />
           <Footer />

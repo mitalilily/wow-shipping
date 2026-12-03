@@ -1,0 +1,140 @@
+/* The established WOW type, colours and transport story continue below the flight. */
+.wow-customer-stories,.wow-choice,.wow-preparation,.wow-help-centre{padding-top:100px;padding-bottom:100px;position:relative;z-index:2}
+.wow-customer-stories *,.wow-choice *,.wow-preparation *,.wow-help-centre *{box-sizing:border-box}
+.wow-customer-stories h2,.wow-choice h2,.wow-preparation h2,.wow-help-centre h2{margin:24px 0 28px;font-size:clamp(38px,4.1vw,66px);line-height:1.08;letter-spacing:-.045em;font-weight:500}
+.wow-customer-stories h2 span,.wow-choice h2 span,.wow-preparation h2 span,.wow-help-centre h2 span{color:#81766a}
+.wow-customer-stories .wow-eyebrow,.wow-choice .wow-eyebrow,.wow-preparation .wow-eyebrow,.wow-help-centre .wow-eyebrow{font-size:12px;letter-spacing:.07em;color:#0875c8}
+.wow-customer-stories p,.wow-choice p,.wow-preparation p,.wow-help-centre p{font-size:16px;line-height:1.75}
+
+/* Customer-led selection, without an automatic carousel. */
+.wow-customer-stories{display:grid;grid-template-columns:.9fr 1.15fr;gap:8%;border-top:1px solid #d8dedb}
+.wow-stories-intro>p:not(.wow-eyebrow){max-width:38ch;color:#53616c;margin:0 0 36px}
+.wow-review-selectors{max-width:430px;border-top:1px solid #d5d9d4}
+.wow-review-selectors>button{display:flex;align-items:center;gap:15px;width:100%;padding:18px 4px;border:0;border-bottom:1px solid #d5d9d4;background:transparent;color:#172b3c;text-align:left;cursor:pointer;font:inherit;transition:color .2s}
+.wow-review-initials{display:grid;place-items:center;width:46px;height:46px;flex:none;border:1px solid #cbd2ce;border-radius:50%;font-size:13px;letter-spacing:.04em;color:#536471;transition:background .2s,color .2s,border-color .2s}
+.wow-review-selectors strong,.wow-review-selectors small{display:block}
+.wow-review-selectors strong{font-size:16px;font-weight:600;margin-bottom:4px}
+.wow-review-selectors small{font-size:14px;color:#5d6d76}
+.wow-review-selector-mark{margin-left:auto;font-size:22px;color:#0875c8;opacity:.35}
+.wow-review-selectors>button[aria-pressed=true] .wow-review-initials{background:#0875c8;border-color:#0875c8;color:white}
+.wow-review-selectors>button[aria-pressed=true] .wow-review-selector-mark{opacity:1}
+.wow-story-stage{min-width:0;background:#0a2043;color:#fff7eb;position:relative;align-self:stretch}
+.wow-featured-story{display:flex;flex-direction:column;min-height:520px;margin:0;padding:45px 8% 32px;position:relative}
+.wow-story-quote{font-size:100px;line-height:.9;letter-spacing:-.05em;color:#5cb5f5;height:64px;font-weight:500}
+.wow-featured-story>.wow-eyebrow{font-size:11px;color:#a9cce7;margin:18px 0 24px}
+.wow-featured-story blockquote{font-family:var(--wow-font);font-size:clamp(27px,2.7vw,43px);font-weight:500;line-height:1.28;letter-spacing:-.025em;margin:0 0 32px;max-width:20ch}
+.wow-featured-story figcaption{display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.6;margin-top:auto}
+.wow-featured-story figcaption strong{font-weight:600}
+.wow-featured-story figcaption>span{font-size:14px;color:#b7c8d7}
+.wow-story-bottom{margin-top:32px;padding-top:22px;border-top:1px solid #ffffff32;display:flex;flex-direction:column;gap:14px;font-size:12px;line-height:1.6;color:#c3d4e0}
+.wow-story-bottom>a{font-size:13px;color:#fff7eb;text-underline-offset:5px}
+.wow-story-bottom>a>span{margin-left:8px;color:#70c4ff}
+
+/* A practical benefit list adds detail instead of repeating a feature-card grid. */
+.wow-choice{display:grid;grid-template-columns:.9fr 1.15fr;gap:8%;background:#edf3f5;border-block:1px solid #d6e0e1}
+.wow-choice-intro{align-self:start;position:sticky;top:115px}
+.wow-choice-intro>p:not(.wow-eyebrow){max-width:40ch;margin:0;color:#4f6370}
+.wow-choice-reach{display:flex;gap:16px;align-items:center;border-block:1px solid #cbd9dc;padding:22px 0;margin:32px 0 28px;max-width:445px}
+.wow-choice-reach>img{flex:none;width:44px;height:44px;object-fit:contain}
+.wow-choice-reach strong,.wow-choice-reach span{display:block;font-size:14px;line-height:1.65}
+.wow-choice-reach strong{font-weight:600;margin-bottom:5px}
+.wow-choice-reach span{color:#526876}
+.wow-choice-list{border-top:1px solid #bacdd2;min-width:0}
+.wow-choice-list details{border-bottom:1px solid #bacdd2}
+.wow-choice-list summary{display:grid;grid-template-columns:38px minmax(0,1fr) 24px;align-items:center;gap:20px;cursor:pointer;padding:25px 0;list-style:none;min-height:112px}
+.wow-choice-list summary::-webkit-details-marker,.wow-footer-group summary::-webkit-details-marker{display:none}
+.wow-choice-icon{width:32px;height:32px;color:#0875c8}
+.wow-choice-icon>svg{display:block;width:100%;height:100%}
+.wow-choice-list summary small{display:block;color:#576e7b;font-size:12px;letter-spacing:.03em;line-height:1.5;margin-bottom:7px}
+.wow-choice-list summary strong{font-size:21px;font-weight:500;letter-spacing:-.025em;line-height:1.35}
+.wow-disclosure-mark{font-size:27px;font-weight:400;color:#0875c8;transition:transform .2s;line-height:1}
+.wow-choice-list details[open] .wow-disclosure-mark{transform:rotate(45deg)}
+.wow-choice-answer{padding:0 24px 28px 58px}
+.wow-choice-answer>p{margin:0;color:#3c5665}
+.wow-choice-answer>.wow-choice-prompt{border-left:2px solid #0875c8;padding-left:15px;margin-top:20px;font-size:14px;line-height:1.7;color:#214e68}
+
+/* Shipment preparation stays a simple, useful paper-like checklist. */
+.wow-preparation{display:grid;grid-template-columns:.9fr 1.15fr;gap:8%}
+.wow-preparation-intro>p:not(.wow-eyebrow){max-width:36ch;color:#53616c;margin:0 0 24px}
+.wow-preparation-intro>.wow-preparation-note{font-size:14px;color:#6b746f;margin-top:32px}
+.wow-preparation-sheet{background:#fffdf8;border:1px solid #d2d9d6;border-top:3px solid #0875c8;min-width:0;align-self:start}
+.wow-preparation-tabs{display:flex;border-bottom:1px solid #d2d9d6}
+.wow-preparation-tabs>button{flex:1;min-width:0;min-height:62px;padding:14px 12px;border:0;border-right:1px solid #d2d9d6;background:transparent;color:#53616c;cursor:pointer;font:inherit;font-size:14px;line-height:1.4}
+.wow-preparation-tabs>button:last-child{border-right:0}
+.wow-preparation-tabs>button[aria-pressed=true]{background:#e9f2f7;color:#075d9c;box-shadow:inset 0 -2px #0875c8}
+.wow-preparation-content{padding:30px 6% 24px}
+.wow-preparation-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
+.wow-preparation-heading>.wow-eyebrow{font-size:10px;line-height:1.5}
+.wow-preparation-count{font-size:12px;line-height:1.5;color:#546b77;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wow-preparation-content h3{font-size:26px!important;line-height:1.25;letter-spacing:-.035em;margin:0 0 14px;font-weight:500}
+.wow-preparation-content>p{margin:0 0 22px;color:#53616c;font-size:15px}
+.wow-preparation-checks{border-top:1px solid #dce1db}
+.wow-preparation-checks>label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;padding:18px 0;align-items:start;border-bottom:1px solid #dce1db;font-size:15px;line-height:1.65;color:#263e50;cursor:pointer;min-height:60px}
+.wow-preparation-checks input{appearance:auto;accent-color:#0875c8;width:20px;height:20px;margin:3px 0 0;cursor:pointer}
+.wow-preparation-checks input:checked+span{color:#075d9c}
+.wow-preparation-content>.wow-preparation-tip{font-size:14px;line-height:1.7;min-height:48px;color:#426477;margin:23px 0 0}
+
+/* Keep the familiar split FAQ, with topics and an accessible human-help desk. */
+.wow-help-centre{border-top:1px solid #d8dedb;align-items:start}
+.wow-faq-intro>p:not(.wow-eyebrow){color:#53616c;max-width:34ch;margin:0}
+.wow-faq-human{border-left:2px solid #0875c8;margin-top:34px;padding:2px 0 2px 22px}
+.wow-faq-human>.wow-eyebrow{font-size:11px;line-height:1.6}
+.wow-faq-human>p{font-size:14px;color:#53616c;max-width:31ch;margin:12px 0 18px}
+.wow-faq-human>a{display:flex;align-items:center;gap:13px;min-height:40px;width:fit-content;color:#193b53;text-decoration:none;font-size:16px}
+.wow-faq-human>a>span{color:#0875c8}
+.wow-faq-human>a.wow-text-link{font-size:14px;margin-top:12px;text-decoration:underline;text-underline-offset:5px}
+.wow-faq-topics{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.wow-faq-topics>button{font:inherit;font-size:13px;min-height:44px;padding:10px 15px;line-height:1.4;border:1px solid #bcc9ce;border-radius:24px;background:transparent;color:#435d6c;cursor:pointer;transition:background .2s,color .2s}
+.wow-faq-topics>button[aria-pressed=true]{color:#fff;background:#0875c8;border-color:#0875c8}
+.wow-help-centre .wow-faq-count{font-size:12px;color:#657784;margin:20px 0}
+.wow-help-centre details{border-color:#cbd5d6}
+.wow-help-centre details[open]{background:#fffdf8}
+.wow-help-centre summary{min-height:88px;padding:22px 16px 22px 0;gap:20px;font-size:17px;line-height:1.5;letter-spacing:-.015em}
+.wow-help-centre .wow-faq-question{flex:1;min-width:0}
+.wow-help-centre .wow-faq-plus{display:grid;place-items:center;border:1px solid #c0d0d6;border-radius:50%;width:29px;height:29px;flex:none;font-size:22px;color:#0875c8;line-height:1}
+.wow-help-centre details>p{padding:0 45px 28px 0;color:#526571;font-size:15px;line-height:1.8;max-width:65ch}
+.wow-faq-last-link{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:70px;font-size:14px;line-height:1.6;color:#214e68;text-decoration:none}
+.wow-faq-last-link>span{color:#0875c8;font-size:22px}
+
+/* Useful footer controls; contact numbers and company details stay visible. */
+.wow-footer-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #d1d9d5}
+.wow-footer-shortcuts>a{display:flex;flex-direction:column;justify-content:center;gap:9px;position:relative;padding:30px 44px 30px 26px;border-right:1px solid #d1d9d5;min-height:134px;color:#193b53}
+.wow-footer-shortcuts>a:first-child{padding-left:0}
+.wow-footer-shortcuts>a:last-child{border-right:0}
+.wow-footer-shortcuts strong{font-weight:500;font-size:19px;line-height:1.3;letter-spacing:-.025em}
+.wow-footer-shortcuts a>span{font-size:14px;line-height:1.6;color:#5b6b72;max-width:28ch}
+.wow-footer-shortcuts b{position:absolute;right:22px;top:31px;font-size:23px;font-weight:400;color:#0875c8;transition:transform .2s}
+.wow-resource-footer .wow-footer-grid>details{min-width:0;position:relative;z-index:1;align-self:start;display:block}
+.wow-footer-group summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px;margin:0;padding:0 0 10px;border-bottom:1px solid #d2dbd5;list-style:none;font-size:12px;font-weight:600;line-height:1.5;letter-spacing:.035em;text-transform:uppercase;color:#52665e;cursor:pointer}
+.wow-footer-group summary>span{font-size:22px;line-height:1;font-weight:400;color:#0875c8;transition:transform .2s}
+.wow-footer-group[open] summary>span{transform:rotate(45deg)}
+.wow-footer-group-content{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding-top:20px;min-width:0}
+.wow-footer-group-content>a{line-height:1.7;min-height:28px}
+.wow-resource-footer .wow-footer-contact-note{font-size:14px;line-height:1.75;color:#566d78;margin:10px 0 0}
+.wow-footer-address-actions{display:flex;flex-wrap:wrap;gap:0 16px;margin:0}
+.wow-footer-address-actions>a,.wow-footer-address-actions>button{font:inherit;font-size:13px;line-height:1.6;min-height:40px;display:inline-flex;align-items:center;gap:8px;border:0;padding:0;background:transparent;color:#075d9c;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.wow-footer-copy-status{font-size:13px;color:#075d9c;line-height:1.6}
+.wow-footer-copy-status:empty{display:none}
+.wow-resource-footer .wow-footer-note{font-size:14px;line-height:1.8}
+.wow-choice summary:focus-visible,.wow-help-centre summary:focus-visible,.wow-footer-group summary:focus-visible,.wow-preparation input:focus-visible{outline:2px solid #0875c8;outline-offset:5px}
+@media(hover:hover){.wow-review-selectors>button:hover{color:#0875c8}.wow-faq-topics>button:hover{background:#dcecf6;color:#075d9c}.wow-faq-topics>button[aria-pressed=true]:hover{background:#075d9c;color:white}.wow-footer-shortcuts>a:hover b{transform:translate(3px,-3px)}.wow-resource-footer a:hover{text-decoration:underline;text-underline-offset:5px}}
+@media(min-width:1700px){.wow-customer-stories,.wow-choice,.wow-preparation,.wow-help-centre{padding-top:120px;padding-bottom:120px}.wow-featured-story{min-height:580px}}
+@media(max-width:1023px){.wow-customer-stories,.wow-choice,.wow-preparation,.wow-help-centre{padding-top:75px;padding-bottom:75px;gap:6%}.wow-customer-stories h2,.wow-choice h2,.wow-preparation h2,.wow-help-centre h2{font-size:43px}.wow-featured-story{padding:34px 8% 28px;min-height:520px}.wow-featured-story blockquote{font-size:31px}.wow-choice-list summary{gap:14px;grid-template-columns:31px minmax(0,1fr) 22px}.wow-choice-list summary strong{font-size:19px}.wow-choice-answer{padding-left:0}.wow-choice-reach{gap:12px}.wow-choice-reach strong,.wow-choice-reach span{font-size:13px}.wow-preparation-tabs>button{font-size:12px;padding:12px 7px}.wow-preparation-content{padding:25px 6% 20px}.wow-preparation-content h3{font-size:23px!important}.wow-footer-shortcuts strong{font-size:17px}.wow-footer-shortcuts a>span{font-size:13px}.wow-footer-shortcuts>a{padding:25px 37px 25px 20px}}
+@media(max-width:767px){
+ .wow-customer-stories,.wow-choice,.wow-preparation,.wow-help-centre{display:grid;grid-template-columns:1fr;padding:65px 5%;gap:34px}
+ .wow-customer-stories h2,.wow-choice h2,.wow-preparation h2,.wow-help-centre h2{font-size:clamp(36px,9.6vw,53px);margin:20px 0 24px}
+ .wow-customer-stories p,.wow-choice p,.wow-preparation p,.wow-help-centre p{font-size:15px;line-height:1.8}
+ .wow-stories-intro>p:not(.wow-eyebrow){margin-bottom:25px;max-width:44ch}
+ .wow-review-selectors{max-width:none;display:flex;gap:14px;border:0}
+ .wow-review-selectors>button{border-block:1px solid #d5d9d4;gap:10px;padding:15px 0;flex:1;min-width:0}
+ .wow-review-initials{width:35px;height:35px;font-size:10px}.wow-review-selectors strong{font-size:14px}.wow-review-selectors small{font-size:11px;line-height:1.4}.wow-review-selector-mark{display:none}
+ .wow-featured-story{min-height:420px;padding:32px 7% 26px}.wow-featured-story blockquote{font-size:30px;max-width:22ch;margin-bottom:28px}.wow-featured-story>.wow-eyebrow{font-size:10px}.wow-story-quote{height:53px;font-size:83px}.wow-story-bottom{margin-top:26px}
+ .wow-choice-intro{position:static}.wow-choice-intro>p:not(.wow-eyebrow){max-width:none}.wow-choice-reach{max-width:none;margin:26px 0 23px;padding:20px 0}.wow-choice-reach strong,.wow-choice-reach span{font-size:13px}
+ .wow-choice-list summary{grid-template-columns:30px minmax(0,1fr) 20px;gap:14px;padding:22px 0;min-height:105px}.wow-choice-list summary small{font-size:11px;margin-bottom:6px}.wow-choice-list summary strong{font-size:18px}.wow-choice-icon{width:28px;height:28px}.wow-choice-answer{padding:0 0 24px}.wow-choice-answer>.wow-choice-prompt{font-size:13px}
+ .wow-preparation-intro>p:not(.wow-eyebrow){max-width:none}.wow-preparation-intro>.wow-preparation-note{font-size:14px;margin-top:24px}.wow-preparation-tabs{flex-wrap:wrap}.wow-preparation-tabs>button{min-height:58px;font-size:12px;padding:12px 8px}.wow-preparation-content{padding:25px 6% 22px}.wow-preparation-heading{gap:10px;margin-bottom:22px}.wow-preparation-heading>.wow-eyebrow{font-size:9px}.wow-preparation-count{font-size:11px}.wow-preparation-content h3{font-size:25px!important}.wow-preparation-content>p{font-size:14px}.wow-preparation-checks>label{font-size:14px;padding:17px 0;gap:12px}.wow-preparation-content>.wow-preparation-tip{font-size:13px}
+ .wow-faq-intro>p:not(.wow-eyebrow){max-width:40ch}.wow-faq-human{margin-top:27px;padding-left:18px}.wow-faq-human>p{font-size:14px;max-width:none}.wow-faq-human>a{font-size:15px;min-height:40px}.wow-faq-topics{gap:8px}.wow-faq-topics>button{font-size:12px;padding:10px 13px}.wow-help-centre .wow-faq-count{font-size:12px}.wow-help-centre summary{font-size:16px;min-height:88px;padding:22px 0;gap:15px}.wow-help-centre details>p{padding:0 12px 24px 0;font-size:14px;line-height:1.85}.wow-faq-last-link{font-size:13px}
+ .wow-footer-shortcuts{grid-template-columns:1fr}.wow-footer-shortcuts>a,.wow-footer-shortcuts>a:first-child{padding:24px 40px 24px 0;border-right:0;border-bottom:1px solid #d1d9d5;min-height:114px}.wow-footer-shortcuts>a:last-child{border-bottom:0}.wow-footer-shortcuts strong{font-size:19px}.wow-footer-shortcuts a>span{font-size:14px;max-width:32ch}.wow-footer-shortcuts b{right:4px;top:26px}
+ .wow-resource-footer .wow-footer-grid{grid-template-columns:1fr;gap:28px;padding:38px 0}.wow-resource-footer .wow-footer-grid>details{grid-column:1/-1;width:100%}.wow-resource-footer .wow-footer-company>p{max-width:none}.wow-footer-group summary{font-size:13px;min-height:44px;padding-bottom:14px}.wow-footer-group-content{padding-top:20px;gap:12px}.wow-footer-group nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;width:100%}.wow-footer-group nav>a{display:flex;align-items:center;min-height:40px}.wow-resource-footer .wow-footer-contact-note{font-size:14px}.wow-footer-address-actions>a,.wow-footer-address-actions>button{font-size:14px;min-height:44px}.wow-resource-footer .wow-footer-note{margin-top:6px}
+}
+@media(prefers-reduced-motion:no-preference){.wow-featured-story{animation:wow-story-enter .3s ease-out}@keyframes wow-story-enter{from{opacity:.6;transform:translateY(5px)}to{opacity:1;transform:none}}}
+@media(prefers-reduced-motion:reduce){.wow-review-selectors>button,.wow-review-initials,.wow-disclosure-mark,.wow-faq-topics>button,.wow-footer-shortcuts b,.wow-footer-group summary>span{transition:none}}
