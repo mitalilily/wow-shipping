@@ -70,7 +70,8 @@ async function checkInteractions(page) {
 
 async function screenshots(page,width) {
   // Fixed navigation is captured elsewhere; hide it only for element review images.
-  await page.addStyleTag({content:'.wow-header,.skip-link,.cursor{visibility:hidden!important}'});
+  await page.addStyleTag({content:'.wow-header,.wow-skip-link,.cursor{visibility:hidden!important}'});
+  await page.evaluate(()=>document.activeElement?.blur());
   for(const [selector,name]of [['.wow-customer-stories','stories'],['.wow-choice','why'],['.wow-preparation','preparation'],['.wow-help-centre','questions'],['.wow-resource-footer','footer']]) {
     const element=page.locator(selector);await element.scrollIntoViewIfNeeded();
     await element.screenshot({path:`${directory}/${width}-${name}.png`});
@@ -109,11 +110,16 @@ try {
       await page.locator('.wow-faq-topics').getByRole('button',{name:'Tracking & support',exact:true}).click();
       await page.locator('.wow-faq-topics').getByRole('button',{name:'All questions',exact:true}).click();
       assert.ok(await page.evaluate(()=>!!window.__WOW_RUNTIME__.ScrollTrigger.getById('wow-aircraft-flight')));
+      const footerTop=await page.locator('.wow-resource-footer').evaluate(e=>e.getBoundingClientRect().top+(innerWidth<=767?document.querySelector('.body-inner').scrollTop:scrollY));
+      await move(footerTop);
+      await page.locator('.wow-resource-footer').getByRole('link',{name:'Shipping questions',exact:true}).click();
+      await page.waitForTimeout(600);
+      assert.ok(await page.locator('#faq-title').evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.top<innerHeight*.6}),'Footer shortcut reaches the FAQ heading');
       const flightTop=await page.locator('.wow-flight-section').evaluate(e=>e.getBoundingClientRect().top+(innerWidth<=767?document.querySelector('.body-inner').scrollTop:scrollY));
       await move(flightTop+height*.3);await page.waitForTimeout(1100);
       assert.equal(await page.locator('.wow-flight-copy').evaluate(e=>getComputedStyle(e).opacity),'1');
       assert.ok(await page.locator('.wow-flight-aircraft').evaluate(e=>e.complete&&e.naturalWidth>0));
-      await move(0);assert.match(await page.locator('h1').innerText(),/From Your Door/);
+      await move(0);assert.match(await page.locator('h1').innerText(),/From Your\s+Door/);
       assert.deepEqual(errors,[]);results.push({width,height,mode:'normal',passed:true,errors});
     }catch(error){results.push({width,height,mode:'normal',passed:false,error:String(error),errors});process.exitCode=1;await page.screenshot({path:`${directory}/${width}-normal-failure.png`})}
     console.log(JSON.stringify(results.at(-1)));await page.close();
