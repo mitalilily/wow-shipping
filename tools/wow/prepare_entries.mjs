@@ -7,7 +7,7 @@ const metadata=JSON.parse(await fs.readFile(path.join(root,'src/recovered/metada
 const pages=[{id:'home',title:'WOW Shippings | Mohali & Delhi | Domestic & International Shipping',description:'Based in Mohali and Delhi, WOW Shippings arranges domestic and international door-to-door shipping. Serving PAN India and 150+ countries. Request a quote.'},{id:'about',title:'About WOW Shippings | Built Around Your Shipment',description:'Meet WOW Shippings, based in Mohali and Delhi. Domestic and international shipping enquiries, planned around your next move.'},{id:'tracking',title:'Track a Shipment | WOW Shippings',description:'Get help with your AWB or consignment number. Track a shipment or ask the WOW Shippings team for an update.'},{id:'contact',title:'Contact WOW Shippings | Get a Shipping Quote',description:'Request a shipping quote on WhatsApp, call +91 7973546092 or email info@wowshippings.com.'}];
 pages.push({id:'english-privacy-policy',title:'Privacy Policy | WOW Shippings',description:'Read the existing WOW Shippings privacy policy and contact information.'});
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;');
-const icons='<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png"/><link rel="shortcut icon" href="/favicon.ico"/><link rel="apple-touch-icon" href="/favicon.png"/>';
+const icons='<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png"/><link rel="shortcut icon" href="/favicon.ico"/><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>';
 // Fetch the globe's module graph and point data while React's bundle loads.
 // Reduced-motion visits use the static home and do not need these files.
 const globeWarmup=`<script>
@@ -34,9 +34,8 @@ const brand=path.join(root,'public/assets/wow/brand');await fs.mkdir(brand,{recu
 // All discovery paths use the supplied four-colour emblem, including legacy URLs.
 const favicon=await fs.readFile(path.join(brand,'favicon.png'));
 await fs.writeFile(path.join(root,'public/favicon.png'),favicon);
-const icoHeader=Buffer.alloc(22);icoHeader.writeUInt16LE(1,2);icoHeader.writeUInt16LE(1,4);icoHeader[6]=64;icoHeader[7]=64;icoHeader.writeUInt16LE(1,10);icoHeader.writeUInt16LE(32,12);icoHeader.writeUInt32LE(favicon.length,14);icoHeader.writeUInt32LE(22,18);
-await fs.writeFile(path.join(root,'public/favicon.ico'),Buffer.concat([icoHeader,favicon]));
-await fs.writeFile(path.join(brand,'favicon.svg'),`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><image width="64" height="64" href="data:image/png;base64,${favicon.toString('base64')}"/></svg>`);
+await fs.copyFile(path.join(brand,'favicon.ico'),path.join(root,'public/favicon.ico'));
+await fs.writeFile(path.join(brand,'favicon.svg'),`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><image width="192" height="192" href="data:image/png;base64,${favicon.toString('base64')}"/></svg>`);
 await fs.writeFile(path.join(root,'public/robots.txt'),`User-agent: *\nAllow: /\n\nSitemap: ${siteOrigin}/sitemap.xml\n`);
 await fs.writeFile(path.join(root,'public/sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(p=>`<url><loc>${escape(siteOrigin)}/${p.id==='home'?'':p.id+'/'}</loc></url>`).join('')}</urlset>\n`);
 // Retain supplied-theme social image and emblem assets.
