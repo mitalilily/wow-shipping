@@ -75,6 +75,7 @@ async function screenshots(page,width) {
   await page.evaluate(()=>document.activeElement?.blur());
   for(const [selector,name]of [['.wow-customer-stories','stories'],['.wow-choice','why'],['.wow-preparation','preparation'],['.wow-help-centre','questions'],['.wow-resource-footer','footer']]) {
     const element=page.locator(selector);await element.scrollIntoViewIfNeeded();
+    await element.locator('img').evaluateAll(async images=>{await Promise.all(images.map(image=>image.decode()))});
     await element.screenshot({path:`${directory}/${width}-${name}.png`});
   }
 }
@@ -88,6 +89,11 @@ try {
     try {
       await page.goto(origin,{waitUntil:'networkidle',timeout:60000});await page.evaluate(()=>document.fonts.ready);
       await checkInteractions(page);
+      for(const selector of ['.wow-choice','.wow-preparation','.wow-help-centre']){
+        assert.notEqual(await page.locator(selector).evaluate(e=>getComputedStyle(e).backgroundImage),'none','Enhanced sections retain their gradient surface');
+        const art=page.locator(selector).locator(':scope>.wow-surface-art');
+        assert.equal(await art.getAttribute('aria-hidden'),'true');assert.equal(await art.evaluate(e=>getComputedStyle(e).pointerEvents),'none');
+      }
       if(width<768)for(const selector of ['.wow-preparation','.wow-help-centre'])assert.ok(await page.locator(selector).evaluate(e=>{const children=[...e.children].filter(n=>!n.classList.contains('wow-surface-art')).map(n=>n.getBoundingClientRect());return children[1].top>=children[0].bottom&&Math.abs(children[1].left-children[0].left)<2}),'Phone content stacks in a readable single column');
       const overflow=await page.locator('.wow-customer-stories,.wow-choice,.wow-preparation,.wow-help-centre,.wow-resource-footer').evaluateAll(sections=>sections.flatMap(e=>[...e.querySelectorAll('h2,h3,p,summary,button,label,address,a')].filter(n=>{const r=n.getBoundingClientRect();return r.width>0&&(r.left<-.5||r.right>innerWidth+.5)}).map(n=>n.textContent)));
       assert.deepEqual(overflow,[],'Support content must stay inside the viewport');
