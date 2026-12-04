@@ -67,6 +67,7 @@ try {
   const currentTop=await page.locator('#by-sea .wow-sea-gateways').evaluate(e=>e.getBoundingClientRect().top+scrollY);
   await page.evaluate(y=>window.__WOW_RUNTIME__.lenis.scrollTo(y,{immediate:true,force:true}),currentTop-200);await page.waitForTimeout(1300);
   const gateways=page.locator('#by-sea .wow-sea-gateways');assert.equal(await gateways.locator('a').count(),2);assert.match(await gateways.innerText(),/Mundra Port/);assert.match(await gateways.innerText(),/Nhava Sheva/);
+  assert.equal(await gateways.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(10, 32, 67)','Port labels have a readable surface over the ocean');
   const rect=await gateways.boundingBox();assert.ok(rect&&rect.y+rect.height>88&&rect.y<900,'Ports are visible in the sea chapter');
   await page.screenshot({path:`${output}/sea-1440.png`});
   assert.match(await page.locator('.wow-choice-reach strong').innerText(),/From your doorstep to your destination/);assert.deepEqual(errors,[]);results.push({route:'sea',width:1440,passed:true,errors});

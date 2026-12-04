@@ -86,6 +86,7 @@ try {
     try {
       await page.goto(origin,{waitUntil:'networkidle',timeout:60000});await page.evaluate(()=>document.fonts.ready);
       await checkInteractions(page);
+      if(width<768)for(const selector of ['.wow-preparation','.wow-help-centre'])assert.ok(await page.locator(selector).evaluate(e=>{const children=[...e.children].map(n=>n.getBoundingClientRect());return children[1].top>=children[0].bottom&&Math.abs(children[1].left-children[0].left)<2}),'Phone content stacks in a readable single column');
       const overflow=await page.locator('.wow-customer-stories,.wow-choice,.wow-preparation,.wow-help-centre,.wow-resource-footer').evaluateAll(sections=>sections.flatMap(e=>[...e.querySelectorAll('h2,h3,p,summary,button,label,address,a')].filter(n=>{const r=n.getBoundingClientRect();return r.width>0&&(r.left<-.5||r.right>innerWidth+.5)}).map(n=>n.textContent)));
       assert.deepEqual(overflow,[],'Support content must stay inside the viewport');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
