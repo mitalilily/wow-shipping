@@ -16,7 +16,7 @@ try {
   const page=await browser.newPage({viewport:{width,height}}),errors=[];page.on('pageerror',e=>errors.push(String(e)));
   try{
    await page.goto(`${origin}/${route}/`,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
-   if(route==='about'){assert.match(await page.locator('.wow-about-based').innerText(),/Mohali and Delhi/);const hero=page.locator('.wow-about-vehicle .wow-freight-asset');await hero.scrollIntoViewIfNeeded();await page.waitForTimeout(250);assert.equal(await hero.locator('img').evaluate(e=>e.complete&&e.naturalWidth>0),true)}
+   if(route==='about'){assert.match(await page.locator('.wow-about-based').innerText(),/Mohali and Delhi/);const hero=page.locator('.wow-about-vehicle .wow-freight-asset');await hero.scrollIntoViewIfNeeded();await hero.locator('img').evaluate(e=>e.decode());assert.equal(await hero.locator('img').evaluate(e=>e.complete&&e.naturalWidth>0),true)}
    const root=page.locator('.wow-shipment-story'),stage=root.locator('.wow-story-stage');
    assert.equal(await stage.evaluate(e=>getComputedStyle(e).position),'sticky');
    assert.ok(await stage.evaluate(e=>e.getBoundingClientRect().height<innerHeight*.8),'Media stage remains compact');
@@ -46,6 +46,7 @@ try {
    for(let panel=0;panel<4;panel++){
     const button=work.locator('.wow-work-trigger').nth(panel);await button.click();await page.waitForTimeout(reduced?100:850);
     assert.equal(await button.getAttribute('aria-expanded'),'true');assert.equal(await work.locator('.wow-work-trigger[aria-expanded=true]').count(),1);
+    assert.equal(await button.locator('span').evaluate(e=>getComputedStyle(e).rotate),'0deg','Open panel label stays upright');
     const content=work.locator('.wow-work-content').nth(panel);assert.equal(await content.getAttribute('aria-hidden'),'false');
     await content.locator('img').evaluate(e=>e.decode());assert.ok(await content.locator('img').evaluate(e=>e.naturalWidth>0));
     if(!reduced)assert.equal(await content.locator('.wow-freight-float').evaluate(e=>getComputedStyle(e).animationPlayState),'paused');
@@ -63,7 +64,8 @@ try {
   await page.goto(origin,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.__WOW_RUNTIME__?.ready,null,{timeout:60000});
   const top=await page.locator('#by-sea .wow-sea-gateways').evaluate(e=>e.getBoundingClientRect().top+scrollY);
   for(let y=0;y<top;y+=650){await page.evaluate(y=>window.__WOW_RUNTIME__.lenis.scrollTo(y,{immediate:true,force:true}),y);await wait(60)}
-  await page.evaluate(y=>window.__WOW_RUNTIME__.lenis.scrollTo(y,{immediate:true,force:true}),top-200);await page.waitForTimeout(1300);
+  const currentTop=await page.locator('#by-sea .wow-sea-gateways').evaluate(e=>e.getBoundingClientRect().top+scrollY);
+  await page.evaluate(y=>window.__WOW_RUNTIME__.lenis.scrollTo(y,{immediate:true,force:true}),currentTop-200);await page.waitForTimeout(1300);
   const gateways=page.locator('#by-sea .wow-sea-gateways');assert.equal(await gateways.locator('a').count(),2);assert.match(await gateways.innerText(),/Mundra Port/);assert.match(await gateways.innerText(),/Nhava Sheva/);
   const rect=await gateways.boundingBox();assert.ok(rect&&rect.y+rect.height>88&&rect.y<900,'Ports are visible in the sea chapter');
   await page.screenshot({path:`${output}/sea-1440.png`});
