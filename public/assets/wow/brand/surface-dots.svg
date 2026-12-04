@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="350" viewBox="0 0 500 350">
+  <defs><pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#3185a3" opacity=".27"/></pattern><linearGradient id="fade" x2="1" y2="0"><stop stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient><mask id="soft"><rect width="500" height="350" fill="url(#fade)"/></mask></defs>
+  <rect width="500" height="350" fill="url(#dots)" mask="url(#soft)"/>
+</svg>
