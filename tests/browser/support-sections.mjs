@@ -7,6 +7,7 @@ const directory='reference/wow/support-expansion';
 await fs.mkdir(directory,{recursive:true});
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const results=[];
+const widths=process.argv.slice(2);
 
 async function checkInteractions(page) {
   assert.equal(await page.locator('.wow-directory').evaluate(e=>e.nextElementSibling?.id),'why-wow');
@@ -80,6 +81,7 @@ async function screenshots(page,width) {
 
 try {
   for(const [width,height]of [[1440,900],[768,1024],[390,844],[320,740]]) {
+    if(widths.length&&!widths.includes(String(width)))continue;
     const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
     const errors=[];page.on('pageerror',e=>errors.push(String(e)));
     await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.__copiedAddress=text}}}));
@@ -99,6 +101,7 @@ try {
   }
   // Exercise layout changes after traversing the unchanged normal-motion journey.
   for(const [width,height]of [[1440,900],[390,844]]) {
+    if(widths.length&&!widths.includes(String(width)))continue;
     const page=await browser.newPage({viewport:{width,height}});const errors=[];page.on('pageerror',e=>errors.push(String(e)));
     try {
       await page.goto(origin,{waitUntil:'domcontentloaded',timeout:60000});
