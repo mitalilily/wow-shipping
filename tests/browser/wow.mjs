@@ -1,4 +1,4 @@
-﻿import {chromium} from 'playwright';
+import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 const origin=process.env.TEST_ORIGIN||'http://127.0.0.1:4173';
@@ -57,6 +57,6 @@ try{
  }
  if(!requested.length||requested.includes('reduced'))for(const width of [1440,390]){
   const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});const result={viewport:{width,height:900},route:'reduced',checks:{}};results.push(result);
-  try{await page.goto(origin,{waitUntil:'networkidle'});await page.mouse.move(width/2,400);await page.mouse.wheel(0,1000);await page.waitForTimeout(500);assert.ok(await page.evaluate(()=>scrollY>100));assert.equal(await page.locator('canvas').count(),0);assert.equal(await page.evaluate(()=>!!window.__WOW_RUNTIME__),false);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));const summary=page.locator('.wow-faq summary').first();const wasOpen=await summary.locator('..').getAttribute('open');await summary.press('Enter');assert.notEqual(await summary.locator('..').getAttribute('open'),wasOpen);await page.screenshot({path:`reference/wow/browser/reduced-${width}.png`});result.checks.reducedMotion=true}catch(e){result.fatal=String(e);process.exitCode=1}await page.close();console.log('reduced',width,JSON.stringify(result))
+  try{await page.goto(origin,{waitUntil:'networkidle'});await page.mouse.move(width/2,400);await page.mouse.wheel(0,1000);await page.waitForFunction(()=>scrollY>100,null,{timeout:10000});assert.ok(await page.evaluate(()=>scrollY>100));assert.equal(await page.locator('canvas').count(),0);assert.equal(await page.evaluate(()=>!!window.__WOW_RUNTIME__),false);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));const summary=page.locator('.wow-faq summary').first();const wasOpen=await summary.locator('..').getAttribute('open');await summary.press('Enter');assert.notEqual(await summary.locator('..').getAttribute('open'),wasOpen);await page.screenshot({path:`reference/wow/browser/reduced-${width}.png`});result.checks.reducedMotion=true}catch(e){result.fatal=String(e);process.exitCode=1}await page.close();console.log('reduced',width,JSON.stringify(result))
  }
 }finally{await browser.close();await fs.writeFile('reference/wow/browser/results.json',JSON.stringify(results,null,2))}

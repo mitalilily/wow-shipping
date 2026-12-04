@@ -5,6 +5,7 @@ import {siteOrigin} from './deployment.mjs';
 const root=path.resolve(import.meta.dirname,'../..');
 const metadata=JSON.parse(await fs.readFile(path.join(root,'src/recovered/metadata.json'),'utf8'));
 const pages=[{id:'home',title:'WOW Shippings | Domestic & International Door-to-Door Shipping',description:site.hero.description},{id:'about',title:'About WOW Shippings | Built Around Your Shipment',description:'Meet WOW Shippings, based in Mohali and Delhi. Domestic and international shipping enquiries, planned around your next move.'},{id:'tracking',title:'Track a Shipment | WOW Shippings',description:'Get help with your AWB or consignment number. Track a shipment or ask the WOW Shippings team for an update.'},{id:'contact',title:'Contact WOW Shippings | Get a Shipping Quote',description:'Request a shipping quote on WhatsApp, call +91 7973546092 or email info@wowshippings.com.'}];
+pages.push({id:'english-privacy-policy',title:'Privacy Policy | WOW Shippings',description:'Read the existing WOW Shippings privacy policy and contact information.'});
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;');
 // Fetch the globe's module graph and point data while React's bundle loads.
 // Reduced-motion visits use the static home and do not need these files.
@@ -31,4 +32,4 @@ for(const p of pages){const folder=p.id==='home'?root:path.join(root,p.id);await
 const brand=path.join(root,'public/assets/wow/brand');await fs.mkdir(brand,{recursive:true});
 await fs.writeFile(path.join(brand,'favicon.svg'),'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#365cff"/><path d="M10 17 21 47 32 24 43 47 54 17" fill="none" stroke="white" stroke-width="5" stroke-linejoin="round"/><circle cx="32" cy="24" r="5" fill="white"/></svg>');
 // Retain supplied-theme social image and emblem assets.
-console.log('WOW: prepared four page entries and vector identity.');
+console.log(`WOW: prepared ${pages.length} page entries and identity assets.`);

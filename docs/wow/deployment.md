@@ -1,8 +1,57 @@
-# Netlify deployment
+# Production: VPS and custom domain
+
+The current website is served at **https://wowshippings.com/** from the authorized VPS at `200.97.176.249`. Hostinger manages DNS through `ns1.dns-parking.com` and `ns2.dns-parking.com`; the root A record points to the VPS and `www` is a CNAME to `wowshippings.com`. Wix is no longer required for website hosting or DNS. Email services are separate from this website deployment.
+
+The public build origin defaults to `https://wowshippings.com`. Set `WOW_SITE_URL` explicitly for other deployment destinations; `URL` is also supported for platform builds. The animation hostname allowlist and canonical/social metadata are generated from this public origin. Never put credentials in these variables or in the browser bundle.
+
+Nginx serves the five built entries: Home, About, Tracking, Contact, and the retained privacy policy. Services links to the homepage section; the existing booking addresses redirect to Contact. Unknown routes return HTTP 404. HTTP and the HTTPS `www` hostname redirect to the HTTPS apex domain.
+
+The shared tracking handler runs in a native Node 24 service bound to `127.0.0.1:3100`, behind Nginx request-size and rate limits. `server/production.mjs` adapts incoming requests without adding runtime dependencies. The systemd unit runs as the unprivileged `wowshipping` user and restarts after failures and server restarts. Nginx serves static assets directly.
+
+**Tracking provider connection remains pending.** Valid tracking requests return an explicit `503 NOT_CONFIGURED` and offer support, rather than inventing shipment events. Contact prepares a WhatsApp draft for the visitor to send. This deployment does not add email delivery or courier credentials.
+
+## Updating the VPS
+
+Build with Node 24 and package only the release inputs:
+
+```powershell
+$env:WOW_SITE_URL = 'https://wowshippings.com'
+npm ci
+npm run test:unit
+npm run build
+tar -czf .codex-tools/wow-vps-release.tgz dist server deploy package.json src/features/tracking/types.ts
+scp .codex-tools/wow-vps-release.tgz root@200.97.176.249:/opt/wow-runtime/wow-vps-release.tgz
+```
+
+The target server requires Nginx, Certbot with its Nginx plugin, and an official Node 24 installation available as `/usr/local/bin/node`. The `wowshipping` system account and `/var/www/wowshippings/releases` must exist. The initial production server has these prerequisites installed.
+
+Inside an authenticated SSH session, activate the uploaded release:
+
+```sh
+tar -xOf /opt/wow-runtime/wow-vps-release.tgz deploy/activate.sh | bash -s -- /opt/wow-runtime/wow-vps-release.tgz
+```
+
+Releases live under `/var/www/wowshippings/releases/<UTC timestamp>`, with an atomic `current` symlink. The activation script backs up existing configuration under `/var/backups/wowshippings`, validates Nginx, restarts the API, and checks its loopback health endpoint. Existing Nginx virtual-host configuration is retained on later deployments, preserving Certbot's TLS configuration. Inspect a failed activation before proceeding; restore the prior `current` symlink and configuration backup if necessary, validate Nginx, then restart the API and reload Nginx. Keep prior releases until the new one passes verification.
+
+The public certificate covers both domain names and renews through `certbot.timer`. Private keys stay on the VPS under `/etc/letsencrypt` and must never be copied into this repository. Check renewal with `certbot renew --dry-run` after DNS or Nginx changes.
+
+Verify each deployed release:
+
+```powershell
+node tools/wow/verify_deploy.mjs https://wowshippings.com
+$env:TEST_ORIGIN = 'https://wowshippings.com'
+node tests/browser/wow.mjs 1440 390 reduced
+```
+
+Browser checks prepare enquiry drafts with `window.open` intercepted; they send no messages. Evidence is written beneath ignored `reference/wow/`. VPS credentials, certificate keys, local tooling, screenshots, and source archives are excluded from public release inputs. GitHub pushes retain the source; they do not automatically deploy to this VPS. Use the release process above for subsequent VPS updates.
+
+# Previous Netlify deployment
+
+The following records describe the earlier Netlify setup, which is separate from the current VPS production site.
 
 `netlify.toml` publishes `dist`, uses the existing build command and bundles `netlify/functions/tracking.ts`. That wrapper exposes the shared validated request handler at `/api/tracking` with platform rate limiting. The Services alias redirects to the Home section; other missing pages retain HTTP 404.
 
-The public origin defaults to `https://wow-shipping.netlify.app`. To change it, set `WOW_SITE_URL` before a local production build. On a Netlify-hosted build, `URL` supplies the origin automatically. Both the animation hostname allowlist and canonical/social metadata use this origin. No credentials belong in that variable or the public build.
+For an intentional Netlify deployment, set `WOW_SITE_URL` to that site's URL before a local production build. On a Netlify-hosted build, `URL` supplies the origin automatically. No credentials belong in that variable or the public build.
 
 The deployment CLI is isolated under `.codex-tools/netlify-cli`. Netlify's authenticated configuration and workspace `.netlify` state must remain local and ignored. Publish only `dist` and the bundled tracking function; source archives, attachments, browser captures and local tooling are not public deployment inputs.
 

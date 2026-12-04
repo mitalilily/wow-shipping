@@ -1,0 +1,4 @@
+# Keep files executed or consumed on the Linux VPS stable across Windows checkouts.
+deploy/*.sh text eol=lf
+deploy/*.service text eol=lf
+deploy/nginx/*.conf text eol=lf

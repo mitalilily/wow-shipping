@@ -1,0 +1,11 @@
+import {PageShell} from './PageShell';
+import {site} from '../content/site';
+
+/** Existing company policy migrated from the previous website without rewriting its terms. */
+export default function PrivacyPage(){return <PageShell className="wow-policy-page"><section className="wow-section wow-policy-content"><p className="wow-eyebrow">WOW SHIPPINGS</p><h1>Privacy Policy</h1>
+  <h2>A legal disclaimer</h2><p>At WowShippings, your privacy is important to us. This Privacy Policy explains how we collect, use, disclose, and protect your information when you visit or use our website, www.wowshippings.com.</p><p>Please read this policy carefully. By accessing or using our services, you agree to the terms outlined below.</p>
+  <h2>Privacy Policy</h2><p>We may collect and process the following information:</p><ul><li>Personal Information: Name, address, email, phone number, and shipment details.</li><li>Payment Information: Billing and payment details for service transactions.</li><li>Technical Information: IP address, browser type, device information, and pages visited.</li><li>Communication Data: Any feedback, inquiries, or bookings submitted through our website forms.</li></ul>
+  <h2>How We Use Your Information</h2><p>We use the information we collect to:</p><ul><li>Provide shipping and logistics services globally and locally.</li><li>Process and manage shipments, bookings, and customer support.</li><li>Send service-related communications (booking confirmations, updates, etc.).</li><li>Improve our website, services, and customer experience.</li><li>Comply with legal obligations and protect against fraud or misuse.</li></ul>
+  <h2>Your Rights</h2><p>Depending on your location, you may have rights to:</p><ul><li>Access the personal data we hold about you.</li><li>Request correction or deletion of your data.</li><li>Object to or restrict certain types of processing.</li><li>Withdraw consent at any time (where applicable).</li></ul><p>To exercise these rights, please contact us at <a href={`mailto:${site.email}`}>{site.email}</a></p>
+  <h2>Cookies</h2><p>We may use cookies and similar tracking technologies to enhance your experience on our site. You can control cookies through your browser settings.</p><p>For more information, please refer to our site settings at <a href="/">www.wowshippings.com</a></p>
+</section></PageShell>}
