@@ -53,7 +53,7 @@
 .wow-benefit-note>p{font-size:12px;line-height:1.7;color:#285970;margin:0}
 .wow-benefit-visual{position:relative;min-height:340px;align-self:stretch;min-width:0}
 .wow-benefit-orbit{position:absolute;width:290px;height:290px;top:50%;left:50%;translate:-50% -50%;border-radius:50%;border:1px solid #73a8b356;box-shadow:0 0 0 32px #8fbfbb15,0 0 0 64px #8fbfbb0c;background:radial-gradient(ellipse,#c8e2db8f,transparent 70%)}
-.wow-benefit-visual>.wow-freight-asset{position:absolute;inset:8% -12% 13% -5%;width:117%;height:79%}
+.wow-benefit-visual>.wow-freight-asset{position:absolute;inset:8% 3% 13% 0;width:97%;height:79%}
 .wow-benefit-caption{position:absolute;bottom:27px;left:12%;font-size:9px;letter-spacing:.05em;color:#537887;line-height:1.5}
 .wow-choice .wow-choice-reach{display:flex;gap:15px;max-width:none;align-items:center;border:0;border-bottom:1px solid #bfd2d2;padding:20px 0;margin:12px 0 0}
 .wow-choice-reach>img{width:33px;height:33px;flex:none}
