@@ -1,4 +1,24 @@
 /* A restrained route-inspired surface system; no extra animation owners. */
+/* Mobile transport copy uses a pale surface; its original white-on-dark ink must not carry over. */
+@media(max-width:767px){
+ .wow-home .home-service-mb-second-screen .heading,
+ .wow-home .home-service-mb-second-screen .heading *{
+  color:#17191f!important;-webkit-text-fill-color:#17191f!important;background-image:none!important;
+ }
+ .wow-home .home-service-mb-second-screen .txt,
+ .wow-home .home-service-mb-second-screen .txt *{
+  color:#3e505c!important;-webkit-text-fill-color:#3e505c!important;background-image:none!important;
+ }
+ .wow-home .home-service-mb-desc .txt,
+ .wow-home .home-service-mb-second-screen .home-service-item-desc .txt,
+ .wow-home .home-service-mb-second-screen .home-service-sub-desc .txt{
+  font-size:16px!important;line-height:1.55!important;
+ }
+ .wow-home .home-service-mb-second-screen .home-service-item-title .heading,
+ .wow-home .home-service-mb-second-screen .home-service-sub-title .heading{font-size:17px;line-height:1.3}
+ .wow-home .home-service-mb-second-screen .home-service-item-ic img,
+ .wow-home .home-service-mb-second-screen .home-service-sub-ic img{filter:brightness(0) saturate(100%) invert(32%) sepia(78%) saturate(1467%) hue-rotate(174deg) brightness(93%) contrast(97%)}
+}
 .wow-surface-art{position:absolute!important;inset:0;overflow:hidden;pointer-events:none!important;z-index:0!important;color:#2e87ae;opacity:.13}
 .wow-surface-art>svg{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
 .wow-support,.wow-customer-stories,.wow-directory,.wow-choice,.wow-preparation,.wow-help-centre,.wow-resource-footer{isolation:isolate}

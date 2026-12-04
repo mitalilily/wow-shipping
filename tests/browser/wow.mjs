@@ -26,6 +26,14 @@ try{
     await page.screenshot({path:`${folder}/${route==='/'?'home':route.split('/')[1]}.png`,timeout:20000});result.checks.initial=true;
     if(width<1024){const toggle=page.locator('.wow-menu-toggle');await toggle.click();assert.equal(await toggle.getAttribute('aria-expanded'),'true');await page.screenshot({path:`${folder}/${route==='/'?'home':route.split('/')[1]}-menu.png`});await page.keyboard.press('Escape');assert.equal(await toggle.getAttribute('aria-expanded'),'false');assert.equal(await toggle.evaluate(e=>e===document.activeElement),true);result.checks.menu=true}
     if(route==='/'){
+     if(width<=767){
+      const contrast=await page.locator('.home-service-mb-second-screen .heading,.home-service-mb-second-screen .txt').evaluateAll(elements=>{
+       const luminance=rgb=>rgb.map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((sum,x,i)=>sum+x*[.2126,.7152,.0722][i],0);
+       const background=luminance([237,245,242]);
+       return elements.map(e=>{const s=getComputedStyle(e),ink=s.webkitTextFillColor.match(/[\d.]+/g)?.map(Number)||[];const foreground=luminance(ink.slice(0,3));return {text:e.textContent?.trim(),ratio:(Math.max(background,foreground)+.05)/(Math.min(background,foreground)+.05),font:parseFloat(s.fontSize)}}).filter(e=>e.text);
+      });
+      assert.ok(contrast.length>=10);assert.ok(contrast.every(e=>e.ratio>=4.5),'Mobile service copy contrasts with its pale background');assert.ok(contrast.every(e=>e.font>=16),'Mobile service copy stays readable');result.checks.mobileServiceContrast=true;
+     }
      const maximum=await page.evaluate(()=>{const owner=innerWidth<=767?document.querySelector('.body-inner'):document.documentElement;return owner.scrollHeight-innerHeight});const positions=[];for(let y=0;y<maximum;y+=Math.floor(height*.8))positions.push(y);positions.push(maximum);result.checkpoints=positions.length;result.height=maximum+height;
      for(let i=0;i<positions.length;i++){await scroll(page,positions[i]);if(i%5===0||i===positions.length-1)await page.screenshot({path:`${folder}/story-${String(i).padStart(3,'0')}.png`,timeout:20000})}
      await page.waitForTimeout(2000);await page.screenshot({path:`${folder}/footer.png`});

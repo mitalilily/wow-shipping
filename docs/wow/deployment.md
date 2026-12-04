@@ -35,6 +35,12 @@ Releases live under `/var/www/wowshippings/releases/<UTC timestamp>`, with an at
 
 The public certificate covers both domain names and renews through `certbot.timer`. Private keys stay on the VPS under `/etc/letsencrypt` and must never be copied into this repository. Check renewal with `certbot renew --dry-run` after DNS or Nginx changes.
 
+## Favicon and search discovery
+
+The supplied four-colour emblem is the source at `public/assets/wow/brand/favicon.png`. Site preparation publishes the same square 64px image at `/favicon.png`, wraps it in `/favicon.ico`, and updates the legacy SVG path. All page headers reference the root favicon. The public `robots.txt` and five-page `sitemap.xml` are generated for the selected build origin. Search engines control their cached result icons; after a domain migration the owner can request a homepage recrawl using Google Search Console's URL Inspection tool. An immediate Google result update is not guaranteed.
+
+During nameserver propagation, compare public resolver answers with the VPS address before treating an old Wix response as an application failure. Some networks can retain the previous Wix delegation while Google and Cloudflare already return Hostinger's records. Direct VPS checks must retain hostname and certificate validation, and their evidence must explicitly identify any DNS override. Do not add permanent hosts-file overrides or disable TLS validation to hide propagation issues.
+
 Verify each deployed release:
 
 ```powershell
