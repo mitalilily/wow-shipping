@@ -1,0 +1,129 @@
+/* Motion belongs to the freight artwork; the existing scroll journey stays in control. */
+.wow-freight-asset{position:relative;width:100%;height:100%;isolation:isolate;overflow:hidden}
+.wow-freight-float{position:absolute;inset:7% 5%;z-index:2;animation-play-state:paused!important;transform-origin:50% 60%}
+.wow-freight-float>img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 14px 12px #102f4f20)}
+.wow-freight-ground{position:absolute;left:16%;right:16%;bottom:14%;height:1px;background:#96acbb70;z-index:0}
+.wow-freight-trail{position:absolute;inset:22% 0 18%;background:repeating-linear-gradient(0deg,transparent 0 36px,#94acb52b 37px,transparent 38px 72px);opacity:.65;mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);animation-play-state:paused!important}
+.wow-freight-asset-air .wow-freight-ground{display:none}
+.wow-freight-asset-air .wow-freight-float{inset:-5% 4%;rotate:-8deg}
+.wow-freight-asset-cargo .wow-freight-float{inset:7% 14%}
+.wow-freight-asset-sea .wow-freight-float{inset:2% 8%}
+.wow-freight-asset-sea .wow-freight-ground{height:10px;bottom:15%;background:repeating-linear-gradient(0deg,#70a8c161 0 1px,transparent 1px 5px);border-radius:50%}
+.wow-freight-asset.is-moving>.wow-freight-float,.wow-freight-asset.is-moving>.wow-freight-trail{animation-play-state:running!important}
+@media(prefers-reduced-motion:no-preference){
+ .wow-freight-asset-road .wow-freight-float{animation:wow-road-cruise 7s ease-in-out infinite}
+ .wow-freight-asset-air .wow-freight-float{animation:wow-air-cruise 9s ease-in-out infinite}
+ .wow-freight-asset-cargo .wow-freight-float{animation:wow-cargo-lift 6s ease-in-out infinite}
+ .wow-freight-asset-sea .wow-freight-float{animation:wow-sea-cruise 8s ease-in-out infinite}
+ .wow-freight-trail{animation:wow-route-flow 9s linear infinite}
+ @keyframes wow-road-cruise{0%,100%{transform:translate(-3%,0)}48%{transform:translate(3%,-2px)}52%{transform:translate(3%,0)}}
+ @keyframes wow-air-cruise{0%,100%{transform:translate(-3%,3%) rotate(-1deg)}50%{transform:translate(3%,-3%) rotate(1deg)}}
+ @keyframes wow-cargo-lift{0%,100%{transform:translateY(2%) rotate(-.4deg)}50%{transform:translateY(-3%) rotate(.4deg)}}
+ @keyframes wow-sea-cruise{0%,100%{transform:translate(-2%,1%) rotate(-.7deg)}50%{transform:translate(2%,-1%) rotate(.7deg)}}
+ @keyframes wow-route-flow{from{transform:translateX(20px)}to{transform:translateX(-20px)}}
+}
+
+/* Isolate the inner-page stage from the customer-review component. */
+.wow-shipment-story .wow-story-stage{position:sticky;top:110px;align-self:start;margin-top:32px;min-height:0;background:transparent;color:var(--wow-ink)}
+.wow-shipment-story{padding-top:65px;padding-bottom:35px;background:#edf2f3}
+.wow-story-heading{padding-bottom:32px}
+.wow-story-heading>p:last-child{font-size:14px;line-height:1.6;max-width:32ch}
+.wow-shipment-story .wow-story-visual{height:clamp(260px,31vw,440px);background:#e2ebee;border-radius:3px 60px 3px 3px;margin-top:18px;isolation:isolate}
+.wow-shipment-story .wow-story-scene{overflow:hidden}
+.wow-shipment-story .wow-story-ghost{top:13%;left:6%;font-family:var(--wow-font);font-size:clamp(40px,5.5vw,90px);color:#bdd0d8;opacity:.55;letter-spacing:-.055em}
+.wow-shipment-story .wow-story-object{inset:14% 0 4%;height:82%;width:100%;filter:none;z-index:2}
+.wow-shipment-story .wow-story-scene-air .wow-story-object{inset:0;height:100%;rotate:0}
+.wow-shipment-story .wow-story-cloud{opacity:.18;bottom:-38%;z-index:0}
+.wow-shipment-story .wow-story-stage-caption{font-family:var(--wow-font);font-size:11px;padding:15px 0;line-height:1.5}
+.wow-shipment-story .wow-story-chapter-nav a{font-size:13px;min-height:48px;color:#526675}
+.wow-shipment-story .wow-story-chapter-nav a[aria-current]{color:#075d9c}
+.wow-story-step,#contact-journey .wow-story-step{min-height:54vh;padding:45px 0}
+.wow-story-step h3{font-size:clamp(32px,3.2vw,54px);line-height:1.1}
+.wow-story-step>p:not(.wow-eyebrow){color:#486270;max-width:47ch}
+.wow-about-vehicle>.wow-freight-asset{height:285px}
+.wow-about-based{font-size:16px!important;color:#315b77!important;font-weight:600;margin:20px 0 26px}
+.wow-about-connections{margin-top:24px!important;padding-left:20px;border-left:2px solid #0875c8;color:#46616d}
+.wow-about-connections>strong{display:block;margin-bottom:10px;color:#143a56;font-weight:600}
+
+/* Compact, distinct surfaces for preparation and questions. */
+.wow-choice,.wow-preparation,.wow-help-centre{padding-top:65px;padding-bottom:65px}
+.wow-choice-list summary{min-height:96px;padding-block:20px}
+.wow-preparation{grid-template-columns:.8fr 1.15fr;gap:7%;align-items:start}
+.wow-preparation h2,.wow-help-centre h2{font-size:clamp(36px,3.6vw,58px);margin:18px 0 20px}
+.wow-preparation-intro>p:not(.wow-eyebrow){max-width:38ch;margin-bottom:20px}
+.wow-preparation-visual{height:220px;margin:20px 0 23px;position:relative;border-top:1px solid #cbd5d7;border-bottom:1px solid #cbd5d7}
+.wow-preparation-visual>.wow-freight-asset{position:absolute;inset:15% 0 9%;height:76%}
+.wow-preparation-route{position:absolute;top:12px;left:0;right:0;display:flex;justify-content:space-between;font-size:10px;font-weight:600;letter-spacing:.05em;color:#497188;line-height:1.5}
+.wow-preparation-route>span{color:#0875c8;font-size:17px;font-weight:400}
+.wow-preparation-visual-caption{position:absolute;bottom:13px;left:0;font-size:9px;line-height:1.5;letter-spacing:.05em;color:#5a727f}
+.wow-preparation-sheet{border:0;border-left:1px solid #d0d9d8;border-bottom:1px solid #d0d9d8;border-top:3px solid #0875c8;box-shadow:12px 12px 0 #e9eeed;clip-path:polygon(0 0,calc(100% - 25px) 0,100% 25px,100% 100%,0 100%)}
+.wow-preparation-content{padding:25px 6% 20px}
+.wow-preparation-heading{margin-bottom:14px}
+.wow-preparation-content h3{font-size:24px!important;line-height:1.3;margin-bottom:10px}
+.wow-preparation-content>p{font-size:14px;line-height:1.7;margin-bottom:17px}
+.wow-preparation-progress{height:3px;background:#dce5e5;margin:0 0 21px;overflow:hidden}
+.wow-preparation-progress>span{display:block;height:100%;background:#0875c8;transition:width .3s}
+.wow-preparation-checks>label{min-height:54px;padding:14px 0;font-size:14px;line-height:1.65}
+.wow-preparation-content>.wow-preparation-tip{margin-top:18px;min-height:38px;font-size:13px}
+.wow-help-centre{background:#eef3f5;grid-template-columns:.8fr 1.15fr;gap:7%;border-block:1px solid #d8e2e5}
+.wow-help-visual{position:relative;height:160px;max-width:390px;margin:24px 0 20px;overflow:hidden}
+.wow-help-visual>span{position:absolute;left:0;top:0;font-size:10px;letter-spacing:.06em;color:#58778b}
+.wow-help-visual>.wow-freight-asset{position:absolute;top:14px;left:0;right:0;height:148px}
+.wow-faq-human{margin-top:24px;padding-left:18px}
+.wow-faq-human>.wow-eyebrow{display:block;margin-bottom:10px}
+.wow-help-centre details{border-color:#bdd0d8}
+.wow-help-centre details[open]{background:#fffdf8;border-radius:0 20px 0 0}
+.wow-help-centre summary{min-height:73px;padding:18px 8px 18px 0;font-size:16px}
+.wow-help-centre details>p{font-size:14px;padding:0 24px 22px 0;line-height:1.8}
+.wow-help-centre .wow-faq-count{margin:17px 0}
+
+/* A compact expanding freight strip, using WOW assets and its existing palette. */
+.wow-work-with-us{padding:65px 0 52px;border-bottom:1px solid #cfd9da;position:relative;z-index:1;color:var(--wow-ink)}
+.wow-work-heading{display:flex;justify-content:space-between;gap:40px;align-items:end;margin-bottom:28px}
+.wow-work-heading .wow-eyebrow{color:#0875c8;font-size:12px;letter-spacing:.07em}
+.wow-work-heading h2{font-family:var(--wow-font);font-size:clamp(34px,3.5vw,56px);font-weight:500;line-height:1.1;letter-spacing:-.04em;margin:18px 0 0}
+.wow-work-heading h2 span{color:#81766a}
+.wow-work-heading-end>p{font-size:15px;line-height:1.7;color:#506777;margin:0 0 15px}
+.wow-work-play{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:44px;min-width:145px;border:1px solid #bdcbd1;border-radius:24px;padding:9px 16px;background:transparent;color:#214e68;font:inherit;font-size:12px;cursor:pointer}
+.wow-work-play>span{color:#0875c8;font-size:17px;line-height:1}
+.wow-work-panels{display:flex;gap:10px;min-width:0;height:350px}
+.wow-work-panel{flex:0 0 9%;min-width:0;position:relative;background:#dbe8ec;border-radius:35px 35px 4px 4px;overflow:hidden;isolation:isolate;transition:flex-basis .7s cubic-bezier(.2,.7,.2,1),background .5s}
+.wow-work-panel:nth-child(2){background:#c6dae3}.wow-work-panel:nth-child(3){background:#dce1d9}.wow-work-panel:nth-child(4){background:#dae8f3}
+.wow-work-panel.is-open{flex:1 1 0;background:#0a2043;border-radius:35px 80px 4px 4px}
+.wow-work-trigger{position:relative;width:100%;height:100%;z-index:3;display:flex;align-items:center;justify-content:center;gap:16px;border:0;background:transparent;padding:22px 12px;font:inherit;color:#21425c;cursor:pointer}
+.wow-work-trigger>span{writing-mode:vertical-rl;rotate:180deg;font-weight:500;letter-spacing:-.02em;font-size:19px;white-space:nowrap}
+.wow-work-trigger>b{position:absolute;bottom:25px;left:0;right:0;font-size:24px;line-height:1;text-align:center;font-weight:400;color:#0875c8}
+.wow-work-panel.is-open .wow-work-trigger{position:absolute;top:0;left:0;right:0;height:58px;justify-content:flex-start;padding:19px 32px;color:#ecf5fb}
+.wow-work-panel.is-open .wow-work-trigger>span{writing-mode:horizontal-tb;rotate:0;font-size:14px;letter-spacing:.01em}
+.wow-work-panel.is-open .wow-work-trigger>b{left:auto;right:35px;bottom:auto;top:19px;font-size:20px;color:#7cc3f4}
+.wow-work-content{position:absolute;inset:60px 0 0;visibility:hidden;opacity:0;overflow:hidden;color:#f8f4ed;transition:opacity .25s}
+.wow-work-panel.is-open .wow-work-content{visibility:visible;opacity:1;transition:opacity .5s .25s}
+.wow-work-panel-copy{position:relative;z-index:2;width:49%;padding:20px 0 0 32px}
+.wow-work-panel-copy>.wow-eyebrow{font-size:9px;color:#a3cce6;letter-spacing:.06em;margin:0 0 16px;line-height:1.6}
+.wow-work-panel-copy h3{font-family:var(--wow-font);font-size:clamp(23px,2.3vw,37px);font-weight:500;line-height:1.18;letter-spacing:-.035em;color:#f8f4ed;margin:0 0 18px}
+.wow-work-panel-copy>p:last-child{font-size:14px;line-height:1.7;color:#bfd3e3;margin:0;max-width:34ch}
+.wow-work-content>.wow-freight-asset{position:absolute;right:-4%;top:4%;width:56%;height:81%;z-index:0}
+.wow-work-content .wow-freight-float>img{filter:drop-shadow(0 18px 12px #00000032)}
+.wow-work-panel-note{position:absolute;bottom:21px;left:32px;font-size:9px;letter-spacing:.04em;color:#9fbcd0;line-height:1.5}
+.wow-work-panel.is-open .wow-freight-trail{opacity:.25}
+.wow-work-panels:has(.wow-work-panel:focus-visible){outline-offset:6px}
+.wow-work-trigger:focus-visible{outline:2px solid #0875c8;outline-offset:-5px;border-radius:inherit}
+.wow-work-panel.is-open .wow-work-trigger:focus-visible{outline-color:#7cc3f4}
+
+/* Port information is part of the original sea story, away from moving artwork. */
+.wow-sea-gateways{position:relative;z-index:3;margin-top:30px;padding:21px 0;border-block:1px solid #8dabb44d;max-width:620px}
+.wow-sea-gateways>.wow-eyebrow{color:#145a83;font-family:var(--wow-font);font-size:11px;letter-spacing:.08em;margin:0 0 17px}
+.wow-sea-port-list{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.wow-sea-port{display:flex;flex-direction:column;gap:7px;color:#123d59;font-family:var(--wow-font);font-size:22px;line-height:1.2;letter-spacing:-.03em;text-decoration:none}
+.wow-sea-port>span{font-size:12px;line-height:1.5;letter-spacing:0;color:#366e89}
+.wow-sea-gateways>.wow-sea-note{font-family:var(--wow-font);font-size:13px;line-height:1.6;color:#496775;max-width:60ch;margin:18px 0 0}
+.wow-sea-port:hover{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:1023px){.wow-work-panels{height:350px;gap:8px}.wow-work-panel{flex-basis:8%}.wow-work-trigger>span{font-size:16px}.wow-work-panel-copy{width:57%;padding-left:24px}.wow-work-panel-copy h3{font-size:26px}.wow-work-content>.wow-freight-asset{right:-14%;width:60%;top:15%;height:70%}.wow-work-panel-copy>p:last-child{font-size:13px}.wow-work-panel-note{left:24px;font-size:8px}.wow-work-heading h2{font-size:40px}.wow-sea-gateways{margin-top:24px}.wow-sea-port{font-size:19px}.wow-preparation-visual{height:190px}}
+@media(max-width:767px){
+ .wow-shipment-story{padding:45px 5% 20px}.wow-shipment-story .wow-story-stage{top:72px;margin-top:0;padding-top:10px;background:#edf2f3;z-index:3}.wow-shipment-story .wow-story-visual{height:185px;margin-top:8px;border-top-right-radius:36px}.wow-shipment-story .wow-story-stage-caption{padding:10px 0;font-size:10px}.wow-shipment-story .wow-story-chapter-nav a{font-size:11px;min-height:44px}.wow-shipment-story .wow-story-ghost{font-size:48px}.wow-story-step,#contact-journey .wow-story-step{min-height:390px;padding:35px 0;scroll-margin-top:360px}.wow-story-step:last-child{min-height:450px;padding-bottom:80px;justify-content:flex-start}.wow-story-step h3{font-size:33px}.wow-about-vehicle>.wow-freight-asset{height:240px}.wow-about-based{font-size:15px!important}.wow-about-connections{font-size:15px!important}
+ .wow-choice,.wow-preparation,.wow-help-centre{padding:48px 5%;gap:28px}.wow-preparation h2,.wow-help-centre h2{font-size:clamp(34px,9vw,45px)}.wow-preparation-visual{height:175px;margin:17px 0 22px}.wow-preparation-intro>p:not(.wow-eyebrow){font-size:14px;margin-bottom:17px}.wow-preparation-visual-caption{font-size:8px}.wow-preparation-route{font-size:9px}.wow-preparation-content{padding:20px 6%}.wow-preparation-content h3{font-size:22px!important}.wow-preparation-content>p{font-size:13px;line-height:1.75}.wow-preparation-content>.wow-preparation-tip{font-size:12px;min-height:34px}.wow-preparation-checks>label{font-size:13px;padding:13px 0;min-height:52px}.wow-preparation-sheet{box-shadow:8px 8px 0 #e9eeed}.wow-preparation-tabs>button{min-height:54px;font-size:11px}.wow-preparation-progress{margin-bottom:18px}
+ .wow-help-visual{height:138px;max-width:none;margin:18px 0}.wow-help-visual>.wow-freight-asset{height:130px}.wow-faq-human{margin-top:18px}.wow-help-centre summary{min-height:69px;padding:17px 0;font-size:15px}.wow-help-centre details{padding-inline:14px}.wow-help-centre details>p{font-size:13px;padding:0 6px 19px 0;line-height:1.8}.wow-help-centre .wow-faq-count{margin:15px 0}
+ .wow-work-with-us{padding:48px 0 36px}.wow-work-heading{display:block;margin-bottom:22px}.wow-work-heading h2{font-size:clamp(32px,8.5vw,45px);margin-top:16px}.wow-work-heading-end{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-top:20px}.wow-work-heading-end>p{font-size:12px;margin:0;max-width:24ch}.wow-work-play{font-size:11px;min-width:118px;padding:8px 12px;gap:9px}.wow-work-panels{height:auto;display:flex;flex-direction:column;gap:8px}.wow-work-panel{flex:0 0 54px;min-height:54px;border-radius:24px 24px 3px 3px;transition:flex-basis .5s ease}.wow-work-panel.is-open{flex:0 0 335px;border-radius:24px 55px 3px 3px}.wow-work-trigger{height:54px;justify-content:flex-start;padding:15px 22px}.wow-work-trigger>span{writing-mode:horizontal-tb;rotate:0;font-size:15px}.wow-work-trigger>b{left:auto;right:24px;bottom:auto;top:17px;font-size:21px}.wow-work-panel.is-open .wow-work-trigger{height:54px;padding:15px 22px}.wow-work-panel.is-open .wow-work-trigger>b{right:26px;top:17px}.wow-work-content{inset:54px 0 0}.wow-work-panel-copy{width:100%;padding:12px 24px 0}.wow-work-panel-copy>.wow-eyebrow{font-size:8px;margin-bottom:12px;max-width:90%}.wow-work-panel-copy h3{font-size:25px;line-height:1.15;margin-bottom:12px;max-width:18ch}.wow-work-panel-copy>p:last-child{font-size:12px;line-height:1.65;max-width:36ch}.wow-work-content>.wow-freight-asset{top:48%;right:-8%;width:72%;height:48%;opacity:.9}.wow-work-panel-note{bottom:15px;left:24px;max-width:36%;font-size:7px;line-height:1.65}
+ .wow-sea-gateways{margin-top:23px;padding:17px 0;max-width:100%}.wow-sea-gateways>.wow-eyebrow{font-size:10px;margin-bottom:13px}.wow-sea-port-list{gap:15px}.wow-sea-port{font-size:18px}.wow-sea-port>span{font-size:10px}.wow-sea-gateways>.wow-sea-note{font-size:12px;line-height:1.65;margin-top:14px}
+}
+@media(prefers-reduced-motion:reduce){.wow-shipment-story .wow-story-stage{position:relative;top:0}.wow-story-step,#contact-journey .wow-story-step{min-height:0;padding:28px 0}.wow-story-step:last-child{min-height:0;padding-bottom:28px}.wow-freight-float,.wow-freight-trail{animation:none!important}.wow-work-panel,.wow-work-content,.wow-preparation-progress>span{transition:none}}

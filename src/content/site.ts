@@ -7,7 +7,12 @@ export const site = {
   coverage: 'Serving PAN India & 150+ countries worldwide',
   businessContact: {phone:'+91 821 949 9211',whatsappHref:'https://wa.me/918219499211'},
   instagram: {handle:'@wowshippings',href:'https://www.instagram.com/wowshippings/'},
-  companyDescription: 'Based in Mohali, Punjab, WOW Shippings arranges domestic and international shipping for personal parcels and business shipments. From doorstep pickup to documentation and delivery, our team helps you plan each shipment around what you are sending and where it needs to go.',
+  basedIn: 'Based in Mohali and Delhi.',
+  seaGateways: {
+    note:'Ask us about sea-freight connections through Mundra and Nhava Sheva. Route and sailing options are confirmed for your shipment.',
+    ports:[{name:'Mundra Port',region:'Gujarat',url:'https://www.adaniports.com/ports-and-terminals/mundra-port'},{name:'Nhava Sheva',region:'JNPA · Maharashtra',url:'https://www.jnport.gov.in/'}],
+  },
+  companyDescription: 'Based in Mohali and Delhi, WOW Shippings arranges domestic and international shipping for personal parcels and business shipments. From doorstep pickup to documentation and delivery, our team helps you plan each shipment around what you are sending and where it needs to go.',
   privacy: 'https://www.wowshippings.com/english-privacy-policy',
   nav: [{label:'Home',href:'/'},{label:'About',href:'/about/'},{label:'Tracking',href:'/tracking/'},{label:'Contact Us',href:'/contact/'}],
   hero: {kicker:'DOMESTIC + INTERNATIONAL • DOOR TO DOOR', lines:['From Your Door','To Theirs.','Anywhere In The World.'], subheading:'Doorstep Pickup. Doorstep Delivery.', description:'Domestic and international shipping for personal parcels and business shipments — picked up from your door and delivered to their door, with live tracking, transparent pricing and insured delivery.'},

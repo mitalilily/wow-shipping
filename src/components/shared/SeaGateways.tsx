@@ -1,0 +1,2 @@
+import {site} from '../../content/site';
+export function SeaGateways(){return <aside className="wow-sea-gateways"><p className="wow-eyebrow">BY SEA · INDIA’S GATEWAYS</p><div className="wow-sea-port-list">{site.seaGateways.ports.map(port=><a className="wow-sea-port" key={port.name} href={port.url} target="_blank" rel="noopener noreferrer">{port.name}<span>{port.region} ↗</span></a>)}</div><p className="wow-sea-note">{site.seaGateways.note}</p></aside>}

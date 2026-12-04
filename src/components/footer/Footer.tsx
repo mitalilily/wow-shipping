@@ -2,12 +2,14 @@ import {useEffect,useState} from 'react';
 import {site} from '../../content/site';
 import {BrandMark} from '../shared/BrandMark';
 import {ParticleSignature} from './ParticleSignature';
+import {WhyWorkWithUs} from './WhyWorkWithUs';
 import {refreshSupportLayout} from '../shared/supportLayout';
 export function Footer(){
  const [copyMessage,setCopyMessage]=useState('');
  useEffect(refreshSupportLayout,[copyMessage]);
  const copyAddress=async()=>{try{await navigator.clipboard.writeText(site.location);setCopyMessage('Address copied.')}catch{setCopyMessage('Select the address above to copy it.')}};
  return <footer className="wow-footer wow-resource-footer" data-wow-chapter="arrival">
+ <WhyWorkWithUs/>
  <div className="wow-footer-top"><p className="wow-eyebrow">SHIPPING. MADE SIMPLE.</p><span className="wow-footer-arrival"><span/> Here to help.</span></div>
  <div className="wow-footer-shortcuts" aria-label="Shipping shortcuts"><a href="/contact/" data-barba-prevent="all"><strong>Plan your shipment</strong><span>Get a quote and talk through the details.</span><b aria-hidden="true">↗</b></a><a href="/tracking/" data-barba-prevent="all"><strong>Find your next update</strong><span>Start with your AWB or consignment number.</span><b aria-hidden="true">↗</b></a><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer"><strong>Talk to a person</strong><span>Bring your questions. We’ll help with the next step.</span><b aria-hidden="true">↗</b></a></div>
  <div className="wow-footer-grid">

@@ -8,7 +8,7 @@ export function WhyChooseWOW() {
       <p className="wow-eyebrow">WHY CHOOSE WOW</p>
       <h2 id="choice-title">Good shipping.<br/><span>Personal attention.</span></h2>
       <p>A parcel carries more than its contents. It can carry a deadline, a customer promise or a little piece of home. We help you work through the details that matter.</p>
-      <div className="wow-choice-reach"><img src="/assets/wow/brand/emblem-small.webp" alt="" width="44" height="44" loading="lazy"/><div><strong>From Mohali, to your next destination.</strong><span>PAN India · 150+ countries worldwide</span></div></div>
+      <div className="wow-choice-reach"><img src="/assets/wow/brand/emblem-small.webp" alt="" width="44" height="44" loading="lazy"/><div><strong>From your doorstep to your destination.</strong><span>PAN India · 150+ countries worldwide</span></div></div>
       <a className="wow-text-link" href="/contact/" data-barba-prevent="all">Talk through your shipment <span aria-hidden="true">↗</span></a>
     </div>
     <div className="wow-choice-list">{shippingBenefits.map((benefit,index)=><details key={benefit.icon} open={index===0?true:undefined} onToggle={refreshSupportLayout}>

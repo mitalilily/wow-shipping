@@ -69,8 +69,13 @@ for(const name of names){
  }
  if(name==='WhyUs'){
   tree.attrs['data-wow-chapter']='sea';
+  tree.attrs.id='by-sea';
   inside(tree,'home-why-label','txt','Why WOW');
   inside(tree,'home-why-title','heading','Good shipping starts with a conversation.');
+  find(tree,'home-why-text-wrap').children.push(node('aside','wow-sea-gateways',[
+   node('p','wow-eyebrow',['BY SEA · INDIA’S GATEWAYS']),
+   node('div','wow-sea-port-list',site.seaGateways.ports.map(port=>node('a','wow-sea-port',[port.name,node('span','',[`${port.region} ↗`])],{href:port.url,target:'_blank',rel:'noopener noreferrer'}))),node('p','wow-sea-note',[site.seaGateways.note]),
+  ]));
   const items=all(tree,'home-why-main-item');for(let i=0;i<items.length;i++){
    if(i>=3){prune(tree,n=>n===items[i]);continue}const r=site.reasons[i];inside(items[i],'home-why-main-item-title','heading',r.title);inside(items[i],'home-why-main-item-desc','txt',r.description);
   }

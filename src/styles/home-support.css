@@ -18,7 +18,7 @@
 .wow-review-selector-mark{margin-left:auto;font-size:22px;color:#0875c8;opacity:.35}
 .wow-review-selectors>button[aria-pressed=true] .wow-review-initials{background:#0875c8;border-color:#0875c8;color:white}
 .wow-review-selectors>button[aria-pressed=true] .wow-review-selector-mark{opacity:1}
-.wow-story-stage{min-width:0;background:#0a2043;color:#fff7eb;position:relative;align-self:stretch}
+.wow-review-stage{min-width:0;background:#0a2043;color:#fff7eb;position:relative;align-self:stretch}
 .wow-featured-story{display:flex;flex-direction:column;min-height:520px;margin:0;padding:45px 8% 32px;position:relative}
 .wow-story-quote{font-size:100px;line-height:.9;letter-spacing:-.05em;color:#5cb5f5;height:64px;font-weight:500}
 .wow-featured-story>.wow-eyebrow{font-size:11px;color:#a9cce7;margin:18px 0 24px}
