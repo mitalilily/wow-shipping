@@ -1,0 +1,19 @@
+/* A quiet route landscape follows the truck through the mobile story. */
+@media(max-width:767px){
+ .wow-home .home-service-mb-stick.first-screen{
+  background-image:url('/assets/wow/brand/truck-route-surface.svg'),linear-gradient(145deg,#f9f7ef,#e9f2ef);
+  background-size:100% 100svh,100% 100%;background-repeat:repeat-y,no-repeat;
+ }
+ .wow-home .home-service-mb-truck-wrap{background:url('/assets/wow/brand/truck-route-surface.svg') right top/100% 100svh repeat-y}
+ .wow-home .home-service-mb-truck-stick{isolation:isolate}
+ .wow-home .home-service-mb-truck-stick:before{
+  content:'';position:absolute;z-index:-1;pointer-events:none;
+  box-sizing:border-box;width:140%;height:400svh;left:-20%;top:-180svh;
+  border-left:2px solid #fdfbf2;border-right:2px solid #fdfbf2;
+  background:repeating-linear-gradient(to bottom,#fffaf0 0 23px,transparent 23px 54px) center/2px 100% no-repeat,linear-gradient(90deg,#c4d3d6,#d4e0e1 50%,#c4d3d6);
+  box-shadow:0 0 0 1px #a1b8bd66,0 0 0 9px #cededb3d;
+  mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);
+ }
+ /* Keep the source's two full-screen road borders from duplicating the new lane. */
+ .wow-home .home-service-mb-road-line{background:none}
+}
