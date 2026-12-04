@@ -11,6 +11,7 @@ import './styles/home-support.css';
 import './styles/connection-scenes.css';
 import './styles/surface-language.css';
 import './styles/privacy.css';
+import './styles/mobile-clarity.css';
 
 const root=document.getElementById('root');
 if(!root)throw new Error('Missing application root');

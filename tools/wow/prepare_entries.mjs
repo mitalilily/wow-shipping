@@ -12,7 +12,7 @@ const icons='<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png"
 // Reduced-motion visits use the static home and do not need these files.
 const globeWarmup=`<script>
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  for (const href of ['/assets/wow-runtime/main.js?brand=navy-orange', '/assets/wow-runtime/chunks/Home-CZ3JhV-m.js?brand=navy-orange', '/assets/wow-runtime/chunks/my-flights-DRrlP7HY.js', '/assets/wow-runtime/chunks/vendor-three-DebrQqf4.js']) {
+  for (const href of ['/assets/wow-runtime/main.js?rev=mobile-type-20261204', '/assets/wow-runtime/chunks/Home-CZ3JhV-m.js?rev=mobile-type-20261204', '/assets/wow-runtime/chunks/my-flights-DRrlP7HY.js', '/assets/wow-runtime/chunks/vendor-three-DebrQqf4.js']) {
     const link = document.createElement('link');
     link.rel = 'modulepreload';
     link.href = href;

@@ -4,7 +4,8 @@ let boot:Promise<void>|undefined;
 export function startHomepage():Promise<void> {
   if(boot)return boot;
   boot=(async()=>{
-    const runtimeURL='/assets/wow-runtime/main.js?brand=navy-orange';
+    if(document.fonts)await document.fonts.ready;
+    const runtimeURL='/assets/wow-runtime/main.js?rev=mobile-type-20261204';
     await import(/* @vite-ignore */ runtimeURL);
   })().catch((error:unknown)=>{
     window.__UC_BOOT_ERROR__=String(error);

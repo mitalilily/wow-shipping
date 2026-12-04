@@ -1,0 +1,33 @@
+/* Phone typography is laid out by the browser, clear of the inherited split-text masks. */
+@media(max-width:767px){
+ .wow-home .home-hero-text-wrap{padding:44svh 5vw 40px!important;min-height:100svh;align-items:stretch}
+ .wow-home .home-hero-text-wrap:before{inset:32svh 0 0;background:linear-gradient(transparent,#fff8f2f5 100px,#fff8f2 180px)}
+ .wow-home .home-hero-title,.wow-home .home-hero-title .h1{width:100%!important;max-width:100%!important;height:auto!important;overflow:visible!important}
+ .wow-home .home-hero-title .h1{font-size:clamp(34px,10vw,46px)!important;line-height:1.12!important;letter-spacing:-.03em!important;word-spacing:normal;word-break:normal;overflow-wrap:normal;hyphens:none}
+ .wow-home .home-hero-title .h1>div{white-space:normal!important}
+ .wow-home .home-hero-title{margin-bottom:22px}
+ .wow-home .home-hero-desc{width:100%!important;max-width:100%!important;margin-bottom:24px}
+ .wow-home .home-hero-desc .txt{font-size:16px;line-height:1.6;letter-spacing:normal;word-spacing:normal;overflow:visible!important;height:auto!important}
+ .wow-home .home-hero-label .txt{letter-spacing:.08em;line-height:1.6;max-width:100%}
+ .wow-home .home-hero-globe{width:110vw;height:110vw;right:-5vw;top:50px;left:auto}
+ .wow-home .wow-hero-subheading{font-size:19px;line-height:1.4;letter-spacing:-.01em}
+ .wow-home .home-hero-links{flex-wrap:wrap;gap:12px}
+ .wow-home .home-hero-btn .btn{min-height:48px;padding:14px 18px}
+ .wow-home .home-hero-btn .txt{letter-spacing:normal}
+ .wow-home .home-hero-btn:first-child .txt,.wow-home .home-hero-btn:first-child .txt *{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important}
+ .wow-home .home-hero-btn:nth-child(2) .btn{background:#fffdf8!important;border:1px solid #0875c8!important;color:#075fa4!important}
+ .wow-home .home-hero-btn:nth-child(2) .txt,.wow-home .home-hero-btn:nth-child(2) .txt *{color:#075fa4!important;-webkit-text-fill-color:#075fa4!important;background:none!important}
+ .wow-home .wow-section h2,.wow-page h1,.wow-page h2,.wow-home .wow-flight-copy h2{letter-spacing:-.03em;line-height:1.12}
+ .wow-home .wow-section p,.wow-page p,.wow-home .home-service-mb .txt{letter-spacing:normal;word-spacing:normal}
+ .wow-home .home-service-mb-title .heading{line-height:1.12;letter-spacing:-.025em}
+ /* Keep the existing plane composition and path; refine only reading and atmosphere. */
+ .wow-flight-copy{top:7%;width:90%;left:5%;z-index:7}
+ .wow-flight-copy h2{font-size:clamp(43px,12vw,57px);line-height:1.1;letter-spacing:-.03em}
+ .wow-flight-copy>p:not(.wow-eyebrow){font-size:16px;line-height:1.6;letter-spacing:normal}
+ .wow-flight-copy .wow-text-link{font-size:15px}
+ .wow-flight-cloud-back{left:-58%;top:-28%;width:200%;height:135%;opacity:.38;rotate:90deg}
+ .wow-flight-cloud-front{left:-38%;top:48%;width:185%;height:95%;opacity:.38;z-index:2;rotate:90deg;mask-image:linear-gradient(transparent,#000 35%,#000 80%,transparent)}
+ .wow-sea-air-bridge{top:-38svh;height:90svh}
+ .wow-sea-air-bridge>img{opacity:.85}
+ .wow-sea-air-bridge>.wow-bridge-cloud-centre{opacity:1}
+}

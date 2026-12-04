@@ -38,7 +38,7 @@ export function FlightChapter(){
        const sync=()=>{
         if(!root.current)return;
         const rect=root.current.getBoundingClientRect(),height=window.innerHeight;
-        bridgeTo(clamp((height*1.2-rect.top)/(height*.9)));
+        bridgeTo(clamp((height*1.2-rect.top)/(height*1.4)));
         flightTo(clamp((height-rect.top)/Math.max(1,rect.height)));
        };
        scroller.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync,{passive:true});sync();

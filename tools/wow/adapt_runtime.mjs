@@ -15,7 +15,7 @@ for(const relative of ['main.js',...list.filter(x=>x.endsWith('.js')).map(x=>'ch
  for(const [a,b]of mappings)text=text.replaceAll(a,b);
  if(relative==='main.js'){
   // The original module filenames stay fixed; refresh the changed frame manifest for returning visitors.
-  text=text.replaceAll('./chunks/Home-CZ3JhV-m.js','./chunks/Home-CZ3JhV-m.js?brand=navy-orange');
+  text=text.replaceAll('./chunks/Home-CZ3JhV-m.js','./chunks/Home-CZ3JhV-m.js?rev=mobile-type-20261204');
   text=text.replace(/var E\s*=\s*\[[\s\S]*?\];/, `var E=${JSON.stringify([...new Set(['localhost','127.0.0.1','[::1]','wowshippings.com','www.wowshippings.com',siteHostname])])};`);
   text=text.replaceAll('T.init(e)','void 0');
   // The archived first-load reset can run after the visitor has already scrolled.
@@ -43,6 +43,12 @@ for(const relative of ['main.js',...list.filter(x=>x.endsWith('.js')).map(x=>'ch
   const craneEnter='$(this.el).find(".home-service-speed-inner").addClass("active")},onLeaveBack:';
   const craneLeave='$(this.el).find(".home-service-speed-inner").removeClass("active")}}})';
   if(!text.includes(craneEnter)||!text.includes(craneLeave))throw new Error('Inspect crane handoff callbacks before adapting');
+  // Phone text must remain native: the source's split/reflow masks were measured for another font.
+  for(const selector of ['.home-hero-label .txt','.home-hero-title .heading','.home-hero-desc .txt']){
+   const tween=`new m({el:$(this.el).find("${selector}").get(0),isDisableRevert:!0})`;
+   if(!text.includes(tween))throw new Error(`Inspect the hero text reveal before adapting ${selector}`);
+   text=text.replace(tween,`...(t.w>767?[${tween}]:[])`);
+  }
   text=text.replace(craneEnter,'$(this.el).find(".home-service-first-screen").addClass("is-truck-handoff"),$(this.el).find(".home-service-speed-inner").addClass("active")},onLeaveBack:');
   text=text.replace(craneLeave,'$(this.el).find(".home-service-first-screen").removeClass("is-truck-handoff"),$(this.el).find(".home-service-speed-inner").removeClass("active")}}})');
   // Keep the India–Africa routes facing the visitor while the globe gently turns.

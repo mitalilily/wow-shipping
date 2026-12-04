@@ -27,6 +27,8 @@ try{
     if(width<1024){const toggle=page.locator('.wow-menu-toggle');await toggle.click();assert.equal(await toggle.getAttribute('aria-expanded'),'true');await page.screenshot({path:`${folder}/${route==='/'?'home':route.split('/')[1]}-menu.png`});await page.keyboard.press('Escape');assert.equal(await toggle.getAttribute('aria-expanded'),'false');assert.equal(await toggle.evaluate(e=>e===document.activeElement),true);result.checks.menu=true}
     if(route==='/'){
      if(width<=767){
+      const headline=await page.locator('h1').evaluate(e=>{const walker=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode()){const index=n.textContent.indexOf('Anywhere');if(index<0)continue;const range=document.createRange();range.setStart(n,index);range.setEnd(n,index+8);const words=[...range.getClientRects()],box=e.getBoundingClientRect();return {intact:words.length===1&&words[0].left>=box.left-1&&words[0].right<=box.right+1,overflow:getComputedStyle(e).overflow}}return {intact:false,overflow:getComputedStyle(e).overflow}});
+      assert.ok(headline.intact,'The hero keeps Anywhere intact and inside the heading');assert.equal(headline.overflow,'visible','The heading does not crop font ascenders or descenders');result.checks.mobileHeroClarity=true;
       const contrast=await page.locator('.home-service-mb-second-screen .heading,.home-service-mb-second-screen .txt').evaluateAll(elements=>{
        const luminance=rgb=>rgb.map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((sum,x,i)=>sum+x*[.2126,.7152,.0722][i],0);
        const background=luminance([237,245,242]);
