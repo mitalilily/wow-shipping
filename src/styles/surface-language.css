@@ -38,8 +38,13 @@
 .wow-home .home-service-stick.second-screen{
  background-image:url('/assets/wow/brand/surface-rings.svg');background-size:100% 100%;background-position:center;background-repeat:no-repeat;
 }
+.wow-home .home-service-crane,.wow-home .home-service-mb-land-bg{background-image:url('/assets/wow/brand/surface-routes.svg'),radial-gradient(ellipse at 0% 15%,#add8d344,transparent 60%);background-size:100% 100%,100% 100%;background-repeat:no-repeat}
+.wow-home .home-service-main{background-image:url('/assets/wow/brand/surface-rings.svg'),radial-gradient(ellipse at 0% 100%,#2d74874d,transparent 65%);background-size:100% 100%,100% 100%;background-repeat:no-repeat}
+.wow-home .home-service-road-left-white{background-image:url('/assets/wow/brand/surface-rings.svg');background-size:100% 100%;background-repeat:no-repeat}
 .wow-home .home-service-sub-content{background-image:url('/assets/wow/brand/surface-dots.svg'),radial-gradient(ellipse at 100% 100%,#bfdddf4d,transparent 65%);background-size:300px 220px,100% 100%;background-position:left bottom,center;background-repeat:no-repeat}
 .wow-home .home-service-mb{background-image:url('/assets/wow/brand/surface-routes.svg'),linear-gradient(145deg,#fcf7ed,#edf5f2);background-size:100% 100%,100% 100%;background-repeat:no-repeat}
+.wow-home .home-service-mb-stick-wrap{background-image:url('/assets/wow/brand/surface-routes.svg'),radial-gradient(ellipse at 100% 20%,#b1d7d73b,transparent 64%);background-size:100% 100%,100% 100%;background-repeat:no-repeat}
+.wow-home .home-service-mb-empty-block.second-screen{background-image:url('/assets/wow/brand/surface-rings.svg'),linear-gradient(145deg,#fcf7ed,#eaf3ef);background-size:100% 100%,100% 100%;background-repeat:no-repeat}
 .wow-home .home-service-mb-second-screen{background-image:url('/assets/wow/brand/surface-rings.svg'),url('/assets/wow/brand/surface-dots.svg'),linear-gradient(150deg,#fbf8ef,#e5f0ef);background-size:100% 100%,240px 220px,100% 100%;background-position:center,left 65%,center;background-repeat:no-repeat}
 .wow-home .home-service-mb-sq-stick-bg{background-image:url('/assets/wow/brand/surface-routes.svg'),linear-gradient(140deg,#fbf8ef,#edf5f3);background-size:100% 100%,100% 100%;background-repeat:no-repeat}
 .wow-flight-section .wow-flight-stage{background-image:url('/assets/wow/brand/surface-routes.svg'),url('/assets/wow/brand/surface-dots.svg'),radial-gradient(ellipse at 100% 10%,#b9dce85c,transparent 50%),linear-gradient(130deg,#edf4f5,#f6f9f8 55%,#dcebf0);background-size:100% 100%,300px 210px,100% 100%,100% 100%;background-position:center,left bottom,center,center;background-repeat:no-repeat}
