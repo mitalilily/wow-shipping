@@ -10,7 +10,7 @@ if (!match) throw new Error('Truck frame manifest was not found');
 const frames = JSON.parse(match[1]);
 const output = path.join(root, 'public/assets/wow/brand/truck-sequence');
 await fs.mkdir(output, { recursive: true });
-const emblem = `data:image/png;base64,${(await fs.readFile(path.join(root, 'public/assets/wow/brand/emblem.png'))).toString('base64')}`;
+const emblem = `data:image/svg+xml;base64,${(await fs.readFile(path.join(root, 'public/assets/wow/brand/vehicle-wordmark.svg'))).toString('base64')}`;
 const browser = await chromium.launch({ headless: true, executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
 const page = await browser.newPage();
 for (let index = 0; index < frames.length; index += 2) {
@@ -44,10 +44,7 @@ for (let index = 0; index < frames.length; index += 2) {
     }
     ctx.putImageData(pixels, 0, 0);
     const logoY = 255 + 145 * progress;
-    ctx.drawImage(mark, 665, logoY, 125, 125);
-    ctx.fillStyle = '#0a2043';
-    ctx.font = '700 96px Arial, sans-serif';
-    ctx.fillText('WOWSHIPPINGS', 810, logoY + 94);
+    ctx.drawImage(mark, 630, logoY-18, 1140, 190);
     const exportCanvas = document.createElement('canvas');
     exportCanvas.width = 1920; exportCanvas.height = 539;
     exportCanvas.getContext('2d').drawImage(canvas, 0, 0, 1920, 539);
@@ -84,10 +81,7 @@ for (const [kind, filename] of [
       }
       ctx.putImageData(pixels, 0, 0);
     } else {
-      ctx.drawImage(mark, 540, 460, 600, 600);
-      ctx.fillStyle = '#0a2043';
-      ctx.font = '700 365px Arial, sans-serif';
-      ctx.fillText('WOWSHIPPINGS', 1300, 900);
+      ctx.drawImage(mark, 470, 460, 4200, 700);
     }
     const exportCanvas = document.createElement('canvas');
     exportCanvas.width = 1920; exportCanvas.height = 539;

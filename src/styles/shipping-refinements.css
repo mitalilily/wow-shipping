@@ -52,12 +52,13 @@
 .wow-flight-caption{z-index:7;color:#617784;opacity:1!important;visibility:visible!important}
 .wow-flight-cloud-back{left:53%;top:-31%;width:65%;height:90%;opacity:.16;z-index:1}
 .wow-flight-cloud-front{left:69%;top:68%;width:60%;height:60%;opacity:.1;z-index:4;mask-image:linear-gradient(90deg,transparent,#000 45%)}
-.wow-sea-air-bridge{z-index:0;top:-37vh;height:75vh;overflow:hidden}
-.wow-sea-air-bridge>img{opacity:.3;width:115%;height:90%;top:15%}
-.wow-bridge-cloud-left{left:-60%}.wow-bridge-cloud-right{right:-61%}
-.wow-bridge-fog{inset:22% 0 0;opacity:.16;background:linear-gradient(transparent,#eaf1f2 74%,transparent)}
+.wow-sea-air-bridge{z-index:6;top:-44vh;height:86vh;overflow:hidden;mask-image:linear-gradient(transparent,#000 18%,#000 68%,transparent)}
+.wow-sea-air-bridge>img{opacity:.8;width:125%;height:100%;top:0}
+.wow-bridge-cloud-left{left:-46%}.wow-bridge-cloud-right{right:-46%}
+.wow-sea-air-bridge>.wow-bridge-cloud-centre{left:5%;top:3%;width:90%;opacity:.9}
+.wow-bridge-fog{inset:20% 0 6%;opacity:.26;background:linear-gradient(transparent,#eaf1f2 74%,transparent)}
 @media(max-width:1023px) and (min-width:768px){.wow-flight-copy{width:43%;top:21%}.wow-flight-copy h2{font-size:70px}.wow-flight-aircraft{left:39%;width:78%;height:108%;top:1%}.wow-flight-copy>p:not(.wow-eyebrow){max-width:290px}}
-@media(max-width:767px){.wow-flight-section{height:210svh}.wow-flight-copy{top:7%;left:5%;width:90%;max-width:none}.wow-flight-copy h2{font-size:clamp(48px,12vw,65px);line-height:1.01;margin:18px 0}.wow-flight-copy>p:not(.wow-eyebrow){max-width:285px;font-size:14px;line-height:1.6;margin-bottom:18px}.wow-flight-copy>.wow-eyebrow{font-size:9px}.wow-flight-copy .wow-text-link{font-size:13px}.wow-flight-aircraft{left:11%;top:36%;width:104%;height:65%}.wow-flight-cloud-back{top:42%;left:38%;width:95%;height:66%;opacity:.12}.wow-flight-cloud-front{top:79%;left:58%;width:100%;height:40%;opacity:.08}.wow-flight-caption{font-size:8px}.wow-sea-air-bridge{top:-30svh;height:65svh}.wow-sea-air-bridge>img{width:150%;opacity:.22}.wow-bridge-cloud-left{left:-105%}.wow-bridge-cloud-right{right:-105%}}
+@media(max-width:767px){.wow-flight-section{height:210svh}.wow-flight-copy{top:7%;left:5%;width:90%;max-width:none}.wow-flight-copy h2{font-size:clamp(48px,12vw,65px);line-height:1.01;margin:18px 0}.wow-flight-copy>p:not(.wow-eyebrow){max-width:285px;font-size:14px;line-height:1.6;margin-bottom:18px}.wow-flight-copy>.wow-eyebrow{font-size:9px}.wow-flight-copy .wow-text-link{font-size:13px}.wow-flight-aircraft{left:11%;top:36%;width:104%;height:65%}.wow-flight-cloud-back{top:42%;left:38%;width:95%;height:66%;opacity:.12}.wow-flight-cloud-front{top:79%;left:58%;width:100%;height:40%;opacity:.08}.wow-flight-caption{font-size:8px}.wow-sea-air-bridge{top:-38svh;height:78svh}.wow-sea-air-bridge>img{width:175%;opacity:.65}.wow-bridge-cloud-left{left:-92%}.wow-bridge-cloud-right{right:-92%}.wow-sea-air-bridge>.wow-bridge-cloud-centre{left:-20%;width:140%;opacity:.8}}
 @media(prefers-reduced-motion:reduce){.wow-support-photo>img,.wow-support-service,.wow-support-service-end>span{transition:none}.wow-support-photo:hover>img{transform:none}.wow-flight-aircraft{will-change:auto}}
 
 /* Company details and direct contact links, shared by every page. */

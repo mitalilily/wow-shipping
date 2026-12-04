@@ -138,3 +138,12 @@
 }
 @media(prefers-reduced-motion:no-preference){.wow-featured-story{animation:wow-story-enter .3s ease-out}@keyframes wow-story-enter{from{opacity:.6;transform:translateY(5px)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:reduce){.wow-review-selectors>button,.wow-review-initials,.wow-disclosure-mark,.wow-faq-topics>button,.wow-footer-shortcuts b,.wow-footer-group summary>span{transition:none}}
+.wow-google-rating{display:flex;align-items:center;gap:20px;max-width:340px;padding:18px 0;text-decoration:none;color:#172b3c;border-block:1px solid #c8d6d6}
+.wow-google-rating>strong{font-size:48px;line-height:1;font-weight:600;letter-spacing:-.04em}
+.wow-google-rating>strong>small{font-size:16px;letter-spacing:0;font-weight:400;margin-left:5px;color:#53616c}
+.wow-google-rating>span{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.wow-review-stars{display:block;letter-spacing:.12em;font-size:19px;line-height:1.4;color:#d59125}
+.wow-featured-story>.wow-review-stars{margin:0 0 16px;color:#f5c776}
+.wow-review-stars>span{opacity:.7}
+.wow-stories-intro>.wow-reviews-date{font-size:12px;margin:10px 0 24px;color:#53616c}
+@media(max-width:767px){.wow-customer-stories .wow-review-selectors{display:grid;grid-template-columns:1fr;gap:0}.wow-customer-stories .wow-review-selectors>button{border-top:0;border-bottom:1px solid #d5d9d4;min-height:66px}.wow-google-rating{max-width:none}}

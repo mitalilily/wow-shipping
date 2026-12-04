@@ -30,9 +30,12 @@ export const site = {
     {title:'A team you can reach',description:'Speak with WOW Shippings by phone, email or WhatsApp when you need a clearer next step.'},
     {title:'A clearer next step',description:'Understand what information to prepare, what to ask and how to move your enquiry forward.'},
   ],
+  googleReviews:{rating:4.9,count:13,checked:'4 December 2026',url:'https://www.google.com/maps?cid=5939992707560754895'},
+  // Public Google review excerpts verified in the business's search panel on 4 December 2026.
   reviews:[
-    {name:'Ravi S.',role:'Export Manager',quote:'From customs clearance to final delivery, everything was smooth and on time.'},
-    {name:'Neha T.',role:'Business Owner',quote:'The team at WowShippings guided me through the entire shipping process.'},
+    {name:'Amit Kumar',role:'Google reviewer',rating:5,quote:'Good service, professional team, and smooth overall experience.',url:'https://www.google.com/maps/reviews/data=!4m5!14m4!1m3!1m2!1s101910866879023073300!2s0x390fe9be81af60b9:0x526f17e56691cecf'},
+    {name:'Rang Rata',role:'Google reviewer',rating:4,quote:'Quick response by customer service.',url:'https://www.google.com/maps/reviews/data=!4m5!14m4!1m3!1m2!1s105862414478929618909!2s0x390fe9be81af60b9:0x526f17e56691cecf'},
+    {name:'Ashish kumar',role:'Google reviewer',rating:5,quote:'Very satisfied with the delivery.',url:'https://www.google.com/maps/reviews/data=!4m5!14m4!1m3!1m2!1s105040871590490773823!2s0x390fe9be81af60b9:0x526f17e56691cecf'},
   ],
   faq:[
     {topic:'Before sending',question:'How do I request a shipping quote?',answer:'Visit Contact Us and share the origin, destination, service category and approximate shipment details. You can continue your enquiry on WhatsApp or contact our team directly.'},
@@ -66,8 +69,8 @@ export const site = {
 
 export const media={
   intro:'/assets/images/6a44eec1ed1af2c4c403dfca_intro-thumb.jpg',
-  truck:'/assets/wow/brand/truck-branded-blue.svg',
-  container:'/assets/wow/brand/container-branded.svg',
+  truck:'/assets/wow/brand/truck-branded-blue.svg?brand=navy-orange',
+  container:'/assets/wow/brand/container-branded.svg?brand=navy-orange',
   plane:'/assets/wow/brand/plane-branded-centered.svg',
   ship:'/assets/images/6a44eec1ed1af2c4c403e800_home-ship.avif',
   cloud:'/assets/images/6a44eec1ed1af2c4c403e809_cloud-template.avif',

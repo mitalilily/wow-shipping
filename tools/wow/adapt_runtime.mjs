@@ -14,6 +14,8 @@ for(const relative of ['main.js',...list.filter(x=>x.endsWith('.js')).map(x=>'ch
  let text;try{text=await fs.readFile(original,'utf8')}catch{text=await fs.readFile(path.join(source,relative),'utf8')}
  for(const [a,b]of mappings)text=text.replaceAll(a,b);
  if(relative==='main.js'){
+  // The original module filenames stay fixed; refresh the changed frame manifest for returning visitors.
+  text=text.replaceAll('./chunks/Home-CZ3JhV-m.js','./chunks/Home-CZ3JhV-m.js?brand=navy-orange');
   text=text.replace(/var E\s*=\s*\[[\s\S]*?\];/, `var E=${JSON.stringify([...new Set(['localhost','127.0.0.1','[::1]','wowshippings.com','www.wowshippings.com',siteHostname])])};`);
   text=text.replaceAll('T.init(e)','void 0');
   // The archived first-load reset can run after the visitor has already scrolled.
@@ -50,7 +52,7 @@ for(const relative of ['main.js',...list.filter(x=>x.endsWith('.js')).map(x=>'ch
   const truckManifest=text.match(/S=JSON\.parse\('(\[[^']+\])'\)/);
   if(!truckManifest)throw new Error('Inspect truck sequence manifest before adapting');
   const truckFrames=JSON.parse(truckManifest[1]);
-  truckFrames.forEach((frame,index)=>{frame.hostedUrl=`/assets/wow/brand/truck-sequence/frame_${String(index-index%2).padStart(2,'0')}.webp`});
+  truckFrames.forEach((frame,index)=>{frame.hostedUrl=`/assets/wow/brand/truck-sequence/frame_${String(index-index%2).padStart(2,'0')}.webp?brand=navy-orange`});
   text=text.replace(truckManifest[0],`S=JSON.parse('${JSON.stringify(truckFrames)}')`);
  }
  if(relative.includes('my-flights-')){
