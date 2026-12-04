@@ -6,4 +6,8 @@ A CSS road sits beneath the mobile truck and follows the same transform owner. C
 
 The homepage title and description explicitly identify Mohali and Delhi. Organization structured data records the supplied Mohali headquarters and Mohali/Delhi service areas without inventing a Delhi street address. No Dehradun or Uttarakhand text exists in the served metadata or current business content. Google controls when its older result is refreshed.
 
-Google Search Console was opened in the user's Chrome account on 4 December 2026. It showed the welcome screen with no website property configured. The owner account is currently unknown, so no ownership permissions, Google API credentials, or automatic review connection were created. Existing verified review excerpts remain a dated manual snapshot. Search indexing has not been requested through an unverified account.
+Google Search Console ownership for `https://wowshippings.com/` was verified on 4 December 2026 after the user confirmed the signed-in owner account. The exact Google verification file is retained at `public/googlea15ecf1d7ee9545c.html` and on the VPS; keep it in future builds. Public HTTPS delivery was checked for the exact file bytes.
+
+Google processed `/sitemap.xml` successfully and discovered five pages. The homepage indexing request was accepted into Google's priority crawl queue after one temporary submission error and a successful retry. This confirms the request, not completed indexing or refreshed search-result appearance. The pre-request inspection reflected Google's 24 November crawl and the old www canonical; current production metadata uses the apex domain and Mohali/Delhi business details.
+
+Search Console ownership does not grant Google Business Profile access. Automatic review synchronization still requires the listing manager's Google authorization and approved API access; existing verified excerpts remain a dated manual snapshot.
