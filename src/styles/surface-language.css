@@ -1,0 +1,106 @@
+/* A restrained route-inspired surface system; no extra animation owners. */
+.wow-surface-art{position:absolute!important;inset:0;overflow:hidden;pointer-events:none!important;z-index:0!important;color:#2e87ae;opacity:.13}
+.wow-surface-art>svg{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+.wow-support,.wow-customer-stories,.wow-directory,.wow-choice,.wow-preparation,.wow-help-centre,.wow-resource-footer{isolation:isolate}
+.wow-support-shell,.wow-customer-stories>div:not(.wow-surface-art),.wow-directory>div:not(.wow-surface-art),.wow-directory>p,.wow-choice>div:not(.wow-surface-art),.wow-preparation>div:not(.wow-surface-art),.wow-help-centre>div:not(.wow-surface-art),.wow-resource-footer>div:not(.wow-surface-art),.wow-resource-footer>.wow-work-with-us,.wow-resource-footer>.wow-particle-signature{position:relative;z-index:1}
+.wow-support{position:relative;background:radial-gradient(ellipse at 100% 0%,#d7e9e59c,transparent 40%),linear-gradient(135deg,#fff8f0 20%,#fbf6ef 66%,#f0e9da)!important}
+.wow-support>.wow-surface-art{opacity:.12;mask-image:linear-gradient(120deg,black,transparent 48%);color:#568f9d}
+.wow-support>.wow-surface-art>svg{width:85%;height:75%;left:-15%;top:-16%}
+.wow-customer-stories{background:radial-gradient(ellipse at 95% 100%,#c9dee566,transparent 54%),linear-gradient(160deg,#fbf6ef 20%,#faf8f3 75%,#e9f0ed)}
+.wow-customer-stories>.wow-surface-art{color:#3988a4;opacity:.12;mask-image:linear-gradient(100deg,transparent 45%,black)}
+.wow-review-stage{background:radial-gradient(ellipse at 110% -10%,#276b9585,transparent 55%),linear-gradient(145deg,#102d50,#0a2043 75%)}
+.wow-directory{position:relative;background:radial-gradient(ellipse at -15% 100%,#c5dfdf77,transparent 48%),linear-gradient(115deg,#f7f8f2,#fbf6ef 65%)}
+.wow-directory>.wow-surface-art{opacity:.2;mask-image:linear-gradient(145deg,black,transparent 70%)}
+.wow-directory>.wow-surface-art>svg{top:-5%;height:70%;right:-25%;left:auto;width:80%}
+.wow-courier{background:#fffdf8c9;transition:background .25s,transform .25s}
+.wow-help-centre{background:radial-gradient(ellipse at 100% 0%,#c4dfdf88,transparent 45%),linear-gradient(135deg,#eaf3f5,#f3f6f3 68%,#e8efec)}
+.wow-help-centre>.wow-surface-art{opacity:.18;mask-image:linear-gradient(90deg,transparent 30%,black)}
+.wow-resource-footer{background:radial-gradient(ellipse at 0% 20%,#d8e8df88,transparent 43%),radial-gradient(ellipse at 110% 100%,#c1dde46b,transparent 50%),#fbf6ef}
+.wow-resource-footer>.wow-surface-art{opacity:.12;mask-image:linear-gradient(180deg,black,transparent 75%)}
+.wow-work-panel:not(.is-open){background:linear-gradient(150deg,#d9e7ed,#b8d5dd)}
+.wow-work-panel:nth-child(3):not(.is-open){background:linear-gradient(160deg,#e3e7d9,#cadbd4)}
+.wow-work-panel:nth-child(4):not(.is-open){background:linear-gradient(160deg,#e2eaf4,#bed8e7)}
+.wow-work-panel.is-open{background:radial-gradient(ellipse at 90% 100%,#1c66827d,transparent 68%),#0a2043}
+.wow-flight-section .wow-flight-stage{background:radial-gradient(ellipse at 100% 10%,#c6e0e84d,transparent 50%),linear-gradient(130deg,#edf4f5,#f6f9f8 55%,#dcebf0)}
+.wow-static-hero{background:radial-gradient(ellipse at 100% 0%,#b9dadf99,transparent 60%),linear-gradient(135deg,#fff8ee,#ece9dc)!important}
+.wow-home .home-hero-stick{background-image:radial-gradient(ellipse at 0% 85%,#87bfc121,transparent 48%),radial-gradient(ellipse at 70% 0%,#ddae7121,transparent 48%)}
+
+/* Benefits are a navigable service desk, rather than another FAQ accordion. */
+.wow-choice{display:block;padding:70px 4%;background:radial-gradient(ellipse at -10% 10%,#c7e6e5a6,transparent 51%),linear-gradient(120deg,#edf5f3,#f6f5ed 70%);border-block:1px solid #c6d8d8}
+.wow-choice>.wow-surface-art{opacity:.19;color:#4f99a6;mask-image:linear-gradient(110deg,black,transparent 65%)}
+.wow-choice>.wow-surface-art>svg{width:85%;left:-23%;top:-30%;height:110%}
+.wow-choice .wow-choice-intro{position:relative;top:auto;display:grid;grid-template-columns:1fr .8fr;gap:0 9%;align-items:end;margin-bottom:38px}
+.wow-choice-intro>.wow-eyebrow{grid-column:1/-1;margin:0}
+.wow-choice-intro h2{font-size:clamp(36px,3.6vw,58px);margin:20px 0 0}
+.wow-choice-heading-end{padding-bottom:3px}
+.wow-choice-heading-end>p{font-size:15px;line-height:1.8;color:#4f6770;margin:0 0 20px;max-width:46ch}
+.wow-choice-heading-end>.wow-text-link{font-size:14px}
+.wow-choice-explorer{display:grid;grid-template-columns:270px minmax(0,1fr);background:#fffdf7c9;border:1px solid #bdcfd2;border-radius:3px 65px 3px 3px;overflow:hidden;min-height:380px}
+.wow-choice-options{display:flex;flex-direction:column;padding:16px 0;background:#e5efeda3;border-right:1px solid #bdcfd2}
+.wow-choice-options>button{display:flex;gap:13px;align-items:center;position:relative;min-height:66px;padding:16px 21px;background:transparent;border:0;border-bottom:1px solid #c6d5d74d;text-align:left;font:inherit;font-size:14px;line-height:1.5;color:#456373;cursor:pointer}
+.wow-choice-options>button>svg{width:26px;height:26px;flex:none;color:#0875c8}
+.wow-choice-options>button>b{font-size:19px;line-height:1;margin-left:auto;font-weight:400;opacity:.35}
+.wow-choice-options>button[aria-pressed=true]{background:#0a3656;color:#f6f8f6;box-shadow:inset 3px 0 #6cc4df}
+.wow-choice-options>button[aria-pressed=true]>svg{color:#9bd6e4}
+.wow-choice-options>button[aria-pressed=true]>b{opacity:1;color:#9bd6e4}
+.wow-benefit-panel{display:grid;grid-template-columns:minmax(0,1fr) .85fr;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 100% 70%,#d0e5e087,transparent 70%)}
+.wow-benefit-copy{position:relative;z-index:2;align-self:center;padding:34px 0 34px 36px;min-width:0}
+.wow-benefit-copy>.wow-eyebrow{font-size:10px;margin:0 0 22px;letter-spacing:.07em}
+.wow-benefit-copy>h3{font-size:clamp(25px,2.7vw,39px);line-height:1.15;letter-spacing:-.04em;font-weight:500;margin:0 0 21px;max-width:21ch}
+.wow-benefit-copy>p{font-size:14px;line-height:1.8;color:#4a6470;margin:0;max-width:49ch}
+.wow-benefit-note{display:flex;align-items:start;gap:12px;margin-top:23px;border-top:1px solid #cbd9d5;padding-top:17px}
+.wow-benefit-note>svg{width:22px;height:22px;flex:none;color:#0875c8;margin-top:3px}
+.wow-benefit-note>p{font-size:12px;line-height:1.7;color:#285970;margin:0}
+.wow-benefit-visual{position:relative;min-height:340px;align-self:stretch;min-width:0}
+.wow-benefit-orbit{position:absolute;width:290px;height:290px;top:50%;left:50%;translate:-50% -50%;border-radius:50%;border:1px solid #73a8b356;box-shadow:0 0 0 32px #8fbfbb15,0 0 0 64px #8fbfbb0c;background:radial-gradient(ellipse,#c8e2db8f,transparent 70%)}
+.wow-benefit-visual>.wow-freight-asset{position:absolute;inset:8% -12% 13% -5%;width:117%;height:79%}
+.wow-benefit-caption{position:absolute;bottom:27px;left:12%;font-size:9px;letter-spacing:.05em;color:#537887;line-height:1.5}
+.wow-choice .wow-choice-reach{display:flex;gap:15px;max-width:none;align-items:center;border:0;border-bottom:1px solid #bfd2d2;padding:20px 0;margin:12px 0 0}
+.wow-choice-reach>img{width:33px;height:33px;flex:none}
+.wow-choice-reach>strong{font-size:14px;font-weight:500;color:#224659;line-height:1.6}
+.wow-choice-reach>span{margin-left:auto;font-size:13px;color:#58727c;line-height:1.6}
+
+/* Dispatch workspace: dark route field and a light folded checklist. */
+.wow-preparation{padding:65px 4%;gap:7%;background:radial-gradient(ellipse at 0% 90%,#1f657476,transparent 60%),linear-gradient(120deg,#0d2e49,#10213e 72%);color:#f9f6ed;grid-template-columns:.8fr 1.15fr;isolation:isolate}
+.wow-preparation>.wow-surface-art{color:#87d2df;opacity:.13;mask-image:linear-gradient(90deg,black,transparent 75%)}
+.wow-preparation>.wow-surface-art>svg{left:-28%;width:100%;top:18%}
+.wow-preparation .wow-preparation-intro>.wow-eyebrow{color:#8fd0ed;font-size:11px;margin:0}
+.wow-preparation h2{color:#fff8ed;margin:21px 0 20px;font-size:clamp(40px,4vw,64px);font-weight:500;letter-spacing:-.05em}
+.wow-preparation h2>span{color:#8bc2d2}
+.wow-preparation .wow-preparation-intro>p:not(.wow-eyebrow){color:#c1d2df;font-size:15px;max-width:35ch;line-height:1.8;margin-bottom:18px}
+.wow-preparation-intro>.wow-text-link{color:#f7f6f0;font-size:14px}
+.wow-preparation-intro>.wow-text-link>span{color:#95cfe8}
+.wow-preparation-visual{height:205px;margin:22px 0;border-color:#c2dce33d;background:radial-gradient(ellipse at center,#5a9ba828,transparent 75%)}
+.wow-preparation-route,.wow-preparation-visual-caption{color:#a6c8d7}
+.wow-preparation-route>span{color:#9adeef}
+.wow-preparation .wow-freight-ground{background:#96b8c64d}
+.wow-preparation-sheet{background:linear-gradient(135deg,#fffef8,#f9f9f3);color:#193b52;border:0;border-top:3px solid #79bfcb;box-shadow:none;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%);align-self:center}
+.wow-preparation-tabs{background:#f1f6f3;border-color:#c8d8d6}
+.wow-preparation-tabs>button{font-size:13px;min-height:58px;color:#526a71;line-height:1.5}
+.wow-preparation-tabs>button[aria-pressed=true]{background:#dceee9;color:#134b60;box-shadow:inset 0 -2px #0875c8}
+.wow-preparation-content{padding:24px 6% 22px}
+.wow-preparation-content h3{font-size:24px!important;color:#183b51}
+.wow-preparation-content>p,.wow-preparation-checks>label{color:#4f6770}
+.wow-preparation-heading>.wow-eyebrow{color:#0875c8}
+.wow-preparation-progress{background:#dae5df}
+.wow-preparation-progress>span{background:linear-gradient(90deg,#0875c8,#69aeb6)}
+.wow-preparation-checks>label{font-size:14px;padding:14px 0;min-height:54px;border-color:#d7e0d9}
+.wow-preparation-content>.wow-preparation-tip{color:#446c7a;font-size:13px;line-height:1.7}
+
+@media(hover:hover){.wow-choice-options>button:not([aria-pressed=true]):hover{background:#d5e7e5}.wow-courier:hover{background:#fffefa;transform:translateY(-2px)}}
+@media(max-width:1023px){.wow-choice-explorer{grid-template-columns:220px minmax(0,1fr)}.wow-choice-options>button{padding:14px 16px;font-size:13px;gap:10px}.wow-choice-options>button>svg{width:23px;height:23px}.wow-benefit-panel{grid-template-columns:minmax(0,1fr)}.wow-benefit-copy{padding:28px 27px 0}.wow-benefit-copy>h3{font-size:31px}.wow-benefit-visual{min-height:170px}.wow-benefit-visual>.wow-freight-asset{inset:-8% 0 10%;width:100%;height:98%}.wow-benefit-orbit{width:170px;height:170px}.wow-benefit-caption{bottom:14px;left:27px}.wow-choice-intro h2{font-size:43px}.wow-preparation{gap:5%}.wow-preparation h2{font-size:46px}.wow-preparation-tabs>button{font-size:12px}}
+@media(max-width:767px){
+ .wow-choice,.wow-preparation{padding:48px 5%;display:block}
+ .wow-choice .wow-choice-intro{display:block;margin-bottom:27px}
+ .wow-choice-intro h2{font-size:clamp(35px,9.5vw,47px);margin:18px 0 21px}
+ .wow-choice-heading-end>p{font-size:14px;line-height:1.8;max-width:none;margin-bottom:17px}
+ .wow-choice-heading-end>.wow-text-link{font-size:13px}
+ .wow-choice-explorer{display:block;min-height:0;border-top-right-radius:36px}
+ .wow-choice-options{display:flex;flex-direction:row;flex-wrap:wrap;padding:10px;border:0;border-bottom:1px solid #bdcfd2;gap:7px;background:#e5efeda3}
+ .wow-choice-options>button{min-height:47px;padding:10px 12px;border:1px solid #bed2d3;border-radius:3px;flex:1 1 calc(50% - 7px);font-size:12px;line-height:1.5;gap:8px}
+ .wow-choice-options>button>svg{width:20px;height:20px}.wow-choice-options>button>b{display:none}.wow-choice-options>button:last-child{flex-grow:0;flex-basis:calc(50% - 4px)}
+ .wow-benefit-panel{display:block}.wow-benefit-copy{padding:26px 22px 0}.wow-benefit-copy>.wow-eyebrow{font-size:10px;margin-bottom:17px}.wow-benefit-copy>h3{font-size:29px;margin-bottom:18px;max-width:20ch}.wow-benefit-copy>p{font-size:14px;line-height:1.8}.wow-benefit-note{margin-top:20px;padding-top:16px}.wow-benefit-note>p{font-size:12px}.wow-benefit-visual{height:180px;min-height:180px}.wow-benefit-visual>.wow-freight-asset{inset:-3% 0 10%;width:100%;height:93%}.wow-benefit-caption{font-size:8px;bottom:16px;left:22px}
+ .wow-choice .wow-choice-reach{display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 13px;padding:19px 0}.wow-choice-reach>img{grid-row:1/3}.wow-choice-reach>strong{font-size:12px}.wow-choice-reach>span{grid-column:2;font-size:11px;margin:0}
+ .wow-preparation .wow-preparation-intro>.wow-eyebrow{font-size:11px}.wow-preparation h2{font-size:clamp(40px,10.5vw,53px);margin:18px 0 20px}.wow-preparation .wow-preparation-intro>p:not(.wow-eyebrow){font-size:14px;max-width:42ch}.wow-preparation-visual{height:174px;margin:20px 0}.wow-preparation-intro>.wow-text-link{font-size:13px}.wow-preparation-sheet{margin-top:31px}.wow-preparation-tabs>button{font-size:11px;padding:12px 8px;min-height:55px}.wow-preparation-content{padding:22px 6%}.wow-preparation-content h3{font-size:23px!important}.wow-preparation-content>p{font-size:13px;line-height:1.8}.wow-preparation-checks>label{font-size:13px;line-height:1.75;padding:13px 0}.wow-preparation-content>.wow-preparation-tip{font-size:12px}
+ .wow-surface-art{opacity:.1}.wow-support>.wow-surface-art{opacity:.1}.wow-directory>.wow-surface-art>svg{width:140%;right:-40%;height:45%}.wow-preparation>.wow-surface-art>svg{left:-60%;width:170%;top:-8%}.wow-resource-footer>.wow-surface-art{mask-image:linear-gradient(180deg,black,transparent 50%)}
+}

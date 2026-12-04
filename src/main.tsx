@@ -9,6 +9,7 @@ import './styles/premium-theme.css';
 import './styles/shipping-refinements.css';
 import './styles/home-support.css';
 import './styles/connection-scenes.css';
+import './styles/surface-language.css';
 
 const root=document.getElementById('root');
 if(!root)throw new Error('Missing application root');

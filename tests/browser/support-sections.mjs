@@ -11,12 +11,12 @@ const widths=process.argv.slice(2);
 
 async function checkInteractions(page) {
   assert.equal(await page.locator('.wow-directory').evaluate(e=>e.nextElementSibling?.id),'why-wow');
-  assert.equal(await page.locator('.wow-choice-list details').count(),5);
-  const benefit=page.locator('.wow-choice-list details').nth(1);
-  await benefit.locator('summary').press('Enter');
-  assert.equal(await benefit.evaluate(e=>e.open),true);
-  await benefit.locator('summary').press('Space');
-  assert.equal(await benefit.evaluate(e=>e.open),false);
+  const benefits=page.getByRole('group',{name:'Explore the WOW difference'});
+  assert.equal(await benefits.getByRole('button').count(),5);
+  await benefits.getByRole('button',{name:/Quote guidance/}).press('Enter');
+  assert.match(await page.locator('.wow-benefit-copy h3').innerText(),/conversation about cost/);
+  await benefits.getByRole('button',{name:/Door-to-door support/}).press('Space');
+  assert.match(await page.locator('.wow-benefit-copy h3').innerText(),/doorstep/);
 
   const stories=page.getByRole('group',{name:'Choose a customer story'});
   await stories.getByRole('button',{name:/Neha/}).click();
@@ -88,7 +88,7 @@ try {
     try {
       await page.goto(origin,{waitUntil:'networkidle',timeout:60000});await page.evaluate(()=>document.fonts.ready);
       await checkInteractions(page);
-      if(width<768)for(const selector of ['.wow-preparation','.wow-help-centre'])assert.ok(await page.locator(selector).evaluate(e=>{const children=[...e.children].map(n=>n.getBoundingClientRect());return children[1].top>=children[0].bottom&&Math.abs(children[1].left-children[0].left)<2}),'Phone content stacks in a readable single column');
+      if(width<768)for(const selector of ['.wow-preparation','.wow-help-centre'])assert.ok(await page.locator(selector).evaluate(e=>{const children=[...e.children].filter(n=>!n.classList.contains('wow-surface-art')).map(n=>n.getBoundingClientRect());return children[1].top>=children[0].bottom&&Math.abs(children[1].left-children[0].left)<2}),'Phone content stacks in a readable single column');
       const overflow=await page.locator('.wow-customer-stories,.wow-choice,.wow-preparation,.wow-help-centre,.wow-resource-footer').evaluateAll(sections=>sections.flatMap(e=>[...e.querySelectorAll('h2,h3,p,summary,button,label,address,a')].filter(n=>{const r=n.getBoundingClientRect();return r.width>0&&(r.left<-.5||r.right>innerWidth+.5)}).map(n=>n.textContent)));
       assert.deepEqual(overflow,[],'Support content must stay inside the viewport');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
@@ -110,7 +110,7 @@ try {
       const move=async y=>{await page.evaluate(y=>window.__WOW_RUNTIME__.lenis.scrollTo(y,{immediate:true,force:true}),y);await page.waitForTimeout(120)};
       for(let y=0;y<top;y+=height*.8)await move(y);
       await move(top);assert.ok(await page.locator('.wow-customer-stories h2').isVisible());
-      const benefit=page.locator('.wow-choice-list details').nth(2);await benefit.locator('summary').press('Enter');assert.equal(await benefit.evaluate(e=>e.open),true);
+      const benefit=page.locator('.wow-choice-options button').nth(2);await benefit.press('Enter');assert.equal(await benefit.getAttribute('aria-pressed'),'true');
       await page.locator('.wow-faq-topics').getByRole('button',{name:'Tracking & support',exact:true}).click();
       await page.locator('.wow-faq-topics').getByRole('button',{name:'All questions',exact:true}).click();
       assert.ok(await page.evaluate(()=>!!window.__WOW_RUNTIME__.ScrollTrigger.getById('wow-aircraft-flight')));

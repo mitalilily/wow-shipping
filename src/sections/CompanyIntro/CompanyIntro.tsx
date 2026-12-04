@@ -1,5 +1,6 @@
 import tree from '../../story/structure/CompanyIntro.json';
 import {RecoveredTree} from '../../components/shared/RecoveredTree';
+import {SurfaceArt} from '../../components/shared/SurfaceArt';
 
 const services = [
   {title:'Domestic',line:'Across India, from your city to every state.',detail:'Door-to-door pickup and delivery.',kind:'road'},
@@ -14,7 +15,7 @@ function ServiceIcon({kind}:{kind:typeof services[number]['kind']}){
 /** Content stays in normal flow; the transport runtime owns the surrounding journey. */
 export function CompanyIntro(){return <div className="home-intro-wrap wow-support-wrap">
   <RecoveredTree tree={tree.children[0]}/>
-  <section className="home-intro wow-support" aria-labelledby="support-title"><div className="wow-support-shell">
+  <section className="home-intro wow-support" aria-labelledby="support-title"><SurfaceArt/><div className="wow-support-shell">
     <div className="wow-support-kicker"><span>SHIPPING SUPPORT</span><span>01 / THE WAY FORWARD</span></div>
     <div className="wow-support-heading-row"><h2 id="support-title">Shipping support.<br/><span>From enquiry<br/>to delivery.</span></h2><div className="wow-support-intro"><p className="wow-support-promise">We handle everything.<br/>You just tell us where it goes.</p><p>Tell us what you are sending and where it needs to go. We arrange pickup, documentation and delivery — for domestic and international shipments.</p></div></div>
     <div className="wow-support-body"><figure className="wow-support-photo"><img src="/assets/wow/brand/shipping-port.webp" alt="Aerial view of containers and cargo-handling equipment at a shipping terminal" width="1400" height="788" loading="lazy" decoding="async"/><div className="wow-support-photo-caption"><span>YOUR CARGO.</span><strong>Our promise.<br/>Delivered.</strong><span>DOMESTIC + INTERNATIONAL</span></div><figcaption>Freight connections, from road to sea.</figcaption></figure>
