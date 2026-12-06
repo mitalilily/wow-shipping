@@ -67,6 +67,8 @@ export const site = {
   ],
 } as const;
 
+export const shipmentArtwork = '/assets/wow/shipment-story/';
+
 export const media={
   intro:'/assets/images/6a44eec1ed1af2c4c403dfca_intro-thumb.jpg',
   truck:'/assets/wow/brand/truck-branded-blue.svg?brand=navy-orange',

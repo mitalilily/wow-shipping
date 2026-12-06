@@ -1,0 +1,186 @@
+.shipment-journey {
+  --journey-top: 88px;
+  --journey-height: clamp(370px, 51vw, calc(100svh - var(--journey-top)));
+  --shipment-progress: 0;
+  position: relative;
+  z-index: 6;
+  height: calc(var(--journey-height) + 278svh);
+  scroll-margin-top: var(--journey-top);
+  color: #10283a;
+  background: #f7f2e9;
+}
+
+.shipment-stage {
+  position: sticky;
+  top: var(--journey-top);
+  display: flex;
+  flex-direction: column;
+  height: var(--journey-height);
+}
+
+.shipment-frames {position: relative; flex: 1; min-height: 0; overflow: hidden; isolation: isolate}
+.shipment-frame, .shipment-arrival {
+  --route-tint: #e8f1ef;
+  --route-warmth: #f8e5ce;
+  background: radial-gradient(ellipse at 9% 105%, var(--route-tint), transparent 66%),
+    radial-gradient(ellipse at 95% 8%, var(--route-warmth), transparent 68%), #fbf7ef;
+  isolation: isolate;
+}
+.shipment-frame {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  --scene-time: 0;
+}
+.shipment-frame.is-current {visibility: visible; opacity: 1}
+.shipment-frame-pickup, .shipment-frame-freight {
+  --route-tint: #f8e8d2;
+  --route-warmth: #d7e9f1;
+}
+.shipment-frame::before, .shipment-arrival::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('/assets/wow/brand/surface-routes.svg') right bottom / min(90%, 1240px) 85% no-repeat,
+    url('/assets/wow/brand/surface-dots.svg') right top / min(56%, 650px) auto no-repeat;
+  opacity: .58;
+}
+.shipment-copy {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 21%;
+  inset-inline-start: 4.5%;
+  width: 39%;
+  color: #10283a;
+  font-family: var(--wow-font);
+  transform: translateY(var(--scene-rise, 0%));
+}
+.shipment-copy .wow-eyebrow {margin: 0 0 17px; font-size: clamp(10px, 1.1vw, 14px); color: #894b23}
+.shipment-copy h2 {margin: 0 0 22px; font-size: clamp(29px, 4.45vw, 78px); line-height: .99; letter-spacing: -.043em; font-weight: 600}
+.shipment-copy h2 span {display: block}
+.shipment-copy p:not(.wow-eyebrow) {margin: 0; max-width: 41ch; font-size: clamp(14px, 1.23vw, 19px); line-height: 1.55; color: #375264}
+.shipment-frame-pickup .shipment-copy {width: 21%; top: 29%}
+.shipment-frame-pickup .shipment-copy h2, .shipment-tracking h3 {font-size: clamp(20px, 2.7vw, 47px); line-height: 1.06; margin: 0 0 17px; letter-spacing: -.034em; font-weight: 600}
+.shipment-frame-pickup .shipment-tracking {inset-inline-start: 77%; width: 19%}
+.shipment-tracking a {color: inherit; text-decoration-thickness: 1px; text-underline-offset: .15em}
+.shipment-tracking a span {color: #875126; font-size: .62em}
+.shipment-frame-sorting .shipment-copy {left: 61%; width: 35%}
+.shipment-frame-freight .shipment-copy {width: 34%}
+.shipment-continue {display: inline-block; margin-top: 20px; font-size: 14px}
+
+.shipment-scenery {
+  position: absolute;
+  inset: 0;
+  transform: translateY(var(--scene-rise, 0%));
+  pointer-events: none;
+}
+.shipment-scenery img {display: block; position: absolute; object-fit: contain; max-width: none; margin: 0}
+.shipment-ground {
+  position: absolute;
+  bottom: 16%;
+  right: 4%;
+  width: 49%;
+  height: 6%;
+  background: radial-gradient(ellipse at center, #253d5028, transparent 70%);
+}
+.shipment-door-image {height: 79%; width: 46%; right: 5%; bottom: 11%; object-position: center bottom; transform-origin: 52% 90%; transform: translate3d(0,calc((1 - var(--scene-time)) * 4%),0) scale(calc(.91 + var(--scene-time) * .09))}
+
+.shipment-van {position: absolute; width: 47%; left: 26%; top: 39%; aspect-ratio: 2; transform: translate3d(var(--van-travel, 0%),0,0)}
+.shipment-van-body {inset: 0; width: 100%; height: 100%}
+.shipment-van-mark {width: 28%; left: 12%; top: 35%; mix-blend-mode: multiply}
+.shipment-van-cargo, .shipment-van-rail {position: absolute; inset: 17% 35% 21% 44%; overflow: hidden; border-radius: 4% 6% 0 0}
+.shipment-van-cargo {
+  background: linear-gradient(90deg, #12252e9c, transparent 35%, #10212933),
+    repeating-linear-gradient(to bottom, #273e44 0 28%, #566362 29% 30%);
+}
+.shipment-van-cargo img {width: 86%; height: 78%; right: 1%; bottom: 1%; filter: brightness(.78)}
+.shipment-van-rail {clip-path: inset(0 calc(-1 * var(--van-door, 0%)) 0 0)}
+.shipment-van-rail img {width: 476.19%; max-width: none; left: -209.52%; top: -27.42%; transform: translateX(calc(var(--van-door, 0%) * .21))}
+.shipment-frame-pickup .shipment-ground {right: 22%; bottom: 26%; width: 55%}
+
+.shipment-hub-image {position: absolute; width: 53%; height: 75%; bottom: 13%; left: 4%}
+.shipment-hub-scan {
+  stroke: #a4e8ff;
+  stroke-width: 3;
+  opacity: calc(var(--scan-progress, 0) * (1 - var(--scan-progress, 0)) * 2);
+  transform: translateY(calc(var(--scan-progress, 0) * 50px));
+}
+.shipment-frame-sorting .shipment-ground {left: 6%; width: 50%}
+.shipment-frame-sorting .shipment-van {
+  --approach: var(--hub-approach, 1);
+  width: 35%; top: auto; bottom: 9%; left: 23%;
+  transform-origin: left bottom;
+  transform: translate3d(calc((1 - var(--approach)) * -71%), calc((1 - var(--approach)) * 13%), 0) scale(calc(1 - var(--approach) * .35));
+}
+.shipment-scan {display: flex; gap: .6em 1.3em; flex-wrap: wrap; margin: 28px 0 0; padding: 0; list-style: none; color: #385362; font-size: clamp(12px, 1vw, 16px)}
+.shipment-scan li {position: relative; padding-top: 9px; border-top: 1px solid #9cb3bd}
+.shipment-scan li::before {position: absolute; inset: -1px 0 auto; content: ''; height: 2px; transform-origin: left; background: #ab622a; transform: scaleX(clamp(0, calc(var(--scan-progress, 1) * 3 - var(--scan-index, 0)), 1))}
+.shipment-scan li:nth-child(2) {--scan-index: 1}
+.shipment-scan li:nth-child(3) {--scan-index: 2}
+
+.shipment-frame-freight .shipment-ground {right: 9%; width: 51%; bottom: 12%}
+.shipment-lift {position: absolute; width: 53%; height: 90%; bottom: 5%; right: 4%; overflow: visible}
+.shipment-stacker {transform: translateX(calc((var(--stacker-drive, 1) - 1) * 125px))}
+.shipment-ram {transform: translate(365px, 304px) rotate(var(--ram-angle, -2.1rad)) scaleX(var(--ram-length, 153))}
+.shipment-boom {transform-origin: 176px 224px; transform: rotate(var(--boom-angle, 13.3deg))}
+.shipment-spreader {transform-origin: 598px 104px; transform: rotate(calc(-1 * var(--boom-angle, 13.3deg)))}
+.shipment-container-base {filter: brightness(.60) sepia(.28) hue-rotate(157deg) saturate(2.4)}
+.shipment-container-load {transform: translate(var(--container-x, 0px), var(--container-y, 0px))}
+
+.shipment-progress {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-inline: 4%;
+  min-height: 48px;
+  border-top: 1px solid #a9b7b7;
+}
+.shipment-progress::after {content: ''; position: absolute; inset: -1px 0 auto; height: 2px; background: #aa622d; transform: scaleX(var(--shipment-progress)); transform-origin: left}
+.shipment-progress button {border: 0; padding: 5px 4px; background: none; color: #3a5564; font: 500 clamp(12px, 1.1vw, 16px) var(--wow-font); cursor: pointer}
+.shipment-progress button[aria-current] {color: #113951; background: #e3edea}
+
+.shipment-arrival {position: relative; z-index: 6; min-height: clamp(430px, 49vw, 770px); overflow: hidden}
+.shipment-arrival .shipment-copy {top: 24%; width: 46%}
+.shipment-arrival .wow-text-link {display: inline-block; margin-top: 26px}
+.shipment-arrival-image {width: 48%; height: 87%; bottom: 5%; right: 4%; object-position: bottom center; transform-origin: center 90%; transform: translate3d(calc((1 - var(--arrival, 1)) * 12%), 0, 0) scale(calc(.89 + var(--arrival, 1) * .11))}
+.shipment-journey-static {height: auto}
+.shipment-journey-static .shipment-stage {position: relative; top: auto; height: auto}
+.shipment-journey-static .shipment-frame {position: relative; opacity: 1; visibility: visible; min-height: var(--journey-height); --scene-time: 1}
+
+@media (max-width: 767px) {
+  .shipment-journey {--journey-top: 72px; --journey-height: min(650px, calc(100svh - var(--journey-top))); height: calc(var(--journey-height) + 279svh)}
+  .shipment-journey-static {height: auto}
+  .shipment-frame, .shipment-arrival {display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: 20px 5% 12px}
+  .shipment-frame .shipment-copy, .shipment-arrival .shipment-copy {position: relative; inset: auto; width: 100%; transform: none}
+  .shipment-copy .wow-eyebrow {margin-bottom: 9px; font-size: 10px}
+  .shipment-copy h2, .shipment-frame-pickup .shipment-copy h2 {font-size: clamp(24px, 7.9vw, 37px); margin-bottom: 10px; letter-spacing: -.026em; line-height: 1.04}
+  .shipment-copy h2 span {display: inline}
+  .shipment-copy h2 span+span::before {content: ' '}
+  .shipment-copy p:not(.wow-eyebrow) {font-size: 14px}
+  .shipment-scenery {position: relative; min-height: 0; inset: auto; grid-row: 2}
+  .shipment-ground {width: 91%; right: 5%; bottom: 7%}
+  .shipment-door-image {width: 94%; right: 3%; bottom: 8%; height: 85%}
+  .shipment-van {width: 91%; left: 3%; top: 50%; transform: translate3d(calc(var(--van-travel, 0%) * .28),-50%,0)}
+  .shipment-frame-pickup .shipment-ground {right: 4%; width: 88%; bottom: 24%}
+  .shipment-frame-pickup .shipment-tracking {grid-row: 3; padding: 10px 0 2px; border-top: 1px solid #91aeb6}
+  .shipment-tracking .wow-eyebrow {display: none}
+  .shipment-tracking h3 {font-size: 16px; margin-bottom: 4px}
+  .shipment-scan {margin-top: 13px}
+  .shipment-hub-image {width: 100%; left: 0; height: 82%; bottom: 12%}
+  .shipment-frame-sorting .shipment-ground {width: 94%; left: 3%; bottom: 12%}
+  .shipment-frame-sorting .shipment-van {width: 70%; left: 34%; bottom: 7%; transform: translateX(calc((1 - var(--approach)) * -49%)) scale(calc(.87 - var(--approach) * .29))}
+  .shipment-frame-freight .shipment-ground {right: 1%; width: 91%; bottom: 19%}
+  .shipment-lift {width: 106%; height: 85%; bottom: 4%; right: -2%}
+  .shipment-stacker {transform: translateX(calc((var(--stacker-drive, 1) - 1) * 74px))}
+  .shipment-progress {min-height: 44px; margin-inline: 5%}
+  .shipment-progress button {font-size: 12px}
+  .shipment-arrival {min-height: 590px; padding-top: 40px}
+  .shipment-arrival-image {width: 100%; height: 92%; bottom: 0; right: 0}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shipment-scenery, .shipment-scenery img, .shipment-van {transform: none}
+}

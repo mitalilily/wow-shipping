@@ -1,5 +1,4 @@
-import {ReferenceJourney} from '../motion/ReferenceJourney';
-import {DoorstepJourney} from '../motion/DoorstepJourney';
+import {ShipmentJourney, ShipmentArrival} from '../motion/ShipmentJourney';
 import {ThemeBranding} from '../components/shared/ThemeBranding';
 import { GlobalDecor } from '../components/shared/GlobalDecor';
 import { PageStyles } from '../components/shared/PageStyles';
@@ -30,12 +29,12 @@ export default function App() {
         <div className="main-inner" data-barba="container" data-barba-namespace="home" data-header="dark-fill" data-show-header="">
           <PageStyles />
           <Hero />
-          <ReferenceJourney />
           <CompanyIntro />
+          <ShipmentJourney />
           <FreightJourney />
           <WhyUs />
           <FlightChapter />
-          <DoorstepJourney finale/>
+          <ShipmentArrival />
           <Reviews />
           <CourierDirectory />
           <WhyChooseWOW />

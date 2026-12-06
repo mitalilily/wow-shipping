@@ -1,42 +1,23 @@
 .lg-scene{display:block;width:100%;height:100%;overflow:visible;color:#356278}
-.lg-van,.lg-parcel,.lg-hub-parcel,.lg-fork,.lg-documents,.lg-scan-beam,.lg-handover{transform-box:fill-box;transform-origin:center}
+.lg-van,.lg-parcel,.lg-documents,.lg-scan-beam,.lg-handover{transform-box:fill-box;transform-origin:center}
 @media(prefers-reduced-motion:no-preference){
- .lg-moving.lg-van .lg-van,.lg-moving.lg-hub .lg-van,.lg-moving.lg-door .lg-van{animation:lg-drive 9s cubic-bezier(.4,0,.2,1) infinite}
+ .lg-moving.lg-van .lg-van,.lg-moving.lg-hub .lg-van{animation:lg-drive 9s cubic-bezier(.4,0,.2,1) infinite}
  .lg-moving .lg-scan-beam{animation:lg-scan 3s ease-in-out infinite}
- .lg-moving .lg-hub-parcel{animation:lg-sort 6s ease-in-out infinite}
- .lg-moving .lg-fork{animation:lg-fork 7s ease-in-out infinite}
- .lg-moving .lg-document-check,.lg-moving .lg-handover{animation:lg-check 5s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+ .lg-moving .lg-document-check{animation:lg-check 5s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
  @keyframes lg-drive{0%,100%{transform:translateX(-25px)}50%{transform:translateX(22px)}}
+ .lg-moving .lg-handover{animation:lg-approach 7s ease-in-out infinite}
+ @keyframes lg-approach{0%,100%{transform:translateX(-6px) scale(.96)}50%{transform:translateX(6px) scale(1.02)}}
  @keyframes lg-scan{0%,100%{transform:translateY(-35px);opacity:.3}50%{transform:translateY(100px);opacity:1}}
- @keyframes lg-sort{0%,15%,100%{transform:translateX(-22px)}65%,85%{transform:translateX(62px)}}
- @keyframes lg-fork{0%,100%{transform:translateX(-15px)}50%{transform:translateX(30px)}}
  @keyframes lg-check{0%,15%{opacity:.2;transform:scale(.9)}40%,90%{opacity:1;transform:scale(1)}100%{opacity:.2;transform:scale(.9)}}
 }
 .wow-freight-asset>.lg-scene{position:absolute;inset:0}
 .wow-guide-vehicle>.lg-scene,.wow-brief-visual>.lg-scene{position:absolute;inset:0}
 .wow-guide-vehicle{height:320px!important;transform:none!important}.wow-brief-visual{height:240px!important}
-.door-journey{position:relative;padding:50px 5% 0;background:radial-gradient(ellipse at 20% 28%,#d1e9e5aa,transparent 52%),url('/assets/wow/brand/truck-route-surface.svg') right top/430px 900px repeat-y,linear-gradient(120deg,#fdf7ed,#edf5f5);color:#122c42;isolation:isolate}
-.door-journey-head{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #bfcfd0;padding:24px 0;font-size:10px;letter-spacing:.08em;color:#5d7b86}
-.door-journey-layout{display:grid;grid-template-columns:1.25fr 1fr;gap:7%}
-.door-stage{position:sticky;top:120px;align-self:start;height:calc(100svh - 160px);max-height:680px;min-height:400px;display:flex;flex-direction:column}
-.door-scenery{position:relative;flex:1;min-height:0;isolation:isolate}
-.door-scenery-orbit{position:absolute;width:80%;aspect-ratio:1;left:10%;top:5%;border-radius:50%;border:1px solid #8cb5bf40;background:radial-gradient(circle,#cce4df55,transparent 65%);box-shadow:0 0 0 35px #9dc5c30c}
-.door-scene{position:absolute;inset:0;opacity:0;transform:translateY(22px) scale(.97);transition:opacity .65s,transform .9s cubic-bezier(.2,.7,.2,1);pointer-events:none}.door-scene.is-active{opacity:1;transform:none}
-.door-live-label{position:absolute;left:10%;bottom:6%;display:flex;gap:10px;align-items:center;font-size:10px;letter-spacing:.08em;color:#517888}.door-live-label>span{width:6px;height:6px;background:#c87a40;border-radius:50%;box-shadow:0 0 0 5px #c87a4010}
-.door-stage nav{display:flex;gap:15px;border-top:1px solid #bed0d2}.door-stage nav button{flex:1;min-height:54px;background:transparent;border:0;border-top:2px solid transparent;color:#537383;font:inherit;font-size:14px;text-align:left;cursor:pointer}.door-stage nav button span{font-size:10px;margin-right:12px}.door-stage nav button[aria-pressed=true]{border-color:#0875c8;color:#075f9a}
-.door-step{min-height:85svh;display:flex;flex-direction:column;justify-content:center;padding:70px 0;border-bottom:1px solid #bfcfd055}.door-step h2{font-family:var(--wow-font);font-size:clamp(40px,4.4vw,74px);font-weight:600;line-height:1.04;letter-spacing:-.045em;margin:24px 0;color:#132c3c}.door-step>p:not(.wow-eyebrow){font-size:17px;line-height:1.8;color:#4b6978;max-width:430px}.door-step .wow-text-link{align-self:start;margin-top:22px;font-size:16px}.door-step-meta{margin-top:40px;font-size:10px;letter-spacing:.1em;color:#a66b3d}
-.door-finale .door-step{min-height:70svh}.door-finale .door-stage{height:65svh;min-height:380px}
-@media(min-width:768px){
- .wow-home .home-service-new-truck-stick{isolation:isolate}
- .wow-home .home-service-new-truck-rot:first-child:before{content:'';position:absolute;pointer-events:none;z-index:-1;left:-180rem;top:-47rem;width:400rem;height:29rem;background:repeating-linear-gradient(90deg,#fffcf0 0 5rem,transparent 5rem 10rem) center/100% 2px no-repeat,linear-gradient(#bed1d5,#d4e0df);border-block:3px solid #fdfbf4;box-shadow:0 -10px 0 #b9d0ce55,0 10px 0 #b9d0ce55;transform:translateY(-50%)}
-}
 @media(max-width:767px){
- .door-journey{padding:25px 5% 0}.door-journey-head{font-size:8px}.door-journey-head>.wow-eyebrow{max-width:160px;line-height:1.5}.door-journey-layout{grid-template-columns:1fr;gap:0}.door-stage{top:71px;height:42svh;min-height:250px;max-height:350px;z-index:3;background:linear-gradient(#edf5f2,#edf5f2);margin:0 -5.5%;padding:0 5.5%;border-bottom:1px solid #bfcfd0}.door-stage nav button{min-height:42px;font-size:12px}.door-stage nav button span{margin-right:6px}.door-live-label{font-size:8px;bottom:7%}.door-steps{position:relative;z-index:2}.door-step{min-height:65svh;justify-content:flex-end;padding:45px 0;scroll-margin-top:48svh}.door-step h2{font-size:42px;max-width:330px;margin:18px 0}.door-step>p:not(.wow-eyebrow){font-size:16px;line-height:1.7}.door-step-meta{margin-top:26px}.door-finale .door-stage{position:relative;top:0;height:300px;min-height:0;background:transparent}.door-finale .door-step{min-height:0;padding:10px 0 65px}.wow-guide-vehicle{height:240px!important}.wow-brief-visual{height:200px!important}
+ .wow-guide-vehicle{height:240px!important}.wow-brief-visual{height:200px!important}
 }
-@media(prefers-reduced-motion:reduce){.door-scene{transition:none}.lg-scene *{animation:none!important}}
-.door-journey{z-index:3}
+@media(prefers-reduced-motion:reduce){.lg-scene *{animation:none!important}}
 @media(min-width:768px){
- .wow-home .home-service-new-truck-rot:first-child:before{display:none}
  .wow-home .home-service-new-truck-inner.only-car{position:relative;isolation:isolate}
  .wow-home .home-service-new-truck-inner.only-car:before{content:'';position:absolute;z-index:-1;pointer-events:none;left:-150vw;top:50%;width:400vw;height:65%;transform:translateY(-50%);background:repeating-linear-gradient(90deg,#fffbed 0 60px,transparent 60px 120px) center/100% 3px no-repeat,linear-gradient(#b3c9cf,#d2dddc);border-block:3px solid #fffcf2;box-shadow:0 -9px 0 #b8d0ce66,0 9px 0 #b8d0ce66}
 }

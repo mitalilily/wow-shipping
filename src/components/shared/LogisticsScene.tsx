@@ -1,16 +1,49 @@
-import {useId} from 'react';
-export type LogisticsKind='parcel'|'documents'|'scan'|'van'|'hub'|'dispatch'|'door'|'support';
-/** Original vector geometry: lit surfaces, grounded shadows and separable moving parts. */
-export function LogisticsScene({kind='parcel',moving=true}:{kind?:LogisticsKind;moving?:boolean}){
- const id=useId().replaceAll(':','');const steel=`${id}-steel`,kraft=`${id}-kraft`,glass=`${id}-glass`,shade=`${id}-shadow`;
- const box=(x:number,y:number,s=1)=><g transform={`translate(${x} ${y}) scale(${s})`}><path d="M0 22 55 0 108 22 53 46Z" fill="#d9b185"/><path d="M0 22v67l53 26V46Z" fill="#b98a5a"/><path d="m53 46 55-24v67l-55 26Z" fill="#c99a69"/><path d="m25 12 54 24 28-13-54-24Z" fill="#e2c39a" opacity=".65"/><path d="m53 46 14-6v68l-14 7Z" fill="#dfbf98"/><rect x="72" y="59" width="27" height="20" rx="1" fill="#faf7ee"/><path d="M76 65h18m-18 4h13m-13 4h16" stroke="#596878" strokeWidth="1.5"/></g>;
- const van=<g className="lg-van"><ellipse cx="360" cy="367" rx="215" ry="15" fill="#173c52" opacity=".13"/><path d="M133 239q0-20 22-20h239l63 18 66 70v43H132Z" fill={`url(#${steel})`} stroke="#a6b6bf" strokeWidth="2"/><path d="M394 225v88h117l-65-70Z" fill="#dbe4e5"/><path d="m408 238 34 10 45 48h-79Z" fill={`url(#${glass})`} stroke="#7d969e"/><path d="M394 222v126M307 222v123" stroke="#bcc9ce" strokeWidth="2"/><path d="M136 329h381v24H133Z" fill="#223d50"/><path d="M320 284h15m91 24h13" stroke="#6a7c84" strokeWidth="4" strokeLinecap="round"/><path d="M511 308h13v16h-13M133 285h8v27h-8" fill="#ec922e"/><g><circle cx="211" cy="348" r="34" fill="#273238"/><circle cx="211" cy="348" r="21" fill="#74858b"/><circle cx="211" cy="348" r="12" fill="#d4dfe0"/><circle cx="454" cy="348" r="34" fill="#273238"/><circle cx="454" cy="348" r="21" fill="#74858b"/><circle cx="454" cy="348" r="12" fill="#d4dfe0"/></g><image href="/assets/wow/brand/vehicle-wordmark.svg" x="158" y="251" width="213" height="37"/><path d="M155 229h217" stroke="white" strokeWidth="4" opacity=".7"/></g>;
- const hub=<g><ellipse cx="363" cy="390" rx="254" ry="17" fill="#173c52" opacity=".11"/><path d="m110 173 278-39 215 53-292 39Z" fill="#2c4d5e"/><path d="M110 173v202l201 27V226Z" fill="#c1ced1"/><path d="M311 226 603 187v183l-292 32Z" fill={`url(#${steel})`}/>{Array.from({length:16},(_,i)=><path key={i} d={`M${325+i*17} ${226-i*2.2}v155`} stroke="#b0c1c6" strokeWidth="1"/>)}<path d="m358 264 133-17v130l-133 16Z" fill="#263f4b"/><path d="m370 273 109-13v101l-109 15Z" fill="#152c38"/>{box(387,297,.5)}{box(433,293,.36)}<path d="m534 259 46-6v99l-46 7Z" fill="#778d98"/><path d="m130 280 61 7v79l-61-9Z" fill="#5f7f8e"/><image href="/assets/wow/brand/vehicle-wordmark.svg" x="331" y="215" width="204" height="35" transform="rotate(-7 331 215)"/><path d="M352 371v32m147-48v31" stroke="#e6b649" strokeWidth="9"/><path d="M352 377v8m147-23v8" stroke="#2f4550" strokeWidth="9"/></g>;
- return <svg className={`lg-scene lg-${kind}${moving?' lg-moving':''}`} viewBox="0 0 720 440" aria-hidden="true"><defs><linearGradient id={steel} x2=".1" y2="1"><stop stopColor="#fffefa"/><stop offset=".45" stopColor="#e3e9e7"/><stop offset="1" stopColor="#b5c5cc"/></linearGradient><linearGradient id={kraft} x2="1" y2="1"><stop stopColor="#dfbc91"/><stop offset="1" stopColor="#b98754"/></linearGradient><linearGradient id={glass} x2="1" y2="1"><stop stopColor="#7fa9b7"/><stop offset="1" stopColor="#203e53"/></linearGradient><filter id={shade} x="-.4" y="-.4" width="1.8" height="1.8"><feDropShadow dx="0" dy="10" stdDeviation="9" floodColor="#11384d" floodOpacity=".15"/></filter></defs>
- <path d="M60 390h600" stroke="currentColor" opacity=".16"/>
- {(kind==='van'||kind==='door')&&<><path d="M30 375h660v28H30Z" fill="#b3c9cb" opacity=".55"/><path d="M30 397h660" stroke="#fffdf2" strokeWidth="3" strokeDasharray="28 22"/>{kind==='door'&&<g><path d="M520 120h122v250H520Z" fill="#e3d9c8"/><path d="M544 167h74v203h-74Z" fill="#375366"/><path d="M557 184h47v81h-47Z" fill="#74939d"/><circle cx="603" cy="298" r="4" fill="#f3bc68"/><path d="M507 371h147" stroke="#b8c5c3" strokeWidth="12"/></g>}<g transform={kind==='door'?'translate(-55 35) scale(.83)':''}>{van}</g>{kind==='door'&&<g className="lg-handover">{box(545,318,.48)}</g>}</>}
- {(kind==='hub'||kind==='dispatch')&&<>{hub}{kind==='hub'&&<g transform="translate(310 200) scale(.48)">{van}</g>}<g className="lg-hub-parcel">{box(247,310,.55)}</g>{kind==='dispatch'&&<g className="lg-fork"><path d="M70 337h117v42H70Z" fill="#1375a5"/><path d="M167 254h12v126h45v7h-57Z" fill="#29434f"/><path d="M97 283h52v58H97Z" fill="#82a8b5" stroke="#29434f" strokeWidth="7"/><circle cx="96" cy="378" r="19" fill="#223541"/><circle cx="152" cy="378" r="19" fill="#223541"/>{box(187,296,.45)}</g>}</>}
- {(kind==='parcel'||kind==='scan'||kind==='support')&&<><ellipse cx="352" cy="356" rx="150" ry="18" fill="#11394e" opacity=".1"/><g className="lg-parcel" filter={`url(#${shade})`}>{box(242,154,1.9)}<image href="/assets/wow/brand/emblem-small.webp" x="382" y="276" width="35" height="35"/></g>{kind==='scan'&&<><path d="M188 321V143h335v178" fill="none" stroke="#7997a4" strokeWidth="13"/><path className="lg-scan-beam" d="M200 210h310" stroke="#168aab" strokeWidth="3"/><circle cx="522" cy="142" r="7" fill="#39aa97"/></>}{kind==='support'&&<g className="lg-support"><path d="M475 265v-40a48 48 0 0 1 96 0v40" fill="none" stroke="#226b8e" strokeWidth="12"/><rect x="467" y="240" width="20" height="42" rx="8" fill="#2c4e65"/><rect x="560" y="240" width="20" height="42" rx="8" fill="#2c4e65"/><path d="M568 278v16h-26" fill="none" stroke="#226b8e" strokeWidth="6"/></g>}</>}
- {kind==='documents'&&<g className="lg-documents" filter={`url(#${shade})`}><path d="m245 114 208 22-22 230-208-22Z" fill="#b3c6cc"/><path d="m261 91 208 22-22 230-208-22Z" fill="#fffdf6" stroke="#c4d0cf"/><image href="/assets/wow/brand/vehicle-wordmark.svg" x="277" y="128" width="150" height="28" transform="rotate(6 277 128)"/><path d="m277 193 150 15m-154 19 127 13m-130 20 147 15m-150 20 82 8" stroke="#9fb2b8" strokeWidth="5"/><g className="lg-document-check"><circle cx="467" cy="312" r="37" fill="#147e85"/><path d="m449 312 12 12 24-28" fill="none" stroke="#fffdf2" strokeWidth="6"/></g></g>}
- </svg>;
+import {shipmentArtwork} from '../../content/site';
+
+export type LogisticsKind = 'parcel' | 'documents' | 'scan' | 'van' | 'hub' | 'door' | 'support';
+const vehicleMark = '/assets/wow/brand/vehicle-wordmark.svg';
+
+export function LogisticsScene({kind = 'parcel', moving = true}: {kind?: LogisticsKind; moving?: boolean}) {
+  const ground = kind === 'van' || kind === 'hub' || kind === 'door';
+  const packageScene = kind === 'parcel' || kind === 'scan' || kind === 'support';
+  return <svg className={`lg-scene lg-${kind}${moving ? ' lg-moving' : ''}`} viewBox="0 0 720 440" aria-hidden="true">
+    <path d="M65 390h590" stroke="currentColor" opacity=".16"/>
+    {ground && <ellipse cx="360" cy="372" rx="264" ry="13" fill="#264050" opacity=".10"/>}
+    {kind === 'hub' && <>
+      <image href={shipmentArtwork + 'hub.webp'} x="85" y="42" width="550" height="344"/>
+      <image href={vehicleMark} x="303" y="106" width="120" height="21"/>
+    </>}
+    {(kind === 'van' || kind === 'hub') && <g transform={kind === 'hub' ? 'translate(284 189) scale(.51)' : undefined}>
+      <g className="lg-van">
+        <image href={shipmentArtwork + 'van.webp'} x="84" y="100" width="550" height="275"/>
+        <image href={vehicleMark} x="145" y="193" width="145" height="27"/>
+      </g>
+    </g>}
+    {kind === 'door' && <image className="lg-handover" href={shipmentArtwork + 'delivery.webp'} x="150" y="30" width="420" height="358"/>}
+    {packageScene && <>
+      <ellipse cx="360" cy="362" rx="157" ry="14" fill="#163c50" opacity=".10"/>
+      <image className="lg-parcel" href={shipmentArtwork + 'parcel.webp'} x="177" y="74" width="366" height="287"/>
+      {kind === 'scan' && <>
+        <path d="M167 340V113h386v227" fill="none" stroke="#7997a4" strokeWidth="9"/>
+        <path className="lg-scan-beam" d="M174 190h372" stroke="#168aab" strokeWidth="3"/>
+        <circle cx="544" cy="122" r="5" fill="#39aa97"/>
+      </>}
+      {kind === 'support' && <g className="lg-support">
+        <circle cx="533" cy="153" r="68" fill="#e5f1f0" stroke="#a4bec4"/>
+        <path d="M500 174v-21a33 33 0 0 1 66 0v21m-1 9v8h-24" fill="none" stroke="#226b8e" strokeWidth="7"/>
+        <rect x="492" y="159" width="17" height="26" rx="6" fill="#2c4e65"/>
+        <rect x="558" y="159" width="17" height="26" rx="6" fill="#2c4e65"/>
+      </g>}
+    </>}
+    {kind === 'documents' && <g className="lg-documents">
+      <path d="m245 114 208 22-22 230-208-22Z" fill="#b3c6cc"/>
+      <path d="m261 91 208 22-22 230-208-22Z" fill="#fffdf6" stroke="#c4d0cf"/>
+      <image href={vehicleMark} x="277" y="128" width="150" height="28" transform="rotate(6 277 128)"/>
+      <path d="m277 193 150 15m-154 19 127 13m-130 20 82 8" stroke="#9fb2b8" strokeWidth="5"/>
+      <g className="lg-document-check">
+        <circle cx="467" cy="312" r="37" fill="#147e85"/>
+        <path d="m449 312 12 12 24-28" fill="none" stroke="#fffdf2" strokeWidth="6"/>
+      </g>
+    </g>}
+  </svg>;
 }

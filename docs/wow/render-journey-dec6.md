@@ -1,8 +1,10 @@
 # Render-only shipment journey revision — 6 December 2026
 
-Reference: the supplied 23.47-second video was sampled at 0, 4, 8, 12, 16 and 20 seconds. It establishes van collection, sorting-hub handling and onward freight. The original homepage content and transport controllers are retained.
+The supplied 23.47-second video guided the framing and timing of the added doorstep, van, hub and freight scenes. The original homepage opens with the globe and Shipping Support. The added chapters then lead into the existing road, sea and air sequence, with a final doorstep handover after the flight.
 
-Added pickup / hub / dispatch chapters, with a final doorstep handover after air freight. Chapter links and normal scrolling select scenes; reverse scrolling restores earlier scenes. Original SVG geometry provides separate branded van, parcel, scan point, documents, warehouse, forklift and doorway compositions. Supporting pages and benefit panels use context-specific scenes rather than one repeating container. Scene animation pauses off-screen where observed by the component and respects reduced-motion preferences.
+The seven WebP assets in `public/assets/wow/shipment-story/` were generated for this project. The video guided the composition of the doorstep, van, warehouse, reach stacker, container and delivery assets. The parcel was generated from a description. The existing WOW wordmark is composited separately on the van and warehouse. The illustrations do not represent company-owned facilities or vehicles.
+
+Normal and reverse scrolling drive the van door, hub arrival, scan stage and crane lift. The crane chassis, boom, spreader and carried container are independently animated. Supporting panels reuse relevant assets, including the parcel and scan stage. The reduced-motion page presents each chapter in normal reading order.
 
 The missing desktop road was outside the earlier phone-only patch. A road now shares the tractor transform so it follows the original overhead turn. Phone road treatment remains.
 

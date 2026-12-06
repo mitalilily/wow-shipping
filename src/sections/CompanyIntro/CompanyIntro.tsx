@@ -1,6 +1,7 @@
 import tree from '../../story/structure/CompanyIntro.json';
 import {RecoveredTree} from '../../components/shared/RecoveredTree';
 import {SurfaceArt} from '../../components/shared/SurfaceArt';
+import {ShipmentJumpLink} from '../../motion/ShipmentJourney';
 
 const services = [
   {title:'Domestic',line:'Across India, from your city to every state.',detail:'Door-to-door pickup and delivery.',kind:'road'},
@@ -20,6 +21,6 @@ export function CompanyIntro(){return <div className="home-intro-wrap wow-suppor
     <div className="wow-support-heading-row"><h2 id="support-title">Shipping support.<br/><span>From enquiry<br/>to delivery.</span></h2><div className="wow-support-intro"><p className="wow-support-promise">We handle everything.<br/>You just tell us where it goes.</p><p>Tell us what you are sending and where it needs to go. We arrange pickup, documentation and delivery — for domestic and international shipments.</p></div></div>
     <div className="wow-support-body"><figure className="wow-support-photo"><img src="/assets/wow/brand/shipping-port.webp" alt="Aerial view of containers and cargo-handling equipment at a shipping terminal" width="1400" height="788" loading="lazy" decoding="async"/><div className="wow-support-photo-caption"><span>YOUR CARGO.</span><strong>Our promise.<br/>Delivered.</strong><span>DOMESTIC + INTERNATIONAL</span></div><figcaption>Freight connections, from road to sea.</figcaption></figure>
       <div className="wow-support-services"><p className="wow-support-services-label">WHAT WE DO</p>{services.map((service,index)=><a className="wow-support-service" key={service.kind} href="/contact/" data-barba-prevent="all" aria-label={`Enquire about ${service.title.toLowerCase()} shipping`}><span className="wow-support-number">0{index+1}</span><div className="wow-support-service-copy"><h3>{service.title}</h3><p>{service.line}<br/><span>{service.detail}</span></p></div><div className="wow-support-service-end"><ServiceIcon kind={service.kind}/><span aria-hidden="true">↗</span></div></a>)}</div>
-    </div><div className="wow-support-footer"><p>One team, end to end.</p><a className="wow-button" href="/contact/" data-barba-prevent="all">LET’S PLAN YOUR SHIPMENT <span aria-hidden="true">↗</span></a></div>
+    </div><div className="wow-support-footer"><p>One team, end to end.</p><ShipmentJumpLink target="shipment-journey">Follow a shipment <span aria-hidden="true">↓</span></ShipmentJumpLink><a className="wow-button" href="/contact/" data-barba-prevent="all">LET’S PLAN YOUR SHIPMENT <span aria-hidden="true">↗</span></a></div>
   </div></section>
 </div>}
