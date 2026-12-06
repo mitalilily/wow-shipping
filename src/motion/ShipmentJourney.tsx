@@ -1,16 +1,14 @@
-import {useEffect, useId, useRef, useState, type MouseEvent, type ReactNode} from 'react';
+import {useEffect, useRef, type MouseEvent, type ReactNode} from 'react';
 import {shipmentArtwork} from '../content/site';
 
 const vehicleMark = '/assets/wow/brand/vehicle-wordmark.svg';
 const scenes = [
-  {id: 'doorstep', tab: 'Doorstep', label: 'Doorstep pickup', title: ['Your parcel starts', 'right here.'],
+  {id: 'doorstep', label: 'Doorstep pickup', title: ['Your parcel starts', 'right here.'],
     copy: 'Tell us what you’re sending, where it’s going and when it’ll be ready. We’ll help arrange pickup from your home or business.'},
-  {id: 'pickup', tab: 'Pickup', label: 'Picked up for dispatch', title: ['Collected at', 'your door.'],
+  {id: 'pickup', label: 'Picked up for dispatch', title: ['Collected at', 'your door.'],
     copy: 'Personal parcels and business shipments.'},
-  {id: 'sorting', tab: 'Sorting', label: 'Inside the sorting hub', title: ['Sorted for', 'the next leg.'],
+  {id: 'sorting', label: 'Inside the sorting hub', title: ['Sorted for', 'the next leg.'],
     copy: 'Parcels are scanned and grouped by destination before onward dispatch.'},
-  {id: 'freight', tab: 'Onward freight', label: 'Onward connections', title: ['Across India.', 'And beyond.'],
-    copy: 'Road, sea and air connections carry your shipment to its next stop.'},
 ] as const;
 
 type Scene = typeof scenes[number]['id'];
@@ -19,15 +17,6 @@ const ease = (value: number) => {
   const bounded = clamp(value);
   return bounded * bounded * (3 - 2 * bounded);
 };
-const pickupAngle = 13.3;
-const boomTip = (angle: number) => {
-  const radians = angle * Math.PI / 180;
-  return {
-    x: 422 * Math.cos(radians) + 120 * Math.sin(radians),
-    y: 422 * Math.sin(radians) - 120 * Math.cos(radians),
-  };
-};
-const restingTip = boomTip(pickupAngle);
 
 export function ShipmentJumpLink({target, children, className = ''}: {
   target: 'shipment-journey' | 'services';
@@ -65,34 +54,6 @@ function Van({sliding = false}: {sliding?: boolean}) {
   </div>;
 }
 
-function ContainerLift() {
-  const id = useId();
-  const vehicle = <image href={shipmentArtwork + 'stacker.webp'} width="700" height="395"/>;
-  const container = shipmentArtwork + 'container.webp';
-  return <svg className="shipment-lift" viewBox="0 0 750 465" aria-hidden="true">
-    <defs>
-      <clipPath id={id + '-chassis'}><path d="M0 224h152l16 17 39-17h97l39 70 73-4h284v105H0Z"/></clipPath>
-      <clipPath id={id + '-boom'}><path d="M139 202 575 0h103v81H524L208 230l-40 19-28-24Z"/></clipPath>
-      <clipPath id={id + '-head'}><path d="M530 79h145v28H530Z"/></clipPath>
-    </defs>
-    <image className="shipment-container-base" href={container} x="599" y="337" width="78" height="98"/>
-    <image className="shipment-container-load" href={container} x="599" y="248" width="78" height="98"/>
-    <g transform="translate(24 49)">
-      <g className="shipment-stacker">
-        <g className="shipment-ram">
-          <rect width="1" height="6" y="-3" rx=".01" fill="#a4adb1"/>
-          <rect width=".62" height="12" y="-6" rx=".01" fill="#283c48"/>
-        </g>
-        <g className="shipment-boom">
-          <g clipPath={`url(#${id}-boom)`}>{vehicle}</g>
-          <g className="shipment-spreader" clipPath={`url(#${id}-head)`}>{vehicle}</g>
-        </g>
-        <g clipPath={`url(#${id}-chassis)`}>{vehicle}</g>
-      </g>
-    </g>
-  </svg>;
-}
-
 function Scenery({scene}: {scene: Scene}) {
   return <div className="shipment-scenery" aria-hidden="true">
     <span className="shipment-ground"/>
@@ -106,78 +67,53 @@ function Scenery({scene}: {scene: Scene}) {
       </svg>
       <Van/>
     </>}
-    {scene === 'freight' && <ContainerLift/>}
   </div>;
 }
 
 export function ShipmentJourney({reduced = false}: {reduced?: boolean}) {
   const root = useRef<HTMLElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
-  const panels = useRef<(HTMLElement | null)[]>([]);
-  const [active, setActive] = useState(0);
   useEffect(() => {
-    const section = root.current;
-    const viewport = stage.current;
-    if (reduced || !section || !viewport) return;
+    const journey = root.current;
+    if (reduced || !journey) return;
 
+    const inRange = new Set<HTMLElement>();
     let frame = 0;
-    let nearby = false;
-    let current = 0;
     const update = () => {
       frame = 0;
-      if (!nearby) return;
-      const top = Number.parseFloat(getComputedStyle(viewport).top) || 0;
-      const distance = section.offsetHeight - viewport.offsetHeight;
-      const progress = clamp((top - section.getBoundingClientRect().top) / Math.max(distance, 1));
-      const position = progress * scenes.length;
-      const index = Math.min(scenes.length - 1, Math.floor(position));
-      const local = position - index;
-      const blend = index > 0 ? ease(local / .18) : 1;
-      const focus = index > 0 && blend < .5 ? index - 1 : index;
-      if (current !== focus) {
-        current = focus;
-        setActive(focus);
-      }
-      section.style.setProperty('--shipment-progress', String(progress));
-      panels.current.forEach((panel, step) => {
-        if (!panel) return;
-        const entering = step === index;
-        const leaving = step === index - 1 && blend < 1;
-        const shown = entering || leaving;
-        panel.style.visibility = shown ? 'visible' : 'hidden';
-        panel.style.opacity = String(entering ? blend : leaving ? 1 - blend : 0);
-        if (!shown) return;
-        const time = entering ? local : 1;
-        panel.style.setProperty('--scene-rise', `${entering ? (1 - blend) * 16 : -blend * 16}%`);
-        panel.style.setProperty('--scene-time', String(time));
-        panel.style.setProperty('--van-door', `${(ease((time - .12) / .35) - 1) * 100}%`);
-        panel.style.setProperty('--van-travel', `${ease((time - .44) / .56) * 23}%`);
-        panel.style.setProperty('--hub-approach', String(ease((time - .11) / .47)));
-        panel.style.setProperty('--stacker-drive', String(ease((time - .12) / .48)));
-        panel.style.setProperty('--scan-progress', String(ease((time - .54) / .40)));
-        if (step === 3) {
-          const angle = pickupAngle * (1 - ease((time - .63) / .32));
-          const tip = boomTip(angle);
-          const radians = angle * Math.PI / 180;
-          const ramX = 176 + 98 * Math.cos(radians) + 68 * Math.sin(radians) - 365;
-          const ramY = 224 + 98 * Math.sin(radians) - 68 * Math.cos(radians) - 304;
-          panel.style.setProperty('--boom-angle', `${angle}deg`);
-          panel.style.setProperty('--container-x', `${tip.x - restingTip.x}px`);
-          panel.style.setProperty('--container-y', `${tip.y - restingTip.y}px`);
-          panel.style.setProperty('--ram-angle', `${Math.atan2(ramY, ramX)}rad`);
-          panel.style.setProperty('--ram-length', String(Math.hypot(ramX, ramY)));
-        }
+      // Read every visible chapter before writing to any of them.
+      const progress = [...inRange].map(panel => {
+        const {top, height} = panel.getBoundingClientRect();
+        return [panel, clamp((innerHeight * .86 - top) / (height * .95))] as const;
       });
+      for (const [panel, time] of progress) {
+        switch (panel.dataset.shipmentScene) {
+          case 'doorstep':
+            panel.style.setProperty('--scene-time', String(ease(time)));
+            break;
+          case 'pickup':
+            panel.style.setProperty('--van-door', `${(ease((time - .12) / .35) - 1) * 100}%`);
+            panel.style.setProperty('--van-travel', `${ease((time - .44) / .56) * 23}%`);
+            break;
+          case 'sorting':
+            panel.style.setProperty('--hub-approach', String(ease((time - .11) / .47)));
+            panel.style.setProperty('--scan-progress', String(ease((time - .54) / .40)));
+            break;
+        }
+      }
     };
     const queue = () => {
-      if (!frame) frame = requestAnimationFrame(update);
+      if (!frame && inRange.size) frame = requestAnimationFrame(update);
     };
-    const scroller = section.closest('.body-inner');
     const observer = new IntersectionObserver(entries => {
-      nearby = entries[0].isIntersecting;
+      for (const entry of entries) {
+        if (!(entry.target instanceof HTMLElement)) continue;
+        if (entry.isIntersecting) inRange.add(entry.target);
+        else inRange.delete(entry.target);
+      }
       queue();
-    }, {rootMargin: '20% 0px'});
-    observer.observe(section);
+    }, {rootMargin: '25% 0px'});
+    const scroller = journey.closest('.body-inner');
+    journey.querySelectorAll('[data-shipment-scene]').forEach(panel => observer.observe(panel));
     scroller?.addEventListener('scroll', queue, {passive: true});
     window.addEventListener('scroll', queue, {passive: true});
     window.addEventListener('resize', queue, {passive: true});
@@ -190,50 +126,27 @@ export function ShipmentJourney({reduced = false}: {reduced?: boolean}) {
     };
   }, [reduced]);
 
-  const goTo = (index: number) => {
-    const section = root.current;
-    const viewport = stage.current;
-    if (!section || !viewport) return;
-    const scroller = innerWidth < 768 ? section.closest('.body-inner') : null;
-    const scrollTop = scroller?.scrollTop ?? scrollY;
-    const stickyTop = Number.parseFloat(getComputedStyle(viewport).top) || 0;
-    const stageDistance = section.offsetHeight - viewport.offsetHeight;
-    const destination = scrollTop + section.getBoundingClientRect().top - stickyTop
-      + stageDistance * (index + .27) / scenes.length;
-    const lenis = window.__WOW_RUNTIME__?.lenis;
-    if (lenis) lenis.scrollTo(destination, {duration: .85});
-    else (scroller ?? window).scrollTo({top: destination, behavior: 'smooth'});
-  };
-
-  return <section id="shipment-journey" className={`shipment-journey${reduced ? ' shipment-journey-static' : ''}`} ref={root} aria-label="Illustrative shipment journey">
-    <div className="shipment-stage" ref={stage}>
-      <div className="shipment-frames">
-        {scenes.map((scene, index) => (
-          <article className={`shipment-frame shipment-frame-${scene.id}${index === active ? ' is-current' : ''}`}
-            key={scene.id} ref={element => {panels.current[index] = element;}} inert={!reduced && index !== active}>
-            <div className="shipment-copy">
-              <p className="wow-eyebrow">{scene.label}</p>
-              <h2>{scene.title.map(line => <span key={line}>{line}</span>)}</h2>
-              <p>{scene.copy}</p>
-              {scene.id === 'sorting' && <ol className="shipment-scan" aria-label="Sorting stages">
-                <li>Scan</li><li>Sort</li><li>Dispatch</li>
-              </ol>}
-              {scene.id === 'freight' && <ShipmentJumpLink className="shipment-continue" target="services">Continue to road, sea and air <span aria-hidden="true">↓</span></ShipmentJumpLink>}
-            </div>
-            <Scenery scene={scene.id}/>
-            {scene.id === 'pickup' && <div className="shipment-copy shipment-tracking">
-              <p className="wow-eyebrow">Live tracking</p>
-              <h3><a href="/tracking/" data-barba-prevent="all">Follow your shipment <span aria-hidden="true">↗</span></a></h3>
-              <p>Use your tracking number to check its latest status.</p>
-            </div>}
-          </article>
-        ))}
-      </div>
-      {!reduced && <nav className="shipment-progress" aria-label="Shipment journey chapters">
-        {scenes.map((scene, index) => <button key={scene.id} type="button" aria-current={index === active ? 'step' : undefined}
-          onClick={() => goTo(index)}>{scene.tab}</button>)}
-      </nav>}
-    </div>
+  return <section id="shipment-journey" className="shipment-journey" ref={root} aria-label="Illustrative shipment journey">
+    {scenes.map(scene => (
+      <article key={scene.id} className={`shipment-frame shipment-frame-${scene.id}`}
+        data-shipment-scene={scene.id} aria-labelledby={`shipment-title-${scene.id}`}>
+        <div className="shipment-copy">
+          <p className="wow-eyebrow">{scene.label}</p>
+          <h2 id={`shipment-title-${scene.id}`}><span>{scene.title[0]}</span>{' '}<span>{scene.title[1]}</span></h2>
+          <p>{scene.copy}</p>
+          {scene.id === 'sorting' && <>
+            <ol className="shipment-scan" aria-label="Sorting stages"><li>Scan</li><li>Sort</li><li>Dispatch</li></ol>
+            <ShipmentJumpLink className="shipment-continue" target="services">Continue to road, sea and air <span aria-hidden="true">↓</span></ShipmentJumpLink>
+          </>}
+        </div>
+        <Scenery scene={scene.id}/>
+        {scene.id === 'pickup' && <div className="shipment-copy shipment-tracking">
+          <p className="wow-eyebrow">Live tracking</p>
+          <h3><a href="/tracking/" data-barba-prevent="all">Follow your shipment <span aria-hidden="true">↗</span></a></h3>
+          <p>Use your tracking number to check its latest status.</p>
+        </div>}
+      </article>
+    ))}
   </section>;
 }
 

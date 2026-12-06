@@ -1,9 +1,6 @@
 /* A quiet route landscape follows the truck through the mobile story. */
 @media(max-width:767px){
- .wow-home .home-service-mb-stick.first-screen{
-  background-image:url('/assets/wow/brand/truck-route-surface.svg'),linear-gradient(145deg,#f9f7ef,#e9f2ef);
-  background-size:100% 100svh,100% 100%;background-repeat:repeat-y,no-repeat;
- }
+ /* The first-screen truck layer overlaps the crane, so keep the route artwork on the truck wrap. */
  .wow-home .home-service-mb-truck-wrap{background:url('/assets/wow/brand/truck-route-surface.svg') right top/100% 100svh repeat-y}
  .wow-home .home-service-mb-truck-stick{isolation:isolate}
  .wow-home .home-service-mb-truck-stick:before{

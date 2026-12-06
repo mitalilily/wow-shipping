@@ -1,13 +1,13 @@
 # Render-only shipment journey revision — 6 December 2026
 
-The supplied 23.47-second video guided the framing and timing of the added doorstep, van, hub and freight scenes. The original homepage opens with the globe and Shipping Support. The added chapters then lead into the existing road, sea and air sequence, with a final doorstep handover after the flight.
+The supplied 23.47-second video guided the framing and timing of the added doorstep, van and hub scenes. The original homepage opens with the globe and Shipping Support. The three chapters sit one below another in the page flow and lead into the original crane, road, sea and air sequence. The final doorstep handover follows the flight.
 
-The seven WebP assets in `public/assets/wow/shipment-story/` were generated for this project. The video guided the composition of the doorstep, van, warehouse, reach stacker, container and delivery assets. The parcel was generated from a description. The existing WOW wordmark is composited separately on the van and warehouse. The illustrations do not represent company-owned facilities or vehicles.
+The five WebP assets in `public/assets/wow/shipment-story/` were generated for this project. The video guided the composition of the doorstep, van, warehouse and delivery assets. The parcel was generated from a description. The existing WOW wordmark is composited separately on the van and warehouse. The illustrations do not represent company-owned facilities or vehicles.
 
-Normal and reverse scrolling drive the van door, hub arrival, scan stage and crane lift. The crane chassis, boom, spreader and carried container are independently animated. Supporting panels reuse relevant assets, including the parcel and scan stage. The reduced-motion page presents each chapter in normal reading order.
+Normal and reverse scrolling drive the van door, hub arrival and scan stage. The crane uses the original artwork and transport controller on desktop and mobile. Supporting panels reuse relevant assets, including the parcel and scan stage. The reduced-motion page presents the same chapter order.
 
-The missing desktop road was outside the earlier phone-only patch. A road now shares the tractor transform so it follows the original overhead turn. Phone road treatment remains.
+The desktop road shares the tractor transform through the original overhead turn. On mobile, the route artwork sits on the truck wrap so the first-screen background cannot cover the original crane.
 
-Validation: TypeScript/Vite build; isolated Chrome desktop 1440 and phone 390; chapter controls; forward/reverse movement; road phases; benefit selection; About, Tracking and Contact routes; overflow, console and asset checks. Capture evidence is under ignored reference/wow/dec6. Illustration motion is not a claim of physical device frame rate or owned fleet/facilities.
+Validation: TypeScript/Vite build; isolated Chrome desktop 1440 and phone 390; chapter layout; forward and reverse movement; original crane assets; overflow, console and asset checks.
 
 Publish target: https://wow-shipping.onrender.com/ only. No VPS commands, uploads or service changes are part of this revision. The commit uses Netlify's skip marker so its separate connected deployment is not triggered.
