@@ -1,3 +1,4 @@
+import {ReferenceJourney} from '../motion/ReferenceJourney';
 import {DoorstepJourney} from '../motion/DoorstepJourney';
 import {ThemeBranding} from '../components/shared/ThemeBranding';
 import { GlobalDecor } from '../components/shared/GlobalDecor';
@@ -29,8 +30,8 @@ export default function App() {
         <div className="main-inner" data-barba="container" data-barba-namespace="home" data-header="dark-fill" data-show-header="">
           <PageStyles />
           <Hero />
+          <ReferenceJourney />
           <CompanyIntro />
-          <DoorstepJourney />
           <FreightJourney />
           <WhyUs />
           <FlightChapter />
