@@ -1,3 +1,4 @@
+import {DoorstepJourney} from '../motion/DoorstepJourney';
 import {ThemeBranding} from '../components/shared/ThemeBranding';
 import { GlobalDecor } from '../components/shared/GlobalDecor';
 import { PageStyles } from '../components/shared/PageStyles';
@@ -29,9 +30,11 @@ export default function App() {
           <PageStyles />
           <Hero />
           <CompanyIntro />
+          <DoorstepJourney />
           <FreightJourney />
           <WhyUs />
           <FlightChapter />
+          <DoorstepJourney finale/>
           <Reviews />
           <CourierDirectory />
           <WhyChooseWOW />

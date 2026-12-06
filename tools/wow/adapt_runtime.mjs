@@ -16,7 +16,7 @@ for(const relative of ['main.js',...list.filter(x=>x.endsWith('.js')).map(x=>'ch
  if(relative==='main.js'){
   // The original module filenames stay fixed; refresh the changed frame manifest for returning visitors.
   text=text.replaceAll('./chunks/Home-CZ3JhV-m.js','./chunks/Home-CZ3JhV-m.js?rev=mobile-type-20261204');
-  text=text.replace(/var E\s*=\s*\[[\s\S]*?\];/, `var E=${JSON.stringify([...new Set(['localhost','127.0.0.1','[::1]','wowshippings.com','www.wowshippings.com',siteHostname])])};`);
+  text=text.replace(/var E\s*=\s*\[[\s\S]*?\];/, `var E=${JSON.stringify([...new Set(['localhost','127.0.0.1','[::1]','wowshippings.com','www.wowshippings.com','wow-shipping.onrender.com',siteHostname])])};`);
   text=text.replaceAll('T.init(e)','void 0');
   // The archived first-load reset can run after the visitor has already scrolled.
   // Keep native scroll position while the optional animation runtime starts.

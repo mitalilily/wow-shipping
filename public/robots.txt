@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wowshippings.com/sitemap.xml
+Sitemap: https://wow-shipping.onrender.com/sitemap.xml
