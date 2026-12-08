@@ -55,6 +55,19 @@ for(const name of names){
  }
  if(name==='FreightJourney'){
   tree.attrs.id='services';tree.attrs['data-wow-chapter']='cargo';
+  const craneCopy=()=>node('aside','wow-cargo-note',[
+   node('p','wow-eyebrow',['ONWARD FREIGHT']),
+   node('h2','',['From the hub to the next leg.']),
+   node('p','wow-cargo-intro',['Once sorted, shipments are grouped for their onward route by road, sea or air.']),
+   node('details','wow-cargo-detail',[
+    node('summary','',['What determines the next leg?']),
+    node('p','',['Destination, packed size, weight and timing help determine the options. Ask us about the route and any paperwork before you book.']),
+   ]),
+   node('a','wow-text-link',['Discuss your shipment ↗'],{href:'/contact/','data-barba-prevent':'all'}),
+  ],{'aria-label':'Onward freight'});
+  const desktopCraneStage=all(tree,'home-service-stick').find(n=>has(n,'first-screen'));
+  desktopCraneStage.children.push(craneCopy());
+  find(tree,'home-service-mb-sq-stick-inner').children.push(craneCopy());
   for(const n of all(tree,'home-service-title')){const h=find(n,'heading');if(h)h.children=['Every shipment.',node('br',''),'A way forward.']}
   for(const n of all(tree,'home-service-mb-title')){const h=find(n,'heading');if(h)h.children=['Every shipment.',node('br',''),'A way forward.']}
   for(const n of all(tree,'home-service-desc')){const t=find(n,'txt');if(t)t.children=['Domestic and international shipping. Start with your destination. We’ll help with the next move.']}

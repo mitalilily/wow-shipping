@@ -15,7 +15,7 @@ for(const relative of ['main.js',...list.filter(x=>x.endsWith('.js')).map(x=>'ch
  for(const [a,b]of mappings)text=text.replaceAll(a,b);
  if(relative==='main.js'){
   // The original module filenames stay fixed; refresh the changed frame manifest for returning visitors.
-  text=text.replaceAll('./chunks/Home-CZ3JhV-m.js','./chunks/Home-CZ3JhV-m.js?rev=mobile-type-20261204');
+  text=text.replaceAll('./chunks/Home-CZ3JhV-m.js','./chunks/Home-CZ3JhV-m.js?rev=cargo-entry-20261207');
   text=text.replace(/var E\s*=\s*\[[\s\S]*?\];/, `var E=${JSON.stringify([...new Set(['localhost','127.0.0.1','[::1]','wowshippings.com','www.wowshippings.com','wow-shipping.onrender.com',siteHostname])])};`);
   text=text.replaceAll('T.init(e)','void 0');
   // The archived first-load reset can run after the visitor has already scrolled.
@@ -35,6 +35,18 @@ for(const relative of ['main.js',...list.filter(x=>x.endsWith('.js')).map(x=>'ch
  if(relative.includes('OceanScene-'))text=text.replaceAll('new URL("/",','new URL("/assets/wow-runtime/",');
  if(relative.includes('vendor-three-'))text=text.replace('i.forEach(function(t){St.get(t).currentProgram.isReady()&&i.delete(t)})','i.forEach(function(t){const p=St.get(t).currentProgram;(!p||p.isReady())&&i.delete(t)})');
  if(relative.includes('Home-')){
+  const desktopArrival='find(".home-service-first-screen").get(0),start:"top top+=50%",end:`top+=${f(100,"vh")} top`,scrub:!0';
+  const craneFrames='start:`top+=${f(100,"vh")+1} top`,end:`top+=${f(450,"vh")} top`';
+  const mobileCargoBackground='e.set($(this.el).find(".home-service-mb-sq-stick-bg"),{autoAlpha:';
+  const roadSlide='.from($(this.el).find(".home-service-road-wrap"),{x:f(100,"vw"),duration:1,ease:"none"},"<=0")';
+  if(![desktopArrival,craneFrames,mobileCargoBackground,roadSlide].every(anchor=>text.includes(anchor)))throw new Error('Inspect the cargo and road triggers before adapting');
+  text=text.replace(desktopArrival,'find(".home-service-first-screen").get(0),start:"top top+=60%",end:"top top-=18%",scrub:!0');
+  // Start the crane frames as the static crane hands off, including after resize.
+  text=text.replaceAll(craneFrames,'start:"top top-=18%",end:`top+=${f(450,"vh")} top`');
+  text=text.replace(mobileCargoBackground+'0})','$(this.el).find(".home-service-mb-sq-stick-inner").addClass("is-truck-handoff"),'+mobileCargoBackground+'0})');
+  text=text.replace(mobileCargoBackground+'1})','$(this.el).find(".home-service-mb-sq-stick-inner").removeClass("is-truck-handoff"),'+mobileCargoBackground+'1})');
+  // On reinitialization, a from-tween can inherit the previous offscreen position as its destination.
+  text=text.replace(roadSlide,'.fromTo($(this.el).find(".home-service-road-wrap"),{x:f(100,"vw")},{x:0,duration:1,ease:"none"},"<=0")');
   // Hide the old crane canvas in the scrubbed timeline as the truck arrives.
   // A callback alone can leave both crane views visible after a scroll jump.
   const craneHandoff='$(this.el).find(".home-service-speed-inner").removeClass("active")}}}).to($(this.el).find(".home-service-stick.second-screen"),{top:0,ease:"sine.inOut",duration:1},"<=0")';

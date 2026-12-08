@@ -1,4 +1,4 @@
-import {useEffect, useRef, type MouseEvent, type ReactNode} from 'react';
+import {useEffect, useRef, useState, type MouseEvent, type ReactNode} from 'react';
 import {shipmentArtwork} from '../content/site';
 
 const vehicleMark = '/assets/wow/brand/vehicle-wordmark.svg';
@@ -6,12 +6,25 @@ const scenes = [
   {id: 'doorstep', label: 'Doorstep pickup', title: ['Your parcel starts', 'right here.'],
     copy: 'Tell us what you’re sending, where it’s going and when it’ll be ready. We’ll help arrange pickup from your home or business.'},
   {id: 'pickup', label: 'Picked up for dispatch', title: ['Collected at', 'your door.'],
-    copy: 'Personal parcels and business shipments.'},
+    copy: 'Prepare a personal parcel or a business dispatch. Once it’s collected, keep the shipment number handy for the next update.'},
   {id: 'sorting', label: 'Inside the sorting hub', title: ['Sorted for', 'the next leg.'],
-    copy: 'Parcels are scanned and grouped by destination before onward dispatch.'},
+    copy: 'The van reaches the hub. The label helps the team identify where your parcel goes and which dispatch it belongs to.'},
 ] as const;
 
 type Scene = typeof scenes[number]['id'];
+const milestones = {
+  pickup: [
+    {title: 'Prepare', text: 'Have the packed weight, dimensions and pickup address ready when you ask for a quote.'},
+    {title: 'Collect', text: 'Hand the parcel over at the agreed pickup point. Keep the receipt and AWB or consignment number.'},
+    {title: 'Depart', text: 'The van leaves for the sorting hub. Use the tracking link to check the latest available courier update.'},
+  ],
+  sorting: [
+    {title: 'Scan', text: 'The parcel label connects this shipment to its tracking reference and destination.'},
+    {title: 'Sort', text: 'Parcels for the same destination or onward route are grouped for dispatch.'},
+    {title: 'Dispatch', text: 'The parcel moves to its next carrier or transport leg based on the route booked.'},
+  ],
+} as const;
+type ChapterWithSteps = keyof typeof milestones;
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const ease = (value: number) => {
   const bounded = clamp(value);
@@ -31,7 +44,7 @@ export function ShipmentJumpLink({target, children, className = ''}: {
     const scroller = innerWidth < 768 ? destination.closest('.body-inner') : null;
     const header = innerWidth < 768 ? 72 : 88;
     const position = (scroller?.scrollTop ?? scrollY) + destination.getBoundingClientRect().top - header;
-    lenis.scrollTo(position, {duration: 1, onComplete: () => {
+    lenis.scrollTo(position, {duration: target === 'services' ? .55 : 1, onComplete: () => {
       destination.tabIndex = -1;
       destination.focus({preventScroll: true});
     }});
@@ -70,33 +83,64 @@ function Scenery({scene}: {scene: Scene}) {
   </div>;
 }
 
+function JourneySteps({scene, selected, onSelect}: {
+  scene: ChapterWithSteps;
+  selected: number;
+  onSelect: (step: number) => void;
+}) {
+  const steps = milestones[scene];
+  return <div className="shipment-steps">
+    <div className="shipment-step-controls" role="group" aria-label={scene === 'pickup' ? 'Pickup steps' : 'Sorting steps'}>
+      {steps.map((step, index) => <button key={step.title} type="button" aria-pressed={selected === index}
+        aria-controls={`shipment-detail-${scene}`} onClick={() => onSelect(index)}>{step.title}</button>)}
+    </div>
+    <p className="shipment-step-detail" id={`shipment-detail-${scene}`}>{steps[selected].text}</p>
+  </div>;
+}
+
 export function ShipmentJourney({reduced = false}: {reduced?: boolean}) {
   const root = useRef<HTMLElement>(null);
+  const [selected, setSelected] = useState({pickup: 0, sorting: 0});
   useEffect(() => {
     const journey = root.current;
     if (reduced || !journey) return;
 
     const inRange = new Set<HTMLElement>();
+    const scrollPhase = {pickup: 0, sorting: 0};
+    const setPhase = (scene: ChapterWithSteps, step: number) => {
+      if (scrollPhase[scene] === step) return;
+      scrollPhase[scene] = step;
+      setSelected(previous => ({...previous, [scene]: step}));
+    };
     let frame = 0;
     const update = () => {
       frame = 0;
       // Read every visible chapter before writing to any of them.
+      const mobile = innerWidth < 768;
       const progress = [...inRange].map(panel => {
         const {top, height} = panel.getBoundingClientRect();
-        return [panel, clamp((innerHeight * .86 - top) / (height * .95))] as const;
+        const scenery = mobile ? panel.querySelector<HTMLElement>('.shipment-scenery') : null;
+        const subjectTop = scenery?.getBoundingClientRect().top ?? top;
+        const time = mobile ? (innerHeight * .87 - subjectTop) / (innerHeight * .65)
+          : (innerHeight * .74 - top) / (innerHeight * 1.05);
+        return [panel, clamp(time), clamp((innerHeight * .86 - top) / (height * .95))] as const;
       });
-      for (const [panel, time] of progress) {
+      for (const [panel, time, entry] of progress) {
         switch (panel.dataset.shipmentScene) {
           case 'doorstep':
-            panel.style.setProperty('--scene-time', String(ease(time)));
+            panel.style.setProperty('--scene-time', String(ease(entry)));
             break;
-          case 'pickup':
-            panel.style.setProperty('--van-door', `${(ease((time - .12) / .35) - 1) * 100}%`);
-            panel.style.setProperty('--van-travel', `${ease((time - .44) / .56) * 23}%`);
+          case 'pickup': {
+            const departure = clamp((time - .37) / .50);
+            panel.style.setProperty('--van-door', `${(ease((time - .05) / .31) - 1) * 100}%`);
+            panel.style.setProperty('--van-departure', String(departure * departure));
+            setPhase('pickup', time < .16 ? 0 : time < .41 ? 1 : 2);
             break;
+          }
           case 'sorting':
-            panel.style.setProperty('--hub-approach', String(ease((time - .11) / .47)));
-            panel.style.setProperty('--scan-progress', String(ease((time - .54) / .40)));
+            panel.style.setProperty('--hub-approach', String(ease((time - .06) / .46)));
+            panel.style.setProperty('--scan-progress', String(ease((time - .49) / .39)));
+            setPhase('sorting', time < .58 ? 0 : time < .74 ? 1 : 2);
             break;
         }
       }
@@ -134,17 +178,16 @@ export function ShipmentJourney({reduced = false}: {reduced?: boolean}) {
           <p className="wow-eyebrow">{scene.label}</p>
           <h2 id={`shipment-title-${scene.id}`}><span>{scene.title[0]}</span>{' '}<span>{scene.title[1]}</span></h2>
           <p>{scene.copy}</p>
-          {scene.id === 'sorting' && <>
-            <ol className="shipment-scan" aria-label="Sorting stages"><li>Scan</li><li>Sort</li><li>Dispatch</li></ol>
+          {scene.id !== 'doorstep' && <JourneySteps scene={scene.id} selected={selected[scene.id]}
+            onSelect={step => setSelected(previous => ({...previous, [scene.id]: step}))}/>}
+          {scene.id === 'sorting' &&
             <ShipmentJumpLink className="shipment-continue" target="services">Continue to road, sea and air <span aria-hidden="true">↓</span></ShipmentJumpLink>
-          </>}
+          }
+          {scene.id === 'pickup' &&
+            <a className="wow-text-link shipment-continue" href="/tracking/" data-barba-prevent="all">Track a shipment <span aria-hidden="true">↗</span></a>
+          }
         </div>
         <Scenery scene={scene.id}/>
-        {scene.id === 'pickup' && <div className="shipment-copy shipment-tracking">
-          <p className="wow-eyebrow">Live tracking</p>
-          <h3><a href="/tracking/" data-barba-prevent="all">Follow your shipment <span aria-hidden="true">↗</span></a></h3>
-          <p>Use your tracking number to check its latest status.</p>
-        </div>}
       </article>
     ))}
   </section>;

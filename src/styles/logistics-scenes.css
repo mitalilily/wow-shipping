@@ -17,10 +17,6 @@
  .wow-guide-vehicle{height:240px!important}.wow-brief-visual{height:200px!important}
 }
 @media(prefers-reduced-motion:reduce){.lg-scene *{animation:none!important}}
-@media(min-width:768px){
- .wow-home .home-service-new-truck-inner.only-car{position:relative;isolation:isolate}
- .wow-home .home-service-new-truck-inner.only-car:before{content:'';position:absolute;z-index:-1;pointer-events:none;left:-150vw;top:50%;width:400vw;height:65%;transform:translateY(-50%);background:repeating-linear-gradient(90deg,#fffbed 0 60px,transparent 60px 120px) center/100% 3px no-repeat,linear-gradient(#b3c9cf,#d2dddc);border-block:3px solid #fffcf2;box-shadow:0 -9px 0 #b8d0ce66,0 9px 0 #b8d0ce66}
-}
 
 @media(prefers-reduced-motion:no-preference){.lg-moving .lg-parcel{transform-origin:bottom;animation:lg-settle 7s ease-in-out infinite}.lg-moving .lg-support{transform-origin:center;transform-box:fill-box;animation:lg-call 6s ease-in-out infinite}@keyframes lg-settle{0%,12%,100%{transform:scaleY(1)}5%{transform:scaleY(.97)}}@keyframes lg-call{0%,20%,100%{transform:rotate(0)}5%,15%{transform:rotate(-3deg)}10%{transform:rotate(3deg)}}}
 
