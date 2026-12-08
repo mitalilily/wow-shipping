@@ -28,7 +28,6 @@
 .wow-support>.wow-surface-art>svg{width:85%;height:75%;left:-15%;top:-16%}
 .wow-customer-stories{background:radial-gradient(ellipse at 95% 100%,#c9dee566,transparent 54%),linear-gradient(160deg,#fbf6ef 20%,#faf8f3 75%,#e9f0ed)}
 .wow-customer-stories>.wow-surface-art{color:#3988a4;opacity:.12;mask-image:linear-gradient(100deg,transparent 45%,black)}
-.wow-review-stage{background:radial-gradient(ellipse at 110% -10%,#276b9585,transparent 55%),linear-gradient(145deg,#102d50,#0a2043 75%)}
 .wow-directory{position:relative;background:radial-gradient(ellipse at -15% 100%,#c5dfdf77,transparent 48%),linear-gradient(115deg,#f7f8f2,#fbf6ef 65%)}
 .wow-directory>.wow-surface-art{opacity:.2;mask-image:linear-gradient(145deg,black,transparent 70%)}
 .wow-directory>.wow-surface-art>svg{top:-5%;height:70%;right:-25%;left:auto;width:80%}

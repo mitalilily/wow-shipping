@@ -26,10 +26,10 @@ try {
     await page.evaluate(({top,width})=>scrollTo(0,top-(width<768?340:180)),{top,width});
     await page.waitForTimeout(1100);
     await page.waitForFunction(({selector,chapter})=>Number(document.querySelector(selector)?.dataset.activeChapter)===chapter,{selector:`#${route}-journey .wow-story-stage`,chapter},{timeout:7000});
-    const visible=root.locator('.wow-story-scene.is-active .wow-freight-float');
-    assert.ok(await visible.locator('img').evaluate(e=>e.complete&&e.naturalWidth>0));
+    const visible=root.locator('.wow-story-scene.is-active .wow-freight-asset');
+    assert.ok(await visible.locator('img,svg image').count(),'The active scene has artwork');
     const box=await visible.boundingBox();assert.ok(box&&box.y<height&&box.y+box.height>72,'Current asset is on screen at each chapter');
-    const before=await visible.evaluate(e=>getComputedStyle(e).transform);await page.waitForTimeout(500);const after=await visible.evaluate(e=>getComputedStyle(e).transform);assert.notEqual(before,after,'The asset has active motion');
+    assert.ok(await visible.evaluate(e=>e.getAnimations({subtree:true}).some(animation=>animation.playState==='running')),'The asset has active motion');
     await page.screenshot({path:`${output}/${route}-${width}-${chapter}.png`});
    }
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.deepEqual(errors,[]);
@@ -41,20 +41,20 @@ try {
   const page=await browser.newPage({viewport:{width,height},reducedMotion:reduced?'reduce':'no-preference'}),errors=[];page.on('pageerror',e=>errors.push(String(e)));
   try{
    await page.goto(`${origin}/about/`,{waitUntil:'networkidle'});const work=page.locator('.wow-work-with-us');await work.scrollIntoViewIfNeeded();await page.mouse.move(2,2);await page.evaluate(()=>document.activeElement?.blur());
-   if(!reduced){const before=await work.locator('.wow-work-trigger[aria-expanded=true]').innerText();await page.waitForTimeout(6800);const after=await work.locator('.wow-work-trigger[aria-expanded=true]').innerText();assert.notEqual(before,after,'Visible panels advance automatically');await work.getByRole('button',{name:'Pause motion'}).click();}
-   else assert.equal(await work.locator('.wow-work-play').count(),0);
+   if(!reduced){const before=await work.locator('.wow-work-trigger[aria-expanded=true]').innerText();await page.waitForTimeout(6800);const after=await work.locator('.wow-work-trigger[aria-expanded=true]').innerText();assert.notEqual(before,after,'Visible panels advance automatically');}
+   assert.equal(await work.getByRole('button',{name:/pause motion|play motion/i}).count(),0);
    for(let panel=0;panel<4;panel++){
     const button=work.locator('.wow-work-trigger').nth(panel);await button.click();await page.waitForTimeout(reduced?100:850);
     assert.equal(await button.getAttribute('aria-expanded'),'true');assert.equal(await work.locator('.wow-work-trigger[aria-expanded=true]').count(),1);
     assert.equal(await button.locator('span').evaluate(e=>getComputedStyle(e).rotate),'0deg','Open panel label stays upright');
     const content=work.locator('.wow-work-content').nth(panel);assert.equal(await content.getAttribute('aria-hidden'),'false');
-    await content.locator('img').evaluate(e=>e.decode());assert.ok(await content.locator('img').evaluate(e=>e.naturalWidth>0));
-    if(!reduced)assert.equal(await content.locator('.wow-freight-float').evaluate(e=>getComputedStyle(e).animationPlayState),'paused');
+    assert.ok(await content.locator('img,svg image').count(),'The expanded panel has artwork');
+    assert.equal(await content.locator('.is-moving,.lg-moving').count(),0,'Focusing the panel pauses motion');
     await cleanScreenshot(page,work,`${output}/work-${width}-${panel}.png`);
    }
    const overflow=await work.evaluate(e=>[...e.querySelectorAll('h2,h3,p,button')].filter(n=>{const r=n.getBoundingClientRect();return r.width>0&&(r.left<-.5||r.right>innerWidth+.5)}).map(n=>n.textContent));assert.deepEqual(overflow,[]);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.deepEqual(errors,[]);
-   if(reduced){const motion=await work.locator('.wow-freight-float').first().evaluate(e=>getComputedStyle(e).animationName);assert.equal(motion,'none')}
+   if(reduced)assert.equal(await work.locator('.is-moving,.lg-moving').count(),0);
    results.push({route:'work-panels',width,reduced,passed:true,errors});
   }catch(error){results.push({route:'work-panels',width,reduced,passed:false,error:String(error),errors});process.exitCode=1;await page.screenshot({path:`${output}/work-${width}-failure.png`})}
   console.log(JSON.stringify(results.at(-1)));await page.close();

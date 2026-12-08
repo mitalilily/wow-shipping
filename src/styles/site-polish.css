@@ -71,60 +71,44 @@
 .wow-customer-stories {display: grid; grid-template-columns: minmax(190px,.72fr) minmax(0,2.28fr); gap: clamp(24px, 4vw, 64px); align-items: start; border-top: 1px solid var(--wow-keyline)}
 .wow-customer-stories .wow-stories-intro h2 {margin: 19px 0 23px; font-size: clamp(33px, 3.8vw, 60px)}
 .wow-stories-intro > .wow-reviews-date {color: #4a626e; font-size: 12px; margin: 9px 0 0}
-.wow-review-carousel, .wow-review-stage {min-width: 0}
-.wow-review-pair {display: grid; grid-template-columns: minmax(0,1.65fr) minmax(0,1fr); gap: 12px; align-items: stretch}
-.wow-review-stage {color: #fff8eb; overflow: hidden; border-radius: 12px}
-.wow-featured-story {
+.wow-review-track {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.wow-review-track:focus-visible {outline: 2px solid #0875c8; outline-offset: 4px; border-radius: 12px}
+.wow-review-card {
   display: grid;
+  flex: 0 0 calc((100% - 12px) / 2);
   grid-template-rows: auto auto minmax(92px,1fr) auto;
-  align-content: start;
   gap: 11px;
   margin: 0;
+  min-width: 0;
   min-height: 304px;
   padding: clamp(21px, 3vw, 38px);
-}
-.wow-customer-stories .wow-featured-story .wow-eyebrow {margin: 0; color: #a9d3ec; font-size: 10px}
-.wow-featured-story .wow-review-stars {color: #f5c776}
-.wow-featured-story blockquote {margin: 0; padding: 0; border: 0; color: inherit; font: 500 clamp(24px, 2.15vw, 38px)/1.16 var(--wow-font); letter-spacing: -.035em}
-.wow-featured-story figcaption {display: grid; gap: 11px; text-align: start; color: #fff8eb; font-size: 15px}
-.wow-review-author {display: flex; align-items: center; gap: 10px}
-.wow-review-initials {display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid #aacde56e; color: #eaf5ff; border-radius: 50%; font-size: 10px; flex: none}
-.wow-story-bottom {padding-top: 10px; border-top: 1px solid #ffffff32}
-.wow-story-bottom a {display: inline-flex; min-height: 44px; align-items: center; gap: 8px; color: #f9f3e9; font-size: 13px; text-underline-offset: 4px}
-.wow-review-next-story {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: 15px;
-  min-width: 0;
-  text-align: start;
-  padding: clamp(19px, 2.2vw, 29px);
+  scroll-snap-align: start;
   border: 1px solid #bdcfd2;
   border-radius: 12px;
-  background: linear-gradient(150deg,#fcfaf4,#e2eff2);
+  background: linear-gradient(150deg, #fcfaf4, #e2eff2);
   color: #1a3e52;
-  cursor: pointer;
-  font: inherit;
-  transition: background-color .2s,border-color .2s;
 }
-.wow-review-next-story:hover {border-color: #0875c8}
-.wow-review-next-story > .wow-eyebrow {display: flex; gap: 6px; justify-content: space-between; width: 100%; font-size: 10px}
-.wow-next-quote {font-size: clamp(18px, 1.55vw, 26px); line-height: 1.35; letter-spacing: -.02em}
-.wow-review-next-story strong {margin-top: auto; font-size: 14px}
-.wow-review-controls {display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-block: 12px}
-.wow-review-selectors, .wow-review-arrows {display: flex; gap: 5px; flex-wrap: wrap}
-.wow-review-controls button {font: 600 12px var(--wow-font); min-width: 44px; min-height: 44px; color: #1e4258; background: #fcfaf5; border: 1px solid var(--wow-keyline); border-radius: 6px; cursor: pointer}
-.wow-review-controls button:hover {border-color: #0875c8}
-.wow-review-selectors button[aria-pressed="true"] {background: #0a5486; color: white; border-color: #0a5486}
-.wow-review-arrows button {font-size: 17px}
-.wow-review-arrows .wow-review-play {font-size: 12px; padding: 0 10px}
-.wow-review-timer {height: 2px; background: #bed3d7; overflow: hidden}
-.wow-review-timer span {display: block; height: 100%; background: #167ab6; transform-origin: left; animation: wow-review-time linear both}
-@media (prefers-reduced-motion: no-preference) {
-  .wow-featured-story {animation: wow-review-enter .38s ease-out both}
-  @keyframes wow-review-enter {from {opacity: .1; transform: translateX(16px)} to {opacity: 1; transform: none}}
-  @keyframes wow-review-time {from {transform: scaleX(0)} to {transform: scaleX(1)}}
+.wow-review-card.is-featured {
+  background: radial-gradient(ellipse at 110% -10%, #276b9585, transparent 55%), linear-gradient(145deg, #102d50, #0a2043 75%);
+  color: #fff8eb;
+  border-color: transparent;
 }
+.wow-customer-stories .wow-review-card .wow-eyebrow {margin: 0; color: #185987; font-size: 10px}
+.wow-customer-stories .wow-review-card.is-featured .wow-eyebrow {color: #a9d3ec}
+.wow-review-card.is-featured .wow-review-stars {color: #f5c776}
+.wow-review-card .wow-review-stars > span {opacity: 1}
+.wow-review-card blockquote {margin: 0; padding: 0; border: 0; color: inherit; font: 500 clamp(24px, 2.15vw, 38px)/1.16 var(--wow-font); letter-spacing: -.035em}
+.wow-review-card figcaption {display: grid; gap: 11px; text-align: start; color: inherit; font-size: 15px}
+.wow-review-card figcaption a {display: flex; width: fit-content; min-height: 44px; align-items: center; gap: 8px; color: inherit; font-size: 13px; text-underline-offset: 4px}
 
 .wow-directory-heading {align-items: center; gap: 20px 40px; margin-bottom: 24px}
 .wow-directory-heading h2 {margin-block: 9px 0}
@@ -162,8 +146,7 @@
 .wow-cta {min-height: clamp(440px, 58svh, 540px); padding-block: clamp(42px, 7vw, 86px)}
 
 @media (max-width: 1099px) {
-  .wow-review-pair {grid-template-columns: minmax(0, 1fr)}
-  .wow-review-next-story {display: none}
+  .wow-review-card {flex-basis: calc(100% - 24px)}
 }
 @media (max-width: 767px) {
   :root {--wow-space: clamp(32px, 9vw, 56px); --wow-gutter: 5vw}
@@ -196,10 +179,7 @@
   .wow-customer-stories .wow-stories-intro h2 {font-size: clamp(32px, 9.6vw, 47px); margin-block: 9px 12px}
   .wow-customer-stories h2 br {display: none}
   .wow-customer-stories h2 span::before {content: ' '}
-  .wow-featured-story {min-height: 270px}
-  .wow-review-controls {gap: 8px}
-  .wow-review-selectors {gap: 3px}
-  .wow-review-controls button {min-width: 40px}
+  .wow-review-card {min-height: 270px}
   .wow-directory-heading {margin-bottom: 18px}
   .wow-directory-heading h2 {font-size: clamp(30px, 9vw, 40px)}
   .wow-courier {min-height: 97px; padding: 10px 9px}
@@ -235,7 +215,5 @@
   .wow-header .wow-brand-name {font-size: 15px}
   .wow-header .wow-brand-symbol {width: 31px;height:31px}
   .wow-menu-toggle {gap: 7px; padding-inline: 4px}
-  .wow-review-selectors button {min-width: 37px}
-  .wow-review-selectors {gap: 3px}
   .wow-story-chapter-nav a {font-size: 12px; gap: 3px}
 }
