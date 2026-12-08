@@ -14,6 +14,7 @@ import './styles/privacy.css';
 import './styles/mobile-clarity.css';
 import './styles/logistics-scenes.css';
 import './styles/shipment-journey.css';
+import './styles/site-polish.css';
 
 const root=document.getElementById('root');
 if(!root)throw new Error('Missing application root');

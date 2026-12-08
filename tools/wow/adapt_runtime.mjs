@@ -15,7 +15,7 @@ for(const relative of ['main.js',...list.filter(x=>x.endsWith('.js')).map(x=>'ch
  for(const [a,b]of mappings)text=text.replaceAll(a,b);
  if(relative==='main.js'){
   // The original module filenames stay fixed; refresh the changed frame manifest for returning visitors.
-  text=text.replaceAll('./chunks/Home-CZ3JhV-m.js','./chunks/Home-CZ3JhV-m.js?rev=cargo-entry-20261207');
+  text=text.replaceAll('./chunks/Home-CZ3JhV-m.js','./chunks/Home-CZ3JhV-m.js?rev=road-continuity-20261208');
   text=text.replace(/var E\s*=\s*\[[\s\S]*?\];/, `var E=${JSON.stringify([...new Set(['localhost','127.0.0.1','[::1]','wowshippings.com','www.wowshippings.com','wow-shipping.onrender.com',siteHostname])])};`);
   text=text.replaceAll('T.init(e)','void 0');
   // The archived first-load reset can run after the visitor has already scrolled.
@@ -47,6 +47,16 @@ for(const relative of ['main.js',...list.filter(x=>x.endsWith('.js')).map(x=>'ch
   text=text.replace(mobileCargoBackground+'1})','$(this.el).find(".home-service-mb-sq-stick-inner").removeClass("is-truck-handoff"),'+mobileCargoBackground+'1})');
   // On reinitialization, a from-tween can inherit the previous offscreen position as its destination.
   text=text.replace(roadSlide,'.fromTo($(this.el).find(".home-service-road-wrap"),{x:f(100,"vw")},{x:0,duration:1,ease:"none"},"<=0")');
+  const roadTrigger='end:"bottom bottom",scrub:!0,fastScrollEnd:!0';
+  const truckTurn='.to($(this.el).find(".home-service-new-truck-rot"),{rotation:90,duration:1,ease:"power1.inOut"})';
+  const cabBend='.to($(this.el).find(".home-service-new-truck-inner.only-car"),{rotation:12,duration:.4,ease:"power1.inOut",yoyo:!0,repeat:1},"<=0")';
+  const trailerBend='.to($(this.el).find(".home-service-new-truck-inner.container-truck"),{rotation:-12,duration:.4,ease:"power1.inOut",yoyo:!0,repeat:1},"<0.1")';
+  if(![roadTrigger,truckTurn,cabBend,trailerBend].every(anchor=>text.includes(anchor)))throw new Error('Inspect the road transition and truck parts before adapting');
+  text=text.replace(roadTrigger,roadTrigger+',onEnter:()=>{$(this.el).find(".home-service-third-screen").addClass("is-road-live")},onLeaveBack:()=>{$(this.el).find(".home-service-third-screen").removeClass("is-road-live")}');
+  text=text.replace(truckTurn,'.fromTo($(this.el).find(".home-service-new-truck-rot"),{rotation:0},{rotation:90,duration:1,ease:"power1.inOut",immediateRender:!1})');
+  text=text.replace(cabBend,'.fromTo($(this.el).find(".home-service-new-truck-inner.only-car"),{rotation:0},{rotation:5,duration:.4,ease:"power1.inOut",yoyo:!0,repeat:1,immediateRender:!1},"<=0")');
+  text=text.replace(trailerBend,'.fromTo($(this.el).find(".home-service-new-truck-inner.container-truck"),{rotation:0},{rotation:-4,duration:.4,ease:"power1.inOut",yoyo:!0,repeat:1,immediateRender:!1},"<0.1")');
+  for(const [from,to] of [[250,185],[440,320],[450,330]])text=text.replaceAll(`f(${from},"vh")`,`f(${to},"vh")`);
   // Hide the old crane canvas in the scrubbed timeline as the truck arrives.
   // A callback alone can leave both crane views visible after a scroll jump.
   const craneHandoff='$(this.el).find(".home-service-speed-inner").removeClass("active")}}}).to($(this.el).find(".home-service-stick.second-screen"),{top:0,ease:"sine.inOut",duration:1},"<=0")';

@@ -1,0 +1,241 @@
+/* Compact, shared spacing keeps the story and shipping tools in the same visual rhythm. */
+:root {
+  --wow-space: clamp(40px, 5vw, 76px);
+  --wow-gutter: clamp(16px, 4.5vw, 84px);
+  --wow-keyline: #c4d2d5;
+}
+.wow-section, .wow-shipment-story, .wow-tracking-guide {padding-block: var(--wow-space)}
+.wow-section h2, .wow-story-step h3 {text-wrap: balance}
+.wow-page :is(input,select,textarea) {min-width: 0; font-size: max(16px, 1em)}
+.wow-page :is(a,button,summary,input,select,textarea):focus-visible,
+.wow-home :is(a,button,summary):focus-visible {outline: 2px solid #0875c8; outline-offset: 4px}
+
+.wow-support {padding-block: var(--wow-space) !important}
+.wow-support-heading-row {margin-block: clamp(26px, 3vw, 42px)}
+.wow-support-service {min-height: 104px; padding-block: 19px}
+.wow-support-photo {min-height: 330px}
+.wow-shipping-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(22px, 3vw, 40px);
+  border: 1px solid var(--wow-keyline);
+  border-radius: 10px;
+  background: #fcfaf4;
+}
+.wow-shipping-action {
+  display: grid;
+  grid-template-columns: 36px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 84px;
+  padding: 14px clamp(12px, 1.55vw, 24px);
+  text-decoration: none;
+  color: #16394d;
+}
+.wow-shipping-action + a {border-inline-start: 1px solid var(--wow-keyline)}
+.wow-shipping-action svg {display: block; width: 30px; height: 30px; color: #0875c8}
+.wow-shipping-action strong, .wow-shipping-action small {display: block; line-height: 1.45}
+.wow-shipping-action strong {font-size: 15px}
+.wow-shipping-action small {font-size: 13px; color: #456071}
+.wow-shipping-action > span:last-child {font-size: 20px; color: #0875c8; transition: transform .2s}
+.wow-shipping-action:hover {background: #eaf2f3}
+.wow-shipping-action:hover > span:last-child {transform: translate(2px, -2px)}
+
+.wow-home .home-service-empty-block.first-screen {height: 380vh}
+.wow-home .home-service-empty-block.second-screen {height: 685vh}
+.wow-home .home-why-empty-block.first-screen {height: 440vh}
+.wow-home .wow-flight-section {height: 172svh}
+.shipment-frame-doorstep {min-height: clamp(490px, 72svh, 680px)}
+.shipment-arrival {min-height: clamp(435px, 46vw, 670px)}
+
+.wow-road-brief-track {position: absolute; inset: 0 auto 0 var(--wow-gutter); width: min(28vw, 365px); z-index: 5; pointer-events: none}
+.home-service-third-screen:not(.is-road-live) .wow-road-brief-track {visibility: hidden}
+.wow-road-brief {
+  position: sticky;
+  top: clamp(105px, 19svh, 190px);
+  padding: clamp(15px, 2vw, 28px);
+  color: #142e41;
+  background: #f8f5ed;
+  border: 1px solid #b7cbd0;
+  border-radius: 10px;
+  box-shadow: 0 12px 29px #193d5110;
+  pointer-events: auto;
+}
+.wow-road-brief .wow-eyebrow {color: #76502d; margin: 0 0 12px}
+.wow-road-brief h2 {font: 550 clamp(27px, 3.2vw, 46px)/1.05 var(--wow-font); letter-spacing: -.04em; margin: 0 0 14px}
+.wow-road-brief p:not(.wow-eyebrow) {font: 400 clamp(13px, 1.14vw, 16px)/1.55 var(--wow-font); margin: 0; color: #375668}
+.wow-road-milestones {list-style: none; counter-reset: road; padding: 0; margin: 16px 0 12px; display: grid; gap: 8px}
+.wow-road-milestones li {display: flex; align-items: center; gap: 8px; font: 500 clamp(12px, 1.04vw, 14px)/1.4 var(--wow-font)}
+.wow-road-milestones li::before {counter-increment: road; content: counter(road); display: grid; place-items: center; width: 23px; height: 23px; flex: none; background: #e3eff1; color: #123c59; border-radius: 50%}
+.wow-road-brief .wow-text-link {display: inline-flex; align-items: center; min-height: 44px; font-size: 14px}
+.wow-customer-stories {display: grid; grid-template-columns: minmax(190px,.72fr) minmax(0,2.28fr); gap: clamp(24px, 4vw, 64px); align-items: start; border-top: 1px solid var(--wow-keyline)}
+.wow-customer-stories .wow-stories-intro h2 {margin: 19px 0 23px; font-size: clamp(33px, 3.8vw, 60px)}
+.wow-stories-intro > .wow-reviews-date {color: #4a626e; font-size: 12px; margin: 9px 0 0}
+.wow-review-carousel, .wow-review-stage {min-width: 0}
+.wow-review-pair {display: grid; grid-template-columns: minmax(0,1.65fr) minmax(0,1fr); gap: 12px; align-items: stretch}
+.wow-review-stage {color: #fff8eb; overflow: hidden; border-radius: 12px}
+.wow-featured-story {
+  display: grid;
+  grid-template-rows: auto auto minmax(92px,1fr) auto;
+  align-content: start;
+  gap: 11px;
+  margin: 0;
+  min-height: 304px;
+  padding: clamp(21px, 3vw, 38px);
+}
+.wow-customer-stories .wow-featured-story .wow-eyebrow {margin: 0; color: #a9d3ec; font-size: 10px}
+.wow-featured-story .wow-review-stars {color: #f5c776}
+.wow-featured-story blockquote {margin: 0; padding: 0; border: 0; color: inherit; font: 500 clamp(24px, 2.15vw, 38px)/1.16 var(--wow-font); letter-spacing: -.035em}
+.wow-featured-story figcaption {display: grid; gap: 11px; text-align: start; color: #fff8eb; font-size: 15px}
+.wow-review-author {display: flex; align-items: center; gap: 10px}
+.wow-review-initials {display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid #aacde56e; color: #eaf5ff; border-radius: 50%; font-size: 10px; flex: none}
+.wow-story-bottom {padding-top: 10px; border-top: 1px solid #ffffff32}
+.wow-story-bottom a {display: inline-flex; min-height: 44px; align-items: center; gap: 8px; color: #f9f3e9; font-size: 13px; text-underline-offset: 4px}
+.wow-review-next-story {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 15px;
+  min-width: 0;
+  text-align: start;
+  padding: clamp(19px, 2.2vw, 29px);
+  border: 1px solid #bdcfd2;
+  border-radius: 12px;
+  background: linear-gradient(150deg,#fcfaf4,#e2eff2);
+  color: #1a3e52;
+  cursor: pointer;
+  font: inherit;
+  transition: background-color .2s,border-color .2s;
+}
+.wow-review-next-story:hover {border-color: #0875c8}
+.wow-review-next-story > .wow-eyebrow {display: flex; gap: 6px; justify-content: space-between; width: 100%; font-size: 10px}
+.wow-next-quote {font-size: clamp(18px, 1.55vw, 26px); line-height: 1.35; letter-spacing: -.02em}
+.wow-review-next-story strong {margin-top: auto; font-size: 14px}
+.wow-review-controls {display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-block: 12px}
+.wow-review-selectors, .wow-review-arrows {display: flex; gap: 5px; flex-wrap: wrap}
+.wow-review-controls button {font: 600 12px var(--wow-font); min-width: 44px; min-height: 44px; color: #1e4258; background: #fcfaf5; border: 1px solid var(--wow-keyline); border-radius: 6px; cursor: pointer}
+.wow-review-controls button:hover {border-color: #0875c8}
+.wow-review-selectors button[aria-pressed="true"] {background: #0a5486; color: white; border-color: #0a5486}
+.wow-review-arrows button {font-size: 17px}
+.wow-review-arrows .wow-review-play {font-size: 12px; padding: 0 10px}
+.wow-review-timer {height: 2px; background: #bed3d7; overflow: hidden}
+.wow-review-timer span {display: block; height: 100%; background: #167ab6; transform-origin: left; animation: wow-review-time linear both}
+@media (prefers-reduced-motion: no-preference) {
+  .wow-featured-story {animation: wow-review-enter .38s ease-out both}
+  @keyframes wow-review-enter {from {opacity: .1; transform: translateX(16px)} to {opacity: 1; transform: none}}
+  @keyframes wow-review-time {from {transform: scaleX(0)} to {transform: scaleX(1)}}
+}
+
+.wow-directory-heading {align-items: center; gap: 20px 40px; margin-bottom: 24px}
+.wow-directory-heading h2 {margin-block: 9px 0}
+.wow-directory-heading > p {max-width: 43ch; color: #476372}
+.wow-directory-heading > p span {display: block; margin-top: 6px}
+.wow-courier {min-height: 112px; padding: 16px 12px; gap: 8px}
+.wow-courier img {width: min(100%, 140px); height: 44px}
+.wow-courier .wow-courier-caption {font-size: 13px; line-height: 1.3}
+.wow-courier-caption > span {margin-inline-start: 5px; color: #086899}
+.wow-directory-help {
+  display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 12px 16px;
+  background: #dfeef0; color: #183c52; border: 1px solid #bccfd5; border-radius: 8px; text-decoration: none;
+}
+.wow-directory-help svg {width: 27px; height: 27px; flex: none; color: #0875c8}
+.wow-directory-help strong,.wow-directory-help > span > span {display: block; font-size: 14px; line-height: 1.5}
+.wow-directory-help > span:last-child {margin-left: auto; color: #0875c8}
+
+.wow-tracking-hero,.wow-contact-hero {grid-template-rows: auto 1fr; gap: 20px 6%; min-height: 0; padding: 125px var(--wow-gutter) var(--wow-space)}
+.wow-tracking-intro,.wow-contact-intro {grid-area: 1 / 1}
+.wow-tracking-panel,.wow-contact-form-wrap {grid-area: 1 / 2 / span 2; min-width: 0}
+.wow-tracking-aside,.wow-contact-brief {grid-area: 2 / 1; min-width: 0}
+.wow-tracking-aside .wow-tracking-hero-scene {height: clamp(125px, 18vw, 240px); margin: 0 0 14px}
+.wow-contact-brief .wow-shipment-brief {margin-top: 0}
+.wow-contact-brief .wow-brief-visual {height: 174px !important}
+.wow-tracking-help > div {gap: 18px; margin-top: 18px}
+.wow-tracking-help article {padding: clamp(14px, 2vw, 24px); background: #fbf8f0; border: 1px solid var(--wow-keyline); border-radius: 8px}
+.wow-tracking-help article > svg {width: 28px; height: 28px; color: #0875c8}
+.wow-tracking-help article h2 {margin: 8px 0 10px; font-size: clamp(21px, 2.1vw, 31px)}
+.wow-about-hero {min-height: 0; padding-block: 122px var(--wow-space)}
+.wow-shipment-story .wow-story-step,#contact-journey .wow-story-step {min-height: clamp(240px, 38svh, 390px); padding: clamp(22px, 3vw, 42px) 0}
+.wow-story-step > .wow-eyebrow {margin-bottom: 12px}
+.wow-story-step > p:not(.wow-eyebrow) {margin-bottom: 18px}
+.wow-shipment-story .wow-story-heading {padding-bottom: 27px}
+.wow-work-with-us {padding-block: clamp(32px, 4vw, 55px)}
+.wow-cta {min-height: clamp(440px, 58svh, 540px); padding-block: clamp(42px, 7vw, 86px)}
+
+@media (max-width: 1099px) {
+  .wow-review-pair {grid-template-columns: minmax(0, 1fr)}
+  .wow-review-next-story {display: none}
+}
+@media (max-width: 767px) {
+  :root {--wow-space: clamp(32px, 9vw, 56px); --wow-gutter: 5vw}
+  .wow-home .home-service-mb {--wow-road-runout: 155svh}
+  .wow-home .home-service-mb-second-screen {row-gap: 5.7rem; padding-bottom: var(--wow-road-runout)}
+  .wow-home .home-service-mb-land {margin-bottom: calc(0px - var(--wow-road-runout) - min(15.3rem, 21.4286svh))}
+  .wow-home .home-service-mb-empty-block.second-screen {height: var(--wow-road-runout)}
+  .wow-home .home-service-mb-title {margin-bottom: 2.6rem}
+  .wow-home .home-service-mb-desc {margin-bottom: 2.5rem}
+  .wow-home .home-service-mb :is(.home-service-list, .home-service-sub-list) {row-gap: 2rem}
+  .wow-home .home-service-mb :is(.home-service-item, .home-service-sub-item) {padding-bottom: 2rem}
+  .wow-home .home-service-mb .home-service-item-ic {margin-bottom: 1.3rem}
+  .wow-home .home-why-empty-block.first-screen {height: 300svh}
+  .wow-home .wow-flight-section {height: 148svh}
+  .shipment-frame-doorstep {min-height: clamp(455px, 68svh, 560px)}
+  .shipment-arrival {min-height: clamp(440px, 72svh, 550px)}
+  .wow-support-photo {height: 265px; min-height: 0}
+  .wow-support-photo-caption {bottom: 46px}
+  .wow-support-photo-caption > strong {font-size: clamp(31px, 10vw, 42px)}
+  .wow-support-service {padding-block: 15px}
+  .wow-shipping-actions {grid-template-columns: 1fr}
+  .wow-shipping-action {min-height: 65px; padding: 10px 12px; grid-template-columns: 30px minmax(0,1fr) auto}
+  .wow-shipping-action + a {border-inline-start: 0; border-top: 1px solid var(--wow-keyline)}
+  .wow-shipping-action svg {width: 25px;height:25px}
+  .wow-road-brief {position: relative; top: auto; margin-bottom: 23px; padding: 12px; box-shadow: none}
+  .wow-road-brief h2 {font-size: clamp(21px, 5.8vw, 29px); margin-bottom: 9px}
+  .wow-road-brief p:not(.wow-eyebrow), .wow-road-brief .wow-text-link {font-size: 13px}
+  .wow-road-milestones {gap: 6px; margin-block: 11px 7px}
+  .wow-customer-stories {grid-template-columns: minmax(0,1fr); gap: 18px}
+  .wow-customer-stories .wow-stories-intro h2 {font-size: clamp(32px, 9.6vw, 47px); margin-block: 9px 12px}
+  .wow-customer-stories h2 br {display: none}
+  .wow-customer-stories h2 span::before {content: ' '}
+  .wow-featured-story {min-height: 270px}
+  .wow-review-controls {gap: 8px}
+  .wow-review-selectors {gap: 3px}
+  .wow-review-controls button {min-width: 40px}
+  .wow-directory-heading {margin-bottom: 18px}
+  .wow-directory-heading h2 {font-size: clamp(30px, 9vw, 40px)}
+  .wow-courier {min-height: 97px; padding: 10px 9px}
+  .wow-courier img {height: 35px; max-width: 116px}
+  .wow-directory-help {padding: 10px 12px}
+  .wow-directory-help strong,.wow-directory-help > span > span {font-size: 13px}
+  .wow-tracking-hero,.wow-contact-hero {grid-template-columns:minmax(0,1fr);grid-template-rows:auto; padding: 94px var(--wow-gutter) var(--wow-space); gap: 19px}
+  .wow-about-hero {padding-block: 95px var(--wow-space); gap: 20px}
+  .wow-inner-hero h1,.wow-tracking-intro h1,.wow-contact-intro h1 {font-size: clamp(41px, 11.8vw, 57px); margin-block: 15px}
+  .wow-tracking-intro,.wow-contact-intro,.wow-tracking-panel,.wow-contact-form-wrap,.wow-tracking-aside,.wow-contact-brief {grid-area: auto}
+  .wow-tracking-panel,.wow-contact-form-wrap {padding: 18px 16px}
+  .wow-tracking-aside .wow-tracking-hero-scene {height: 118px; margin-bottom: 4px}
+  .wow-contact-brief .wow-brief-visual {height: 128px !important}
+  .wow-contact-direct {gap: 7px; margin-top: 16px}
+  .wow-enquiry-form {gap: 13px}
+  .wow-enquiry-form .wow-button {white-space: normal; min-height: 48px}
+  .wow-tracking-help > div {gap: 10px}
+  .wow-shipment-story .wow-story-step,#contact-journey .wow-story-step {min-height: 0; padding: 25px 0 32px}
+  .wow-story-step h3 {font-size: clamp(25px, 8vw, 34px)}
+  .wow-story-step:last-child {padding-bottom: 22px}
+  .wow-story-heading h2 {font-size: clamp(31px, 9.5vw, 47px)}
+  .wow-story-heading > p:last-child {line-height: 1.5}
+  .wow-help-centre summary {min-height: 64px; padding-block: 14px}
+  .wow-cta {min-height: 0; padding: 43px var(--wow-gutter) 192px}
+  .wow-cta-plane-stage {height: 62%; bottom: -15%}
+  .wow-footer-top {padding-block: 17px}
+  .wow-footer-shortcuts > a, .wow-footer-shortcuts > a:first-child {min-height: 74px; padding-block: 14px}
+  .wow-footer-shortcuts b {top: 15px}
+  .wow-resource-footer .wow-footer-grid {gap: 16px; padding-block: 25px}
+  .wow-footer-group-content {gap: 7px; padding-top: 11px}
+}
+@media (max-width: 360px) {
+  .wow-header .wow-brand-name {font-size: 15px}
+  .wow-header .wow-brand-symbol {width: 31px;height:31px}
+  .wow-menu-toggle {gap: 7px; padding-inline: 4px}
+  .wow-review-selectors button {min-width: 37px}
+  .wow-review-selectors {gap: 3px}
+  .wow-story-chapter-nav a {font-size: 12px; gap: 3px}
+}
