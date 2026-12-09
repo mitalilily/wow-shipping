@@ -131,10 +131,10 @@ export function ShipmentJourney({reduced = false}: {reduced?: boolean}) {
             panel.style.setProperty('--scene-time', String(ease(entry)));
             break;
           case 'pickup': {
-            const departure = clamp((time - .37) / .50);
-            panel.style.setProperty('--van-door', `${(ease((time - .05) / .31) - 1) * 100}%`);
+            const departure = clamp((time - .47) / .53);
+            panel.style.setProperty('--van-door', `${(ease((time - .05) / .42) - 1) * 100}%`);
             panel.style.setProperty('--van-departure', String(departure * departure));
-            setPhase('pickup', time < .16 ? 0 : time < .41 ? 1 : 2);
+            setPhase('pickup', time < .17 ? 0 : time < .49 ? 1 : 2);
             break;
           }
           case 'sorting':

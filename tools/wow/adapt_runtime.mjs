@@ -15,7 +15,7 @@ for(const relative of ['main.js',...list.filter(x=>x.endsWith('.js')).map(x=>'ch
  for(const [a,b]of mappings)text=text.replaceAll(a,b);
  if(relative==='main.js'){
   // The original module filenames stay fixed; refresh the changed frame manifest for returning visitors.
-  text=text.replaceAll('./chunks/Home-CZ3JhV-m.js','./chunks/Home-CZ3JhV-m.js?rev=road-continuity-20261208');
+  text=text.replaceAll('./chunks/Home-CZ3JhV-m.js','./chunks/Home-CZ3JhV-m.js?rev=freight-handoff-20261209');
   text=text.replace(/var E\s*=\s*\[[\s\S]*?\];/, `var E=${JSON.stringify([...new Set(['localhost','127.0.0.1','[::1]','wowshippings.com','www.wowshippings.com','wow-shipping.onrender.com',siteHostname])])};`);
   text=text.replaceAll('T.init(e)','void 0');
   // The archived first-load reset can run after the visitor has already scrolled.
@@ -35,6 +35,7 @@ for(const relative of ['main.js',...list.filter(x=>x.endsWith('.js')).map(x=>'ch
  if(relative.includes('OceanScene-'))text=text.replaceAll('new URL("/",','new URL("/assets/wow-runtime/",');
  if(relative.includes('vendor-three-'))text=text.replace('i.forEach(function(t){St.get(t).currentProgram.isReady()&&i.delete(t)})','i.forEach(function(t){const p=St.get(t).currentProgram;(!p||p.isReady())&&i.delete(t)})');
  if(relative.includes('Home-')){
+  text=text.replace('from"../main.js"','from"../main.js?rev=freight-handoff-20261209"');
   const desktopArrival='find(".home-service-first-screen").get(0),start:"top top+=50%",end:`top+=${f(100,"vh")} top`,scrub:!0';
   const craneFrames='start:`top+=${f(100,"vh")+1} top`,end:`top+=${f(450,"vh")} top`';
   const mobileCargoBackground='e.set($(this.el).find(".home-service-mb-sq-stick-bg"),{autoAlpha:';
@@ -52,27 +53,56 @@ for(const relative of ['main.js',...list.filter(x=>x.endsWith('.js')).map(x=>'ch
   const cabBend='.to($(this.el).find(".home-service-new-truck-inner.only-car"),{rotation:12,duration:.4,ease:"power1.inOut",yoyo:!0,repeat:1},"<=0")';
   const trailerBend='.to($(this.el).find(".home-service-new-truck-inner.container-truck"),{rotation:-12,duration:.4,ease:"power1.inOut",yoyo:!0,repeat:1},"<0.1")';
   if(![roadTrigger,truckTurn,cabBend,trailerBend].every(anchor=>text.includes(anchor)))throw new Error('Inspect the road transition and truck parts before adapting');
-  text=text.replace(roadTrigger,roadTrigger+',onEnter:()=>{$(this.el).find(".home-service-third-screen").addClass("is-road-live")},onLeaveBack:()=>{$(this.el).find(".home-service-third-screen").removeClass("is-road-live")}');
+  text=text.replace(roadTrigger,roadTrigger+',onUpdate:st=>this.syncRoadCopy(st),onRefresh:st=>this.syncRoadCopy(st)');
   text=text.replace(truckTurn,'.fromTo($(this.el).find(".home-service-new-truck-rot"),{rotation:0},{rotation:90,duration:1,ease:"power1.inOut",immediateRender:!1})');
   text=text.replace(cabBend,'.fromTo($(this.el).find(".home-service-new-truck-inner.only-car"),{rotation:0},{rotation:5,duration:.4,ease:"power1.inOut",yoyo:!0,repeat:1,immediateRender:!1},"<=0")');
   text=text.replace(trailerBend,'.fromTo($(this.el).find(".home-service-new-truck-inner.container-truck"),{rotation:0},{rotation:-4,duration:.4,ease:"power1.inOut",yoyo:!0,repeat:1,immediateRender:!1},"<0.1")');
   for(const [from,to] of [[250,185],[440,320],[450,330]])text=text.replaceAll(`f(${from},"vh")`,`f(${to},"vh")`);
-  // Hide the old crane canvas in the scrubbed timeline as the truck arrives.
-  // A callback alone can leave both crane views visible after a scroll jump.
-  const craneHandoff='$(this.el).find(".home-service-speed-inner").removeClass("active")}}}).to($(this.el).find(".home-service-stick.second-screen"),{top:0,ease:"sine.inOut",duration:1},"<=0")';
-  if(!text.includes(craneHandoff))throw new Error('Inspect desktop crane handoff before adapting');
-  text=text.replace(craneHandoff,'$(this.el).find(".home-service-speed-inner").removeClass("active")}}}).to($(this.el).find(".home-service-crane-sq"),{autoAlpha:0,duration:0,ease:"none"}).to($(this.el).find(".home-service-stick.second-screen"),{top:0,ease:"sine.inOut",duration:1},"<=0")');
-  const craneEnter='$(this.el).find(".home-service-speed-inner").addClass("active")},onLeaveBack:';
-  const craneLeave='$(this.el).find(".home-service-speed-inner").removeClass("active")}}})';
-  if(!text.includes(craneEnter)||!text.includes(craneLeave))throw new Error('Inspect crane handoff callbacks before adapting');
-  // Phone text must remain native: the source's split/reflow masks were measured for another font.
+  // Visibility belongs to the current scroll position, including when a refresh skips a callback boundary.
+  const desktopHandoff=/onEnter:\(\)=>\{e\.set\(\$\(this\.el\)\.find\("\.home-service-main, \.home-service-truck-cont[^"]+"\)[^]*?removeClass\("active"\)\}\}\}\)/;
+  if(!desktopHandoff.test(text))throw new Error('Inspect desktop crane handoff before adapting');
+  text=text.replace(desktopHandoff,'onUpdate:st=>this.syncDesktopFreight(st),onRefresh:st=>this.syncDesktopFreight(st)}})');
+  // The side-view artwork is replaced by the overhead canvas at one timeline position.
+  const turnSwap='.to($(this.el).find(".home-service-truck-cont, .home-service-truck-car, .home-service-truck-wheel"),{autoAlpha:0,duration:0,ease:"none"},"<=.05")';
+  if(!text.includes(turnSwap))throw new Error('Inspect the truck rotation swap before adapting');
+  text=text.replace(turnSwap,'.fromTo($(this.el).find(".home-service-truck-cont, .home-service-truck-car, .home-service-truck-wheel"),{autoAlpha:1},{autoAlpha:0,duration:0,ease:"none",immediateRender:!1},"<=.05")');
+  const desktopScrub='animationScrubDesktop(){';
+  text=text.replace(desktopScrub,`syncRoadCopy(st){
+    this.el.querySelector(".home-service-third-screen").classList.toggle("is-road-live",st.progress>=.85)
+  }
+  syncDesktopFreight(st){
+    const loaded=st.scroll()>=st.start;
+    this.el.querySelector(".home-service-first-screen").classList.toggle("is-truck-handoff",loaded);
+    this.el.querySelector(".home-service-second-screen").classList.toggle("is-truck-handoff",loaded);
+    $(this.el).find(".home-service-speed-inner").toggleClass("active",loaded&&(!this.tlSpeedometerRemove?.scrollTrigger||st.scroll()<this.tlSpeedometerRemove.scrollTrigger.start))
+  }${desktopScrub}`);
+  text=text.replace('e.set($(this.el).find(" .home-service-main"),{autoAlpha:0});const a=', 'void 0;const a=');
+  // The service copy can stay readable without creating nested ScrollTriggers during a refresh.
+  const serviceStart=text.indexOf('Service:class');
+  const revealStart=text.indexOf('animationReveal(a){',serviceStart);
+  const scrubStart=text.indexOf('animationScrub(){',revealStart);
+  if(serviceStart<0||revealStart<0||scrubStart<0)throw new Error('Inspect the service reveal before adapting');
+  text=text.slice(0,revealStart)+'animationReveal(){}'+text.slice(scrubStart);
+  // The mobile loading and rotating frames use separate canvases so a late frame cannot overwrite the other phase.
+  text=text.replace('e&&!this._craneRotateSequence&&(this._craneRotateSequence=new p({canvas:a,',
+    'e&&!this._craneRotateSequence&&(this._craneRotateSequence=new p({canvas:this.el.querySelector(".wow-mobile-crane-rotate"),');
+  const mobileArrival='end:"bottom bottom",scrub:!0}}),this.tlMoveTruckIn.to($(this.el).find(".home-service-mb-crane-sq")';
+  if(!text.includes(mobileArrival))throw new Error('Inspect mobile truck handoff before adapting');
+  text=text.replace(mobileArrival,'end:"bottom bottom",scrub:!0,onUpdate:st=>this.syncMobileFreight(st),onRefresh:st=>this.syncMobileFreight(st)}}),this.tlMoveTruckIn.to($(this.el).find(".home-service-mb-crane-sq")');
+  text=text.replace('animationScrubMobile(){',`syncMobileFreight(st){
+    const scroll=st.scroll(),mobile=this.el.querySelector(".home-service-mb");
+    mobile.classList.toggle("is-mobile-truck-loaded",scroll>=(this.tlMoveTruckIn?.scrollTrigger?.end??Infinity));
+    mobile.classList.toggle("is-mobile-crane-rotating",scroll>=(this._craneRotateSequence?._st?.start??Infinity))
+  }animationScrubMobile(){`);
+  const mobileCrane='end:"top top",scrub:!0,onEnter:()=>{e.set($(this.el).find(".home-service-mb-cont-wrap.placeholder")';
+  if(!text.includes(mobileCrane))throw new Error('Inspect mobile crane rotation before adapting');
+  text=text.replace(mobileCrane,mobileCrane.replace('onEnter:', 'onUpdate:st=>this.syncMobileFreight(st),onRefresh:st=>this.syncMobileFreight(st),onEnter:'));
+  // Let the browser wrap the hero words in every viewport.
   for(const selector of ['.home-hero-label .txt','.home-hero-title .heading','.home-hero-desc .txt']){
    const tween=`new m({el:$(this.el).find("${selector}").get(0),isDisableRevert:!0})`;
-   if(!text.includes(tween))throw new Error(`Inspect the hero text reveal before adapting ${selector}`);
-   text=text.replace(tween,`...(t.w>767?[${tween}]:[])`);
+   if(!text.includes(tween+','))throw new Error(`Inspect the hero text reveal before adapting ${selector}`);
+   text=text.replace(tween+',',selector.includes('desc')?`...(t.w>767?[${tween}]:[]),`:'');
   }
-  text=text.replace(craneEnter,'$(this.el).find(".home-service-first-screen").addClass("is-truck-handoff"),$(this.el).find(".home-service-speed-inner").addClass("active")},onLeaveBack:');
-  text=text.replace(craneLeave,'$(this.el).find(".home-service-first-screen").removeClass("is-truck-handoff"),$(this.el).find(".home-service-speed-inner").removeClass("active")}}})');
   // Keep the India–Africa routes facing the visitor while the globe gently turns.
   const originalTick='this._globePhi+=.0015*e';
   if(!text.includes(originalTick))throw new Error('Inspect globe ticker before adapting');

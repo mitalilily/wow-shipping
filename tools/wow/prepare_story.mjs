@@ -25,10 +25,8 @@ for(const name of names){
  }
  if(name==='Hero'){
   find(tree,'home-hero-title').children=[node('h1','heading h1',site.hero.lines.flatMap((line,i)=>i? [node('br',''),line]:[line]),{'aria-label':'From Your Door To Theirs. Anywhere In The World.'})];
-  inside(tree,'home-hero-sub','txt',site.hero.kicker);
-  walk(tree,n=>{n.children=n.children.map(c=>typeof c==='string'&&c.trim()==='One operator'?site.hero.kicker:c)});
+  prune(tree,n=>has(n,'home-hero-label')||has(n,'home-hero-sub'));
   inside(tree,'home-hero-desc','txt',site.hero.description);
-  find(tree,'home-hero-label').children=[node('div','txt',[site.hero.kicker])];
   const description=find(tree,'home-hero-desc');description.children.unshift(node('p','wow-hero-subheading',[site.hero.subheading]));
   find(tree,'home-hero-globe').children.push(node('div','wow-globe-air',[
    node('img','wow-globe-air-plane',[],{src:'/assets/wow/brand/globe-cargo-plane.webp',alt:'',loading:'eager',decoding:'async'})
@@ -37,7 +35,7 @@ for(const name of names){
   links.forEach((n,i)=>{n.attrs.href=i===0?'/contact/':'/tracking/';const t=find(n,'txt');if(t)t.children=[i===0?'Get a Quote':'Track a Shipment']});
   tree.attrs['data-wow-chapter']='origin';
  }
- walk(tree,n=>{if(n.tag==='img'){const src=n.attrs.src||'';if(src.includes('only-car.avif')){n.attrs.src='/assets/wow/brand/truck-cab-blue.svg';n.attrs.alt='Blue cargo truck cab.';delete n.attrs.srcset;delete n.attrs.sizes}else if(src.includes('truck-mb-head.avif')){n.attrs.src='/assets/wow/brand/truck-mobile-blue.svg';n.attrs.alt='Top view of the blue cargo truck.';delete n.attrs.srcset;delete n.attrs.sizes}else if(src.includes('truck-mb-container.avif')){n.attrs.src='/assets/wow/brand/truck-mobile-container.svg';n.attrs.alt='WOW Shippings branded cargo container roof.';delete n.attrs.srcset;delete n.attrs.sizes}else if(src.includes('truck-top_view.avif')){n.attrs.src='/assets/wow/brand/truck-top-cab.webp';n.attrs.alt='Top view of the blue cargo truck.';delete n.attrs.srcset;delete n.attrs.sizes}else if(src.includes('container-top_view.avif')){n.attrs.src='/assets/wow/brand/truck-top-container.webp?brand=navy-orange';n.attrs.alt='WOW Shippings cargo container from above.';delete n.attrs.srcset;delete n.attrs.sizes}else if(src.includes('truck-static')||src.includes('only-container')){n.attrs.src=src.includes('truck-static')?'/assets/wow/brand/truck-branded-blue.svg?brand=navy-orange':'/assets/wow/brand/container-branded.svg?brand=navy-orange';delete n.attrs.srcset;delete n.attrs.sizes}}});
+ walk(tree,n=>{if(n.tag==='img'){const src=n.attrs.src||'';if(src.includes('only-car.avif')){n.attrs.src='/assets/wow/brand/truck-cab-blue.svg';n.attrs.alt='Blue cargo truck cab.';delete n.attrs.srcset;delete n.attrs.sizes}else if(src.includes('truck-mb-head.avif')){n.attrs.src='/assets/wow/brand/truck-mobile-blue.svg';n.attrs.alt='Top view of the blue cargo truck.';delete n.attrs.srcset;delete n.attrs.sizes}else if(src.includes('truck-mb-container.avif')){n.attrs.src='/assets/wow/brand/truck-mobile-container.svg?decal=transparent';n.attrs.alt='WOW Shippings branded cargo container roof.';delete n.attrs.srcset;delete n.attrs.sizes}else if(src.includes('truck-top_view.avif')){n.attrs.src='/assets/wow/brand/truck-top-cab.webp';n.attrs.alt='Top view of the blue cargo truck.';delete n.attrs.srcset;delete n.attrs.sizes}else if(src.includes('container-top_view.avif')){n.attrs.src='/assets/wow/brand/truck-top-container.webp?brand=navy-orange';n.attrs.alt='WOW Shippings cargo container from above.';delete n.attrs.srcset;delete n.attrs.sizes}else if(src.includes('truck-static')||src.includes('only-container')){n.attrs.src=src.includes('truck-static')?'/assets/wow/brand/truck-branded-blue.svg?brand=navy-orange':'/assets/wow/brand/container-branded.svg?brand=navy-orange';delete n.attrs.srcset;delete n.attrs.sizes}}});
  if(name==='CompanyIntro'){
   find(tree,'home-intro-title').children=[node('h2','heading h2',['Shipping support.',node('br',''),node('span','cl-note',['From enquiry']),node('br',''),'to delivery.'])];
   const description=find(tree,'home-intro-desc');if(description)description.children=[txt(site.intro.description),txt('Get in touch for service options, shipment details and a quote.')];
@@ -55,6 +53,12 @@ for(const name of names){
  }
  if(name==='FreightJourney'){
   tree.attrs.id='services';tree.attrs['data-wow-chapter']='cargo';
+  const truckStick=find(tree,'home-service-mb-truck-stick');
+  truckStick.children.unshift(node('div','wow-mobile-truck-lane',[],{'aria-hidden':'true'}));
+  const mobileCrane=find(tree,'home-service-mb-crane');
+  const liftCanvas=find(mobileCrane,'home-service-mb-crane-sq');
+  mobileCrane.children.splice(mobileCrane.children.indexOf(liftCanvas)+1,0,
+   node('canvas','home-service-mb-crane-sq wow-mobile-crane-rotate',[],{'aria-hidden':'true'}));
   const craneCopy=()=>node('aside','wow-cargo-note',[
    node('p','wow-eyebrow',['ONWARD FREIGHT']),
    node('h2','',['From the hub to the next leg.']),

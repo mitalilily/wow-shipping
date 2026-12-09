@@ -15,7 +15,7 @@ export const site = {
   companyDescription: 'Based in Mohali and Delhi, WOW Shippings arranges domestic and international shipping for personal parcels and business shipments. From doorstep pickup to documentation and delivery, our team helps you plan each shipment around what you are sending and where it needs to go.',
   privacy: 'https://www.wowshippings.com/english-privacy-policy',
   nav: [{label:'Home',href:'/'},{label:'About',href:'/about/'},{label:'Tracking',href:'/tracking/'},{label:'Contact Us',href:'/contact/'}],
-  hero: {kicker:'DOMESTIC + INTERNATIONAL • DOOR TO DOOR', lines:['From Your Door','To Theirs.','Anywhere In The World.'], subheading:'Doorstep Pickup. Doorstep Delivery.', description:'Domestic and international shipping for personal parcels and business shipments — picked up from your door and delivered to their door, with live tracking, transparent pricing and insured delivery.'},
+  hero: {lines:['From Your Door','To Theirs.','Anywhere In The World.'], subheading:'Doorstep Pickup. Doorstep Delivery.', description:'Domestic and international shipping for personal parcels and business shipments — picked up from your door and delivered to their door, with live tracking, transparent pricing and insured delivery.'},
   intro: {title:'Shipping support, from enquiry to delivery.', description:'We handle everything. You just tell us where it goes. Tell us what you are sending and where it needs to go. We arrange pickup, documentation and delivery — for domestic and international shipments.', labels:['DOMESTIC','INTERNATIONAL','DOOR TO DOOR']},
   services: [
     {title:'Domestic shipping',description:'Courier services for documents, parcels and regular business dispatches.'},

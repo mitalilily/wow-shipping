@@ -34,8 +34,6 @@ body{color:var(--wow-ink)}
 .wow-home .home-hero-stick{height:100svh;min-height:760px}
 .wow-home .home-hero-text-wrap{grid-column:1/-1!important;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;height:100svh;min-height:760px;padding:120px 4% 46px!important;box-sizing:border-box;position:relative;z-index:3;pointer-events:none}
 .wow-home .home-hero-text-wrap a{pointer-events:auto}
-.wow-home .home-hero-label{max-width:660px;margin:0 0 18px}
-.wow-home .home-hero-label .txt{font-family:var(--wow-font);font-size:13px;line-height:1.4;font-weight:700;letter-spacing:.025em;color:var(--wow-ink)}
 .wow-home .home-hero-title,.wow-home .home-hero-title .h1{width:min(680px,51vw)!important;max-width:100%;height:auto!important}
 .wow-home .home-hero-title{margin:0 0 22px}
 .wow-home .home-hero-title .h1{font-family:var(--wow-font)!important;font-size:clamp(44px,4.6vw,76px)!important;line-height:1.01!important;letter-spacing:-.035em!important;font-weight:700!important;text-transform:none;color:var(--wow-ink)}
@@ -74,7 +72,6 @@ body{color:var(--wow-ink)}
 .wow-cargo-brand{position:absolute;left:33%;top:47%;z-index:10;display:flex;align-items:center;gap:6px;width:35%;padding:5px;background:#fffdf3c9;pointer-events:none;transform:skewY(-2deg)}
 .wow-cargo-brand img{width:26px;height:26px;object-fit:contain}
 .wow-home .home-service-truck-cont img{filter:drop-shadow(0 7px 9px #142d3c38)}
-.wow-home .home-service-first-screen.is-truck-handoff .home-service-crane-sq{opacity:0!important;visibility:hidden!important}
 .wow-cargo-brand span{font-family:var(--wow-font);font-size:14px;font-weight:700;letter-spacing:-.5px;color:#0a2043}
 
 .wow-section{padding-left:4%;padding-right:4%;background:var(--wow-paper);color:var(--wow-ink)}
@@ -163,8 +160,6 @@ body{color:var(--wow-ink)}
 .wow-home .home-hero-stick{height:auto!important;min-height:100svh}
 .wow-home .home-hero-text-wrap{height:auto!important;min-height:100svh;padding:55svh 5% 45px!important;justify-content:flex-end;width:100%!important;isolation:isolate}
 .wow-home .home-hero-text-wrap:before{content:"";position:absolute;inset:43svh 0 0;z-index:-1;background:linear-gradient(transparent 0,#fbf7f0ed 15%,#fbf7f0 40%);pointer-events:none}
-.wow-home .home-hero-label{margin-bottom:18px}
-.wow-home .home-hero-label .txt{font-size:11px;line-height:1.45;max-width:330px}
 .wow-home .home-hero-text-wrap{padding-left:2%!important;padding-right:3%!important}
 .wow-home .home-hero-title,.wow-home .home-hero-title .h1{width:min(100%,69vw)!important;max-width:69vw}
 .wow-home .home-hero-title{margin:0 0 24px}
@@ -279,7 +274,6 @@ body{color:var(--wow-ink)}
 .wow-home .home-hero-text-wrap .split-line-p{background:none!important;color:var(--color-final,#17191f)!important;transform:none!important}
 .wow-home .home-hero-text-wrap .home-hero-btn{opacity:1!important;transform:none!important}
 .wow-home .home-hero-title .h1{font-weight:800!important;letter-spacing:-.055em!important;font-size:clamp(48px,5.2vw,88px)!important;line-height:1.04!important;color:#17191f}
-.wow-home .home-hero-label .txt{font-size:13px;letter-spacing:.12em;color:#0875c8}
 .wow-home .home-hero-desc .txt{color:#48535b;font-size:17px}
 .wow-hero-subheading{font-weight:700}
 .wow-home .home-hero-globe{right:-16vw}

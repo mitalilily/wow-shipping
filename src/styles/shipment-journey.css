@@ -134,9 +134,16 @@
   font-family: var(--wow-font);
 }
 .is-truck-handoff .wow-cargo-note {visibility: hidden}
-.home-service-first-screen:not(.is-truck-handoff) ~ .home-service-second-screen {
-  pointer-events: none;
+.home-service-first-screen.is-truck-handoff :is(.home-service-crane-sq, .home-service-crane-static) {
+  visibility: hidden !important;
+  opacity: 0 !important;
 }
+.home-service-second-screen:not(.is-truck-handoff) .home-service-main,
+.home-service-wrap:has(.home-service-first-screen:not(.is-truck-handoff)) .home-service-truck-cont {
+  visibility: hidden !important;
+}
+.home-service-wrap:has(.home-service-first-screen.is-truck-handoff) .home-service-truck-cont {opacity: 1}
+.wow-mobile-truck-lane {display: none}
 .home-service-mb:not(:has(.home-service-mb-sq-stick-inner.is-truck-handoff)) .home-service-mb-stick.first-screen {
   pointer-events: none;
 }
@@ -149,6 +156,35 @@
 .wow-cargo-note .wow-text-link {display: inline-block; margin-top: 17px; font-size: 14px}
 
 @media (max-width: 767px) {
+  .home-service-mb-truck-wrap {clip-path: inset(0)}
+  .home-service-mb-truck-stick {isolation: isolate}
+  .home-service-mb-road {display: none !important}
+  .home-service-mb.is-mobile-truck-loaded .wow-mobile-truck-lane {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    inset: -180svh -22%;
+    pointer-events: none;
+    border-inline: 2px solid #586164;
+    background: #252c31;
+  }
+  .wow-mobile-truck-lane::before {
+    content: "";
+    position: absolute;
+    inset: 0 7%;
+    border-inline: 1px dashed #d2dadd;
+    opacity: .6;
+  }
+  .home-service-mb:not(.is-mobile-crane-rotating) .wow-mobile-crane-rotate,
+  .home-service-mb.is-mobile-crane-rotating .home-service-mb-crane-sq:not(.wow-mobile-crane-rotate),
+  .home-service-mb.is-mobile-truck-loaded :is(.home-service-mb-crane-sq, .home-service-mb-crane-static.top) {
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+  .home-service-mb.is-mobile-truck-loaded .home-service-mb-truck.truck-body {
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
   .shipment-journey {--journey-top: 72px}
   .shipment-frame, .shipment-arrival {display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: 28px 5% 20px}
   .shipment-frame {min-height: clamp(540px, calc(100svh - var(--journey-top)), 690px)}
