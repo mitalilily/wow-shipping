@@ -50,6 +50,7 @@
 
 .wow-road-brief-track {position: absolute; inset: 0 auto 0 var(--wow-gutter); width: min(28vw, 365px); z-index: 5; pointer-events: none}
 .home-service-third-screen:not(.is-road-live) .wow-road-brief-track {visibility: hidden}
+.home-service:has(.home-service-third-screen.is-road-live) .home-service-main .home-service-text-wrap {visibility: hidden !important}
 .wow-road-brief {
   position: sticky;
   top: clamp(105px, 19svh, 190px);

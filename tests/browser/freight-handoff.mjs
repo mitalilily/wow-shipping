@@ -60,6 +60,15 @@ for(const [width,height] of [[1440,900],[870,668],[390,844],[320,645]]){
    assert.ok(geometry.road[0]<geometry.truck[0]&&geometry.road[1]>geometry.truck[1],JSON.stringify(geometry));
    assert.match(geometry.color,/37, 44, 49/);
  }
+ if(!mobile){
+   const roadEnd=await page.evaluate(()=>Math.max(...window.__WOW_RUNTIME__.ScrollTrigger.getAll()
+     .filter(trigger=>trigger.trigger?.classList.contains('home-service-second-screen'))
+     .map(trigger=>trigger.end)));
+   assert.ok(Number.isFinite(roadEnd));
+   await jump(roadEnd+height*.06);
+   await page.locator('.home-service-third-screen.is-road-live .wow-road-brief').waitFor({state:'visible'});
+   assert.equal(await page.locator('.home-service-main .home-service-text-wrap').evaluate(e=>getComputedStyle(e).visibility),'hidden');
+ }
  await page.setViewportSize({width:width+8,height:height-55});await page.waitForTimeout(800);
  // Re-enter after changing the viewport height, as with a phone browser toolbar.
  await jump(section-height*.35);await jump(at+height*.55);
